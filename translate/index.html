@@ -1,0 +1,527 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <title>リアルタイム翻訳</title>
+    <style>
+      :root {
+        --ink: #353c48;
+        --sub: #6b7280;
+        --bg: #f1f1f1;
+        --red: #a51d3c;
+        --rule: #c9cbcf;
+        color-scheme: light;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font-family:
+          "Noto Sans JP", "Noto Sans CJK JP", "Source Han Sans JP", system-ui,
+          sans-serif;
+        font-weight: 300;
+        background: var(--bg);
+        color: var(--ink);
+        min-height: 100dvh;
+        display: grid;
+        grid-template-rows: auto 1fr auto;
+      }
+      header {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px 20px;
+        align-items: end;
+        padding: 16px 24px;
+        border-bottom: 1px solid var(--rule);
+      }
+      header h1 {
+        font-size: 20px;
+        font-weight: 400;
+        margin: 0 auto 0 0;
+        align-self: center;
+      }
+      label {
+        display: grid;
+        gap: 4px;
+        font-size: 13px;
+        color: var(--sub);
+      }
+      input,
+      select,
+      button {
+        font: inherit;
+        font-size: 15px;
+        color: var(--ink);
+        background: #fff;
+        border: 1px solid var(--rule);
+        border-radius: 4px;
+        padding: 6px 10px;
+      }
+      input[type="password"] {
+        width: 16em;
+      }
+      label.check {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 14px;
+        color: var(--ink);
+        padding-bottom: 6px;
+      }
+      button {
+        cursor: pointer;
+        font-weight: 400;
+      }
+      button.primary {
+        background: var(--red);
+        border-color: var(--red);
+        color: #fff;
+        min-width: 7em;
+      }
+      button:disabled {
+        opacity: 0.5;
+        cursor: default;
+      }
+      main {
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        gap: 18px;
+        padding: 24px 48px 32px;
+        overflow: hidden;
+      }
+      .line {
+        margin: 0;
+      }
+      .line .target {
+        display: block;
+        font-size: clamp(28px, 4.2vw, 64px);
+        font-weight: 400;
+        line-height: 1.35;
+      }
+      .line .source {
+        display: block;
+        font-size: clamp(16px, 1.8vw, 26px);
+        color: var(--sub);
+        line-height: 1.5;
+      }
+      .line:not(:last-child) {
+        opacity: 0.45;
+      }
+      .line:not(:last-child) .target {
+        font-size: clamp(20px, 2.4vw, 36px);
+      }
+      .placeholder {
+        color: var(--sub);
+        font-size: 20px;
+      }
+      footer {
+        display: flex;
+        gap: 16px;
+        align-items: center;
+        padding: 8px 24px;
+        font-size: 13px;
+        color: var(--sub);
+        border-top: 1px solid var(--rule);
+      }
+      #status::before {
+        content: "●";
+        margin-right: 6px;
+        color: var(--rule);
+      }
+      #status[data-state="live"]::before {
+        color: var(--red);
+      }
+      #level {
+        width: 120px;
+        height: 6px;
+      }
+      footer .note {
+        margin-left: auto;
+      }
+      /* 投影中は設定を隠して字幕だけにする */
+      body.projecting header,
+      body.projecting footer {
+        display: none;
+      }
+      body.projecting {
+        grid-template-rows: 1fr;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>リアルタイム翻訳</h1>
+      <label>
+        API キー
+        <input
+          id="key"
+          type="password"
+          autocomplete="off"
+          spellcheck="false"
+          placeholder="Gemini API キー"
+        />
+      </label>
+      <label class="check">
+        <input id="remember" type="checkbox" />
+        この端末に保存
+      </label>
+      <label>
+        モデル
+        <input id="model" list="models" spellcheck="false" />
+        <datalist id="models">
+          <option value="gemini-3.5-live-translate-preview"></option>
+          <option value="gemini-4-live-translate"></option>
+        </datalist>
+      </label>
+      <label>
+        翻訳先
+        <select id="target">
+          <option value="en">英語 (en)</option>
+          <option value="ja">日本語 (ja)</option>
+          <option value="zh">中国語 (zh)</option>
+          <option value="ko">韓国語 (ko)</option>
+          <option value="id">インドネシア語 (id)</option>
+          <option value="th">タイ語 (th)</option>
+          <option value="vi">ベトナム語 (vi)</option>
+          <option value="ms">マレー語 (ms)</option>
+          <option value="hi">ヒンディー語 (hi)</option>
+        </select>
+      </label>
+      <label>
+        マイク
+        <select id="mic">
+          <option value="">既定のマイク</option>
+        </select>
+      </label>
+      <label class="check">
+        <input id="speak" type="checkbox" />
+        翻訳音声を再生
+      </label>
+      <button id="toggle" class="primary" type="button">開始</button>
+      <button id="project" type="button" title="Esc で戻る">投影</button>
+    </header>
+
+    <main id="captions" aria-live="polite">
+      <p class="placeholder">
+        API キーを入力して「開始」を押すと、話した言葉の翻訳がここに表示される
+      </p>
+    </main>
+
+    <footer>
+      <span id="status">停止中</span>
+      <meter id="level" min="0" max="1" value="0"></meter>
+      <span class="note"
+        >音声は Google の Gemini API に直接送られる。API
+        キーはこのページの外に送られない</span
+      >
+    </footer>
+
+    <script type="module">
+      const ENDPOINT =
+        "wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContent";
+      const DEFAULT_MODEL = "gemini-3.5-live-translate-preview";
+      const INPUT_RATE = 16000;
+      const OUTPUT_RATE = 24000;
+      const CHUNK_SAMPLES = INPUT_RATE / 10; // 100ms
+      const MAX_LINES = 4;
+      const STORE = "intro-to-web-trust:translate";
+
+      const $ = (id) => document.getElementById(id);
+      const ui = {
+        key: $("key"),
+        remember: $("remember"),
+        model: $("model"),
+        target: $("target"),
+        mic: $("mic"),
+        speak: $("speak"),
+        toggle: $("toggle"),
+        project: $("project"),
+        captions: $("captions"),
+        status: $("status"),
+        level: $("level"),
+      };
+
+      // 設定の読み込み。API キーは「この端末に保存」を選んだときだけ保存する
+      const saved = JSON.parse(localStorage.getItem(STORE) ?? "{}");
+      ui.key.value = saved.key ?? "";
+      ui.remember.checked = Boolean(saved.key);
+      ui.model.value = saved.model ?? DEFAULT_MODEL;
+      ui.target.value = saved.target ?? "en";
+      ui.speak.checked = saved.speak ?? false;
+
+      function save() {
+        localStorage.setItem(
+          STORE,
+          JSON.stringify({
+            key: ui.remember.checked ? ui.key.value.trim() : undefined,
+            model: ui.model.value.trim(),
+            target: ui.target.value,
+            speak: ui.speak.checked,
+            mic: ui.mic.value,
+          }),
+        );
+      }
+      for (const el of [
+        ui.key,
+        ui.remember,
+        ui.model,
+        ui.target,
+        ui.speak,
+        ui.mic,
+      ])
+        el.addEventListener("change", save);
+
+      function setStatus(text, state = "") {
+        ui.status.textContent = text;
+        ui.status.dataset.state = state;
+      }
+
+      async function listMics() {
+        const devices = await navigator.mediaDevices.enumerateDevices();
+        const current = ui.mic.value || saved.mic || "";
+        ui.mic.replaceChildren(new Option("既定のマイク", ""));
+        for (const d of devices.filter(
+          (d) => d.kind === "audioinput" && d.deviceId,
+        ))
+          ui.mic.append(new Option(d.label || "マイク", d.deviceId));
+        ui.mic.value = [...ui.mic.options].some((o) => o.value === current)
+          ? current
+          : "";
+      }
+      listMics();
+      navigator.mediaDevices.addEventListener("devicechange", listMics);
+
+      // 字幕
+      let line = null;
+      function currentLine() {
+        if (line) return line;
+        ui.captions.querySelector(".placeholder")?.remove();
+        const p = document.createElement("p");
+        p.className = "line";
+        p.innerHTML =
+          '<span class="target"></span><span class="source"></span>';
+        ui.captions.append(p);
+        while (ui.captions.children.length > MAX_LINES)
+          ui.captions.firstElementChild.remove();
+        line = p;
+        return p;
+      }
+      function appendText(kind, text) {
+        if (!text) return;
+        currentLine().querySelector(`.${kind}`).textContent += text;
+      }
+      function endLine() {
+        line = null;
+      }
+
+      // マイク入力を 16kHz、16bit PCM、100ms ごとに切り出す AudioWorklet
+      const workletSource = `
+        class Capture extends AudioWorkletProcessor {
+          constructor() {
+            super();
+            this.ratio = sampleRate / ${INPUT_RATE};
+            this.pos = 0;
+            this.buf = new Int16Array(${CHUNK_SAMPLES});
+            this.n = 0;
+            this.peak = 0;
+          }
+          process(inputs) {
+            const ch = inputs[0][0];
+            if (!ch) return true;
+            for (; this.pos < ch.length; this.pos += this.ratio) {
+              const s = Math.max(-1, Math.min(1, ch[Math.floor(this.pos)]));
+              this.peak = Math.max(this.peak, Math.abs(s));
+              this.buf[this.n++] = s < 0 ? s * 0x8000 : s * 0x7fff;
+              if (this.n === this.buf.length) {
+                this.port.postMessage({ pcm: this.buf.buffer, peak: this.peak }, [this.buf.buffer]);
+                this.buf = new Int16Array(${CHUNK_SAMPLES});
+                this.n = 0;
+                this.peak = 0;
+              }
+            }
+            this.pos -= ch.length;
+            return true;
+          }
+        }
+        registerProcessor("capture", Capture);
+      `;
+
+      function toBase64(buffer) {
+        const bytes = new Uint8Array(buffer);
+        let s = "";
+        for (let i = 0; i < bytes.length; i += 0x8000)
+          s += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
+        return btoa(s);
+      }
+
+      // 翻訳音声（24kHz、16bit PCM）の再生
+      let player = null;
+      let playAt = 0;
+      function play(base64) {
+        if (!ui.speak.checked) return;
+        player ??= new AudioContext({ sampleRate: OUTPUT_RATE });
+        const bin = atob(base64);
+        const pcm = new Int16Array(bin.length / 2);
+        for (let i = 0; i < pcm.length; i++)
+          pcm[i] = bin.charCodeAt(i * 2) | (bin.charCodeAt(i * 2 + 1) << 8);
+        const audio = player.createBuffer(1, pcm.length, OUTPUT_RATE);
+        const ch = audio.getChannelData(0);
+        for (let i = 0; i < pcm.length; i++) ch[i] = pcm[i] / 0x8000;
+        const src = player.createBufferSource();
+        src.buffer = audio;
+        src.connect(player.destination);
+        playAt = Math.max(playAt, player.currentTime);
+        src.start(playAt);
+        playAt += audio.duration;
+      }
+
+      // セッション
+      let running = false;
+      let ws = null;
+      let ready = false;
+      let mic = null;
+      let ctx = null;
+      let retries = 0;
+
+      function connect() {
+        const key = ui.key.value.trim();
+        const model = ui.model.value.trim() || DEFAULT_MODEL;
+        ready = false;
+        setStatus("接続中");
+        ws = new WebSocket(`${ENDPOINT}?key=${encodeURIComponent(key)}`);
+        ws.addEventListener("open", () => {
+          ws.send(
+            JSON.stringify({
+              setup: {
+                model: `models/${model}`,
+                generationConfig: {
+                  responseModalities: ["AUDIO"],
+                  translationConfig: { targetLanguageCode: ui.target.value },
+                },
+                inputAudioTranscription: {},
+                outputAudioTranscription: {},
+              },
+            }),
+          );
+        });
+        ws.addEventListener("message", async (event) => {
+          const data =
+            event.data instanceof Blob ? await event.data.text() : event.data;
+          const msg = JSON.parse(data);
+          if (msg.setupComplete) {
+            ready = true;
+            retries = 0;
+            setStatus("翻訳中", "live");
+          }
+          const sc = msg.serverContent;
+          if (sc) {
+            appendText("target", sc.outputTranscription?.text);
+            appendText("source", sc.inputTranscription?.text);
+            for (const part of sc.modelTurn?.parts ?? [])
+              if (part.inlineData?.data) play(part.inlineData.data);
+            if (sc.turnComplete || sc.interrupted) endLine();
+          }
+          if (msg.goAway)
+            setStatus(`まもなく再接続（残り ${msg.goAway.timeLeft}）`, "live");
+        });
+        ws.addEventListener("close", (event) => {
+          ready = false;
+          endLine();
+          if (!running) return;
+          // 1007 は設定の誤り。再接続しても直らない
+          if (event.code === 1007 || retries >= 5) {
+            stop(`切断：${event.code} ${event.reason || ""}`.trim());
+            return;
+          }
+          retries++;
+          setStatus(`再接続中（${retries}回目）`);
+          setTimeout(() => running && connect(), 1000 * retries);
+        });
+      }
+
+      async function start() {
+        if (!ui.key.value.trim()) {
+          ui.key.focus();
+          setStatus("API キーを入力する");
+          return;
+        }
+        save();
+        running = true;
+        ui.toggle.textContent = "停止";
+        for (const el of [ui.key, ui.model, ui.target, ui.mic])
+          el.disabled = true;
+        try {
+          mic = await navigator.mediaDevices.getUserMedia({
+            audio: {
+              deviceId: ui.mic.value ? { exact: ui.mic.value } : undefined,
+              channelCount: 1,
+              echoCancellation: true,
+              noiseSuppression: true,
+            },
+          });
+          listMics();
+          ctx = new AudioContext();
+          const url = URL.createObjectURL(
+            new Blob([workletSource], { type: "text/javascript" }),
+          );
+          await ctx.audioWorklet.addModule(url);
+          URL.revokeObjectURL(url);
+          const node = new AudioWorkletNode(ctx, "capture");
+          node.port.onmessage = ({ data }) => {
+            ui.level.value = data.peak;
+            if (ready && ws?.readyState === WebSocket.OPEN)
+              ws.send(
+                JSON.stringify({
+                  realtimeInput: {
+                    audio: {
+                      data: toBase64(data.pcm),
+                      mimeType: `audio/pcm;rate=${INPUT_RATE}`,
+                    },
+                  },
+                }),
+              );
+          };
+          ctx.createMediaStreamSource(mic).connect(node);
+        } catch (error) {
+          stop(`マイクを使えない：${error.message}`);
+          return;
+        }
+        // マイクの準備ができてから接続する（無音のまま120秒で切断されるため）
+        connect();
+      }
+
+      function stop(message = "停止中") {
+        running = false;
+        ready = false;
+        ws?.close();
+        ws = null;
+        mic?.getTracks().forEach((t) => t.stop());
+        mic = null;
+        ctx?.close();
+        ctx = null;
+        ui.level.value = 0;
+        ui.toggle.textContent = "開始";
+        for (const el of [ui.key, ui.model, ui.target, ui.mic])
+          el.disabled = false;
+        setStatus(message);
+      }
+
+      ui.toggle.addEventListener("click", () => (running ? stop() : start()));
+      ui.project.addEventListener("click", async () => {
+        document.body.classList.add("projecting");
+        await document.documentElement.requestFullscreen?.().catch(() => {});
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") document.body.classList.remove("projecting");
+      });
+      document.addEventListener("fullscreenchange", () => {
+        if (!document.fullscreenElement)
+          document.body.classList.remove("projecting");
+      });
+    </script>
+  </body>
+</html>
