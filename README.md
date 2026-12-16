@@ -808,8 +808,8 @@ Risks to discuss afterwards: password, leaks and reuse. MFA, SIM swap (tricking 
 
 1. A secure connection, trust in the other side, and the user's peace of mind are different things
 1. Whether something is safe depends on who you protect, and from what
-1. Passkeys move the job of checking a site from people to machines
-1. Dependence on whoever does the checking, recovery, and attacks outside sign-in remain
+1. Passkeys replace passwords that work anywhere with proof that works only on that site
+1. Still open: dependence on the devices and sync services that hold the keys, recovery, and attacks outside sign-in
 
 ---
 
@@ -1688,8 +1688,8 @@ AAL：Authenticator Assurance Level。AAL3 が最も高い。
 
 1. 通信の安全、相手への信頼、利用者の安心は別のもの
 1. 安全の評価は、誰を何から守るかで変わる
-1. パスキーは、サイトの真偽の確認を人間から機械へ移す
-1. 移した先への依存と、復旧と、ログインの外側の問題は残る
+1. パスキーは、どこでも使えるパスワードを、そのサイトでしか使えない証明に置き換える
+1. 残る課題：鍵を持つ端末と同期サービスへの依存、復旧、ログインの外側の問題
 
 ---
 
