@@ -91,13 +91,12 @@ section.day th, section.day td { padding-top: 2px; padding-bottom: 2px; }
 | 0:00 | First question                      | Which site do you trust?      |
 | 0:05 | Lock icon, safety, assurance, trust | What technology guarantees    |
 | 0:20 | The open Web and standards          | Who makes the rules           |
-| 0:37 | Discussion                          | Safety versus freedom         |
-| 0:45 | Impersonation tricks                | Limits of human eyes and ears |
-| 0:55 | Exercise                            | Telling domains apart         |
+| 0:40 | Impersonation tricks                | Limits of human eyes and ears |
+| 0:52 | Show of hands                       | Telling domains apart         |
 | 1:03 | What passkeys do and don't do       | Who does the checking         |
 | 1:20 | Recovery, adoption, hands-on        | What is left                  |
 
-> After the break: set up a passkey on your phone (hands-on), then discussion
+> After the break: set up a passkey on your phone (hands-on), then look back in pairs and discuss
 
 ---
 
@@ -391,30 +390,6 @@ Few participants come from the Asia-Pacific region today.
 
 ---
 
-<!-- _class: share seq -->
-<!-- _backgroundImage: url('assets/avatar-idea.jxl') -->
-<!-- _backgroundSize: 180px -->
-<!-- _backgroundPosition: right 60px bottom 40px -->
-<!-- _backgroundRepeat: no-repeat -->
-
-# Discussion: limit freedom for safety?
-
-Topic: a government demands access to encrypted messages
-
-1. In pairs, pick a role: citizen, police, telecom operator, whistleblower
-1. From that role, what do you gain and lose? (3 min)
-1. Swap roles. Does your answer change? (2 min)
-1. Share with the room (3 min)
-
-<!--
-The goal is not to vote yes or no. It's to feel how the same technology looks different from each role.
-Don't ask for personal views or your government's position. Speak as the assigned role.
-If this is hard for government officials, use app store opening as the topic instead.
-Leave the question open and move on.
--->
-
----
-
 <!-- _class: part -->
 <!-- _backgroundImage: url('assets/avatar-think.jxl') -->
 <!-- _backgroundSize: 250px -->
@@ -520,7 +495,7 @@ The real domain is `apple.com`
 1. `https://apple.com.account.example`
 1. `https://аррӏө.com`
 
-> 1 minute alone, then 2 minutes with your neighbor
+> Raise your hand for the one you think is real
 
 <!--
 Number 4 is site B from the first question. All five letters are Cyrillic.
@@ -855,6 +830,57 @@ The question that remains
 
 ---
 
+<!-- _class: part -->
+
+AFTER THE TUTORIAL
+
+# Look back
+
+## In pairs, then the whole room
+
+---
+
+<!-- _class: share seq -->
+
+# Look back at the four URLs
+
+You've now set up a passkey. Go back to the four URLs from earlier
+
+1. Which ones would a password have let through? A one-time code?
+1. What would happen on each with a passkey?
+
+> 1 minute alone, then 2 minutes with your neighbor
+
+<!--
+The answer is that a passkey for apple.com doesn't work on 2, 3, or 4. Passwords and one-time codes work on all of them if the person types them in.
+-->
+
+---
+
+<!-- _class: share seq -->
+<!-- _backgroundImage: url('assets/avatar-idea.jxl') -->
+<!-- _backgroundSize: 180px -->
+<!-- _backgroundPosition: right 60px bottom 40px -->
+<!-- _backgroundRepeat: no-repeat -->
+
+# Discussion: limit freedom for safety?
+
+Topic: a government demands access to encrypted messages
+
+1. In pairs, pick a role: citizen, police, telecom operator, whistleblower
+1. From that role, what do you gain and lose? (3 min)
+1. Swap roles. Does your answer change? (2 min)
+1. Share with the room (3 min)
+
+<!--
+The goal is not to vote yes or no. It's to feel how the same technology looks different from each role.
+Don't ask for personal views or your government's position. Speak as the assigned role.
+If this is hard for government officials, use app store opening as the topic instead.
+Leave the question open. It feeds into the closing question
+-->
+
+---
+
 <!-- _class: cover seq -->
 <!-- _paginate: false -->
 <!-- _backgroundImage: url('assets/avatar-wave.jxl') -->
@@ -937,13 +963,12 @@ section.day th, section.day td { padding-top: 2px; padding-bottom: 2px; }
 | 0:00 | 最初の問い                 | どちらのサイトを信頼するか |
 | 0:05 | 鍵マーク、安全、安心、信頼 | 技術が保証する範囲         |
 | 0:20 | 開かれた Web と標準化      | Web のルールを決める人     |
-| 0:37 | 討議                       | 安全と自由の対立           |
-| 0:45 | なりすましの手口           | 人間の目と耳の限界         |
-| 0:55 | 演習                       | ドメインの判別             |
+| 0:40 | なりすましの手口           | 人間の目と耳の限界         |
+| 0:52 | 挙手                       | ドメインの判別             |
 | 1:03 | パスキーの本質と射程       | 確かめる役割の移動         |
 | 1:20 | 復旧、普及、ハンズオンへ   | 残る課題                   |
 
-> 後半はスマートフォンでのパスキー設定（ハンズオン）とディスカッション
+> 休憩の後：スマートフォンでのパスキー設定（ハンズオン）、ペアでの振り返り、討議
 
 <!--
 理念45分（導入を含む）、啓蒙45分。
@@ -1245,30 +1270,6 @@ RFC 8890 のエンドユーザー：インターネットを使う人間。サ�
 
 ---
 
-<!-- _class: share seq -->
-<!-- _backgroundImage: url('assets/avatar-idea.jxl') -->
-<!-- _backgroundSize: 180px -->
-<!-- _backgroundPosition: right 60px bottom 40px -->
-<!-- _backgroundRepeat: no-repeat -->
-
-# 討議：安全のために、自由を制限すべきか
-
-題材：政府による、暗号化された通信の内容の開示要求
-
-1. 2人1組で立場を選ぶ：市民、捜査機関、通信事業者、内部告発者
-1. その立場で得るものと失うもの（3分）
-1. 立場を交換して、判断が変わるか（2分）
-1. 全体で共有（3分）
-
-<!--
-賛否を決めることが目的ではない。同じ技術の評価が、立場によって変わることを体験する。
-参加者個人や自国政府の見解を求めない。割り当てられた立場としての発言。
-行政官に答えにくい場合の代替題材：アプリストアの開放。
-結論は出さず、問いを残して啓蒙へ。
--->
-
----
-
 <!-- _class: part -->
 <!-- _backgroundImage: url('assets/avatar-think.jxl') -->
 <!-- _backgroundSize: 250px -->
@@ -1374,7 +1375,7 @@ QR コードはメールのフィルターを通りやすく、読み取りは�
 1. `https://apple.com.account.example`
 1. `https://аррӏө.com`
 
-> 1人で1分、隣の人と2分
+> 正規だと思うものに手を挙げる
 
 <!--
 4番は、冒頭の「信頼できるサイトはどちらか」の B と同じドメイン。全5文字がキリル文字。
@@ -1472,7 +1473,7 @@ NIST は定期的なパスワード変更と、文字種の組み合わせの要
 
 # パスキーの仕組み
 
-![w:1060 スマートフォンが秘密鍵を持ち、顔、指紋、PIN で解除する。apple.com は公開鍵だけを持つ。サイトがチャレンジを送り、ブラウザーがドメインを照合し、端末が署名し、サイトが公開鍵で検証する](assets/diagrams/passkey-basics.svg)
+![w:1060 スマートフォンがプライベート鍵を持ち、顔、指紋、PIN で解除する。apple.com は公開鍵だけを持つ。サイトがチャレンジを送り、ブラウザーがドメインを照合し、端末が署名し、サイトが公開鍵で検証する](assets/diagrams/passkey-basics.svg)
 
 > 顔や指紋は、端末の中で鍵を解除するだけ。サイトには送られない
 
@@ -1523,12 +1524,12 @@ NIST は定期的なパスワード変更と、文字種の組み合わせの要
 
 # 同期型パスキーは、二要素か
 
-| 観点               | 端末固定型          | 同期型                       |
-| ------------------ | ------------------- | ---------------------------- |
-| 秘密鍵の場所       | 一つの端末の中      | 同期サービス経由で複数の端末 |
-| 「所有」の対象     | 端末                | 端末と、同期用アカウント     |
-| 端末をなくしたとき | 再登録              | 同期先から復元               |
-| NIST の保証レベル  | 条件を満たせば AAL3 | AAL2 まで                    |
+| 観点                 | 端末固定型          | 同期型                       |
+| -------------------- | ------------------- | ---------------------------- |
+| プライベート鍵の場所 | 一つの端末の中      | 同期サービス経由で複数の端末 |
+| 「所有」の対象       | 端末                | 端末と、同期用アカウント     |
+| 端末をなくしたとき   | 再登録              | 同期先から復元               |
+| NIST の保証レベル    | 条件を満たせば AAL3 | AAL2 まで                    |
 
 移行しやすさと引き換えに、「所有」の前提が変わった
 
@@ -1536,7 +1537,7 @@ NIST は定期的なパスワード変更と、文字種の組み合わせの要
 
 <!--
 AAL：Authenticator Assurance Level。AAL3 が最も高い。
-同期型は利便性で普及を進めた一方、秘密鍵が端末から出ないという従来の前提を変えた。
+同期型は利便性で普及を進めた一方、プライベート鍵が端末から出ないという従来の前提を変えた。
 二要素と呼べるかには議論がある。要素の数だけでなく、防げる攻撃で評価する。
 -->
 
@@ -1706,6 +1707,57 @@ SIM スワップ：携帯電話事業者をだまして、他人の電話番号�
 # 確かめる役割を、<br>誰に、どの条件で任せるか
 
 > 後半：パスキーの設定と、制度の信頼についての討議
+
+---
+
+<!-- _class: part -->
+
+チュートリアルの後
+
+# 振り返り
+
+## ペアで、そして全体で
+
+---
+
+<!-- _class: share seq -->
+
+# 4つの URL を振り返る
+
+パスキーを設定した後で、先ほどの4つの URL に戻る
+
+1. パスワードなら、どれで通ってしまうか。ワンタイムコードなら
+1. パスキーなら、それぞれで何が起きるか
+
+> 1人で1分、隣の人と2分
+
+<!--
+答え：apple.com のパスキーは 2、3、4 では使えない。パスワードとワンタイムコードは、人が入力すればどれでも通る。
+-->
+
+---
+
+<!-- _class: share seq -->
+<!-- _backgroundImage: url('assets/avatar-idea.jxl') -->
+<!-- _backgroundSize: 180px -->
+<!-- _backgroundPosition: right 60px bottom 40px -->
+<!-- _backgroundRepeat: no-repeat -->
+
+# 討議：安全のために、自由を制限すべきか
+
+題材：政府による、暗号化された通信の内容の開示要求
+
+1. 2人1組で立場を選ぶ：市民、捜査機関、通信事業者、内部告発者
+1. その立場で得るものと失うもの（3分）
+1. 立場を交換して、判断が変わるか（2分）
+1. 全体で共有（3分）
+
+<!--
+賛否を決めることが目的ではない。同じ技術の評価が、立場によって変わることを体験する。
+参加者個人や自国政府の見解を求めない。割り当てられた立場としての発言。
+行政官に答えにくい場合の代替題材：アプリストアの開放。
+結論は出さず、問いを残す。最後の問いにつながる。
+-->
 
 ---
 
