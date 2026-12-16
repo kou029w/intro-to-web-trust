@@ -788,16 +788,16 @@ If participants come from these countries, ask them to add or correct.
 
 # Hands-on: three methods in order
 
-![w:1100 Step 1, password: you check the domain. Risks are leaks, reuse, and phishing. Step 2, MFA with SMS or OTP: you still check. Risks are SIM swap and OTP relay. Step 3, passkey: the browser checks. The risk is recovery after losing the phone](assets/diagrams/en/who-checks.svg)
+![w:1100 1, password: proof is what you know, you enter it, it works on a fake site. 2, MFA: what you know and have, you copy a code, it works on a fake site through a relay. 3, passkey: what you have, your device signs, it doesn't work on a fake site. From passwords that work anywhere to proof that works only on that site](assets/diagrams/en/who-checks.svg)
 
 On your own phone, in the demo site after the break
 
-> MFA: multi-factor authentication. OTP: one-time password. SIM swap: tricking a carrier into moving your phone number to the attacker's SIM
+> MFA: multi-factor authentication. OTP: one-time password
 
 <!--
 After the break, participants scan the demo site's QR code with their phones.
 The demo site is a fictional service. Don't use real accounts.
-SIM swap: tricking a carrier into issuing a SIM for someone else's phone number.
+Risks to discuss afterwards: password, leaks and reuse. MFA, SIM swap (tricking a carrier into issuing a SIM for someone else's number) and OTP relay. Passkey, recovery after losing the phone.
 -->
 
 ---
@@ -1668,16 +1668,16 @@ AAL：Authenticator Assurance Level。AAL3 が最も高い。
 
 # ハンズオンで、3つの方式を順に試す
 
-![w:1100 1 パスワード：あなたがドメインを確かめる。リスクは漏えい、使い回し、フィッシング。2 多要素認証：まだあなたが確かめる。リスクは SIM スワップ、OTP の中継。3 パスキー：ブラウザーが確かめる。リスクは端末をなくしたときの復旧](assets/diagrams/who-checks.svg)
+![w:1100 1 パスワード：証明は知識、入力は人、偽サイトで使える。2 多要素認証：知識と所有、人がコードを書き写す、中継されて偽サイトで使える。3 パスキー：所有、端末が署名する、偽サイトで使えない。どこでも使えるパスワードから、そのサイトでしか使えない証明へ](assets/diagrams/who-checks.svg)
 
 休憩の後、自分のスマートフォンでデモサイトを使う
 
-> 多要素認証（MFA）：複数の要素で本人を確かめる方式。OTP：ワンタイムパスワード。SIM スワップ：携帯電話事業者をだまして、電話番号を攻撃者の SIM に移させる攻撃
+> 多要素認証（MFA）：複数の要素で本人を確かめる方式。OTP：ワンタイムパスワード
 
 <!--
 休憩の後、スマートフォンでデモサイトの QR コードを読み取って始める。
 デモサイトは架空のサービス。実在のアカウントは使わない。
-SIM スワップ：携帯電話事業者をだまして、他人の電話番号の SIM を再発行させる攻撃。
+試した後に考えるリスク：パスワードは漏えいと使い回し。多要素認証は SIM スワップ（携帯電話事業者をだまして、他人の電話番号の SIM を再発行させる攻撃）と OTP の中継。パスキーは端末をなくしたときの復旧。
 -->
 
 ---
