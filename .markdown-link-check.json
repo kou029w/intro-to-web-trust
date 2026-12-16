@@ -1,3 +1,6 @@
 {
-  "ignorePatterns": [{ "pattern": "^https://www\\.jftc\\.go\\.jp/" }]
+  "ignorePatterns": [
+    { "pattern": "^https://www\\.jftc\\.go\\.jp/" },
+    { "pattern": "^#[0-9]+$" }
+  ]
 }

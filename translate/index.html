@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="ja">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="referrer" content="no-referrer" />
-    <title>リアルタイム翻訳</title>
+    <title>Live translation / リアルタイム翻訳</title>
     <style>
       :root {
         --ink: #353c48;
@@ -154,23 +154,23 @@
   </head>
   <body>
     <header>
-      <h1>リアルタイム翻訳</h1>
+      <h1>Live translation / リアルタイム翻訳</h1>
       <label>
-        API キー
+        API key / API キー
         <input
           id="key"
           type="password"
           autocomplete="off"
           spellcheck="false"
-          placeholder="Gemini API キー"
+          placeholder="Gemini API key"
         />
       </label>
       <label class="check">
         <input id="remember" type="checkbox" />
-        この端末に保存
+        Remember on this device / この端末に保存
       </label>
       <label>
-        モデル
+        Model / モデル
         <input id="model" list="models" spellcheck="false" />
         <datalist id="models">
           <option value="gemini-3.5-live-translate-preview"></option>
@@ -178,44 +178,49 @@
         </datalist>
       </label>
       <label>
-        翻訳先
+        Translate to / 翻訳先
         <select id="target">
-          <option value="en">英語 (en)</option>
-          <option value="ja">日本語 (ja)</option>
-          <option value="zh">中国語 (zh)</option>
-          <option value="ko">韓国語 (ko)</option>
-          <option value="id">インドネシア語 (id)</option>
-          <option value="th">タイ語 (th)</option>
-          <option value="vi">ベトナム語 (vi)</option>
-          <option value="ms">マレー語 (ms)</option>
-          <option value="hi">ヒンディー語 (hi)</option>
+          <option value="en">English / 英語 (en)</option>
+          <option value="ja">Japanese / 日本語 (ja)</option>
+          <option value="zh">Chinese / 中国語 (zh)</option>
+          <option value="ko">Korean / 韓国語 (ko)</option>
+          <option value="id">Indonesian / インドネシア語 (id)</option>
+          <option value="th">Thai / タイ語 (th)</option>
+          <option value="vi">Vietnamese / ベトナム語 (vi)</option>
+          <option value="ms">Malay / マレー語 (ms)</option>
+          <option value="hi">Hindi / ヒンディー語 (hi)</option>
         </select>
       </label>
       <label>
-        マイク
+        Microphone / マイク
         <select id="mic">
-          <option value="">既定のマイク</option>
+          <option value="">Default mic / 既定のマイク</option>
         </select>
       </label>
       <label class="check">
         <input id="speak" type="checkbox" />
-        翻訳音声を再生
+        Play translated audio / 翻訳音声を再生
       </label>
-      <button id="toggle" class="primary" type="button">開始</button>
-      <button id="project" type="button" title="Esc で戻る">投影</button>
+      <button id="toggle" class="primary" type="button">Start / 開始</button>
+      <button id="project" type="button" title="Esc to exit / Esc で戻る">
+        Project / 投影
+      </button>
     </header>
 
     <main id="captions" aria-live="polite">
       <p class="placeholder">
+        Enter an API key and press Start. Translations of what you say appear
+        here.<br />
         API キーを入力して「開始」を押すと、話した言葉の翻訳がここに表示される
       </p>
     </main>
 
     <footer>
-      <span id="status">停止中</span>
+      <span id="status">Stopped / 停止中</span>
       <meter id="level" min="0" max="1" value="0"></meter>
       <span class="note"
-        >音声は Google の Gemini API に直接送られる。API
+        >Audio goes straight to Google's Gemini API. The API key never leaves
+        this page. / 音声は Google の Gemini API に直接送られる。API
         キーはこのページの外に送られない</span
       >
     </footer>
@@ -245,7 +250,7 @@
         level: $("level"),
       };
 
-      // 設定の読み込み。API キーは「この端末に保存」を選んだときだけ保存する
+      // 設定の読み込み。API キーは「Remember on this device / この端末に保存」を選んだときだけ保存する
       const saved = JSON.parse(localStorage.getItem(STORE) ?? "{}");
       ui.key.value = saved.key ?? "";
       ui.remember.checked = Boolean(saved.key);
@@ -283,11 +288,11 @@
       async function listMics() {
         const devices = await navigator.mediaDevices.enumerateDevices();
         const current = ui.mic.value || saved.mic || "";
-        ui.mic.replaceChildren(new Option("既定のマイク", ""));
+        ui.mic.replaceChildren(new Option("Default mic / 既定のマイク", ""));
         for (const d of devices.filter(
           (d) => d.kind === "audioinput" && d.deviceId,
         ))
-          ui.mic.append(new Option(d.label || "マイク", d.deviceId));
+          ui.mic.append(new Option(d.label || "Microphone", d.deviceId));
         ui.mic.value = [...ui.mic.options].some((o) => o.value === current)
           ? current
           : "";
@@ -391,7 +396,7 @@
         const key = ui.key.value.trim();
         const model = ui.model.value.trim() || DEFAULT_MODEL;
         ready = false;
-        setStatus("接続中");
+        setStatus("Connecting / 接続中");
         ws = new WebSocket(`${ENDPOINT}?key=${encodeURIComponent(key)}`);
         ws.addEventListener("open", () => {
           ws.send(
@@ -415,7 +420,7 @@
           if (msg.setupComplete) {
             ready = true;
             retries = 0;
-            setStatus("翻訳中", "live");
+            setStatus("Translating / 翻訳中", "live");
           }
           const sc = msg.serverContent;
           if (sc) {
@@ -426,7 +431,10 @@
             if (sc.turnComplete || sc.interrupted) endLine();
           }
           if (msg.goAway)
-            setStatus(`まもなく再接続（残り ${msg.goAway.timeLeft}）`, "live");
+            setStatus(
+              `Reconnecting soon / まもなく再接続 (${msg.goAway.timeLeft})`,
+              "live",
+            );
         });
         ws.addEventListener("close", (event) => {
           ready = false;
@@ -434,11 +442,13 @@
           if (!running) return;
           // 1007 は設定の誤り。再接続しても直らない
           if (event.code === 1007 || retries >= 5) {
-            stop(`切断：${event.code} ${event.reason || ""}`.trim());
+            stop(
+              `Disconnected / 切断: ${event.code} ${event.reason || ""}`.trim(),
+            );
             return;
           }
           retries++;
-          setStatus(`再接続中（${retries}回目）`);
+          setStatus(`Reconnecting / 再接続中 (${retries})`);
           setTimeout(() => running && connect(), 1000 * retries);
         });
       }
@@ -446,12 +456,12 @@
       async function start() {
         if (!ui.key.value.trim()) {
           ui.key.focus();
-          setStatus("API キーを入力する");
+          setStatus("Enter an API key / API キーを入力する");
           return;
         }
         save();
         running = true;
-        ui.toggle.textContent = "停止";
+        ui.toggle.textContent = "Stop / 停止";
         for (const el of [ui.key, ui.model, ui.target, ui.mic])
           el.disabled = true;
         try {
@@ -487,14 +497,14 @@
           };
           ctx.createMediaStreamSource(mic).connect(node);
         } catch (error) {
-          stop(`マイクを使えない：${error.message}`);
+          stop(`Microphone unavailable / マイクを使えない: ${error.message}`);
           return;
         }
         // マイクの準備ができてから接続する（無音のまま120秒で切断されるため）
         connect();
       }
 
-      function stop(message = "停止中") {
+      function stop(message = "Stopped / 停止中") {
         running = false;
         ready = false;
         ws?.close();
@@ -504,7 +514,7 @@
         ctx?.close();
         ctx = null;
         ui.level.value = 0;
-        ui.toggle.textContent = "開始";
+        ui.toggle.textContent = "Start / 開始";
         for (const el of [ui.key, ui.model, ui.target, ui.mic])
           el.disabled = false;
         setStatus(message);
