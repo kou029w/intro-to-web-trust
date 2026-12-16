@@ -771,15 +771,15 @@ The October figure covers 15 major services. Over a third of successful sign-ins
 | Consumers | Know about passkeys                      | 90%      |
 | Consumers | Turned them on for at least one account  | 75%      |
 | Companies | Use a phishable method for daily sign-in | **57%**  |
-| Companies | Rollout delayed by legacy compatibility  | 38%      |
-| Companies | Rollout delayed by budget, recovery      | 35%, 33% |
+| Companies | Barrier: legacy system compatibility     | 38%      |
+| Companies | Barrier: budget, account recovery        | 35%, 33% |
 
 The challenge has moved from awareness to use, and from rollout to retiring passwords
 
 > Source: FIDO Alliance, State of Passkeys 2026. 11,000 consumers in 10 countries, 1,400 enterprise decision makers
 
 <!--
-The delay reasons (38%, 35%, 33%) come from an article about the report. Check them against the report's tables.
+Barriers: share rating each as a barrier to rollout or a reason to delay (Q14). 57%: share naming a phishable method as employees' primary sign-in (Q10). Breakdown: password plus authenticator app 28%, password plus SMS or email code 18%, password only 11%. 90% is "aware" (only 7% not familiar at all).
 Most participants' countries may not be among the 10 surveyed.
 Adoption rates don't tell you whether passkeys fit your country.
 -->
@@ -1625,15 +1625,15 @@ AAL：Authenticator Assurance Level。AAL3 が最も高い。
 | 消費者 | パスキーを知っている                   | 90%      |
 | 消費者 | 一つ以上のアカウントで有効にした       | 75%      |
 | 企業   | 日常のログインに、耐性のない方式を使う | **57%**  |
-| 企業   | 導入が遅れた理由：旧システムとの互換性 | 38%      |
-| 企業   | 導入が遅れた理由：予算、復旧           | 35%、33% |
+| 企業   | 導入の障壁：旧システムとの互換性       | 38%      |
+| 企業   | 導入の障壁：予算、アカウントの復旧     | 35%、33% |
 
 課題は、認知から利用へ、導入からパスワードの廃止へ移った
 
 > 出典：FIDO Alliance, State of Passkeys 2026。10か国の消費者11,000人、企業の意思決定者1,400人
 
 <!--
-導入が遅れた理由の割合（38%、35%、33%）は、報告書を紹介した記事に基づく。報告書の表との照合が必要。
+障壁：導入や延期の障壁として挙げた割合（Q14）。57%：従業員の主なログイン方式がフィッシング耐性のない方式だと答えた組織の割合（Q10）。内訳はパスワードと認証アプリ 28%、パスワードと SMS やメールのコード 18%、パスワードのみ 11%。90% は「知っている」（まったく知らないは 7%）。
 調査対象の10か国に、参加者の国の多くは含まれない可能性。
 普及率は、自国に適しているかの根拠にはならない。
 -->
