@@ -15,6 +15,7 @@ description: Passkeys, digital identity, and the future of digital trust / パ�
 <!-- _backgroundSize: 210px -->
 <!-- _backgroundPosition: right 70px bottom 30px -->
 <!-- _backgroundRepeat: no-repeat -->
+<!-- _footer: "![h:24](assets/cc-by.svg) © 2026 Kohei Watanabe [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)" -->
 
 ![WebDINO Japan](assets/webdino-logo-horizontal.svg)
 
@@ -936,6 +937,7 @@ Leave the question open. It feeds into the closing question.
 <!-- _backgroundSize: 210px -->
 <!-- _backgroundPosition: right 70px bottom 30px -->
 <!-- _backgroundRepeat: no-repeat -->
+<!-- _footer: "![h:24](assets/cc-by.svg) © 2026 渡邉浩平 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)" -->
 
 ![WebDINO Japan](assets/webdino-logo-horizontal.svg)
 
@@ -1905,9 +1907,20 @@ Via Wikimedia Commons. Resized and cropped / Wikimedia Commons より。縮小�
 
 ---
 
+<style scoped>
+section p:has(small) { font-size: 18px; line-height: 1.6; }
+section small { font-size: 1em; }
+</style>
+
 ## Feedback / フィードバック
 
 [Edit / 編集する](https://github.com/kou029w/intro-to-web-trust/edit/main/README.md) / [Report an issue / 問題を報告する](https://github.com/kou029w/intro-to-web-trust/issues/new)
+
+![h:28](assets/cc-by.svg)
+
+<small>© 2026 Kohei Watanabe / 渡邉浩平. Licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) (except logos, illustrations, screenshots and photos) / この資料は [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja) で利用できます（ロゴ、イラスト、スクリーンショット、写真を除く）</small>
+<small>Photos follow the licenses in the image credits / 写真は画像クレジットに記載の各ライセンスに従う</small>
+<small>The WebDINO logo is a registered trademark of WebDINO Japan (Reg. No. 6056882) / WebDINO のロゴは一般社団法人 WebDINO Japan の登録商標です（商標登録第 6056882 号）</small>
 
 <script type="module">
 document.querySelectorAll('a:not([href^="#"])').forEach(function (a) {
