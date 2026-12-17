@@ -189,8 +189,11 @@ Ask: in your country, who do the measures "for safety" protect?
 ---
 
 <!-- _class: cover -->
+<!-- _footer: "Photo: [Nick Webb](https://commons.wikimedia.org/wiki/File:This_is_for_Everyone.jpg), CC BY 2.0" -->
 
 # "This is for everyone."
+
+![bg left:44%](assets/photos/this-is-for-everyone.webp)
 
 > Tim Berners-Lee, inventor of the Web, at the London 2012 Olympics opening ceremony
 
@@ -216,8 +219,11 @@ Review doesn't catch every bad app.
 ---
 
 <!-- _class: compare -->
+<!-- _footer: "Photo: [Acabashi](https://commons.wikimedia.org/wiki/File:%27Lion_Gate%27_to_the_Walled_Garden_of_Parham_House,_West_Sussex,_England.jpg), CC BY-SA 4.0" -->
 
 # Walls have value too
+
+![bg right:28%](assets/photos/walled-garden.webp)
 
 |            | Walled garden                             | Open Web                                |
 | ---------- | ----------------------------------------- | --------------------------------------- |
@@ -303,8 +309,11 @@ HTML is maintained by WHATWG in cooperation with W3C, if someone asks.
 ---
 
 <!-- _class: cover -->
+<!-- _footer: "Photo: [Garrett A. Wollman](https://commons.wikimedia.org/wiki/File:David_D_Clark_in_office_%28cropped%29.jpg), CC BY 3.0" -->
 
 # "We reject: kings, presidents and voting."
+
+![bg left:34%](assets/photos/david-clark.webp)
 
 > David Clark (1992). Source: RFC 7282, On Consensus and Humming in the IETF (2014)
 
@@ -414,8 +423,11 @@ PART 2
 ---
 
 <!-- _class: compare late-note -->
+<!-- _footer: "Image: [Andrew Levine](https://commons.wikimedia.org/wiki/File:PhishingTrustedBank.png), public domain" -->
 
 # Phishing is still on the rise
+
+![bg right:30% contain](assets/photos/phishing-email.webp)
 
 | Period          | Phishing attacks observed |
 | --------------- | ------------------------- |
@@ -650,8 +662,18 @@ The public key cryptography comes in the hands-on session.
 ---
 
 <!-- _class: compare late-note -->
+<!-- _footer: "Photo: [Aldolat](https://commons.wikimedia.org/wiki/File:Yubikey4.jpg), CC BY-SA 4.0" -->
+
+<style scoped>
+section table { font-size: 23px; }
+section th, section td { padding-top: 2px; padding-bottom: 2px; }
+section h1 { margin-bottom: 20px; }
+section > p { font-size: 28px; }
+</style>
 
 # Are synced passkeys two factors?
+
+![bg right:22%](assets/photos/yubikey.webp)
 
 |                      | Device-bound               | Synced                                 |
 | -------------------- | -------------------------- | -------------------------------------- |
@@ -1088,8 +1110,11 @@ Web は初対面の相手と日常的にやりとりする場。だから信頼�
 ---
 
 <!-- _class: cover -->
+<!-- _footer: "写真：[Nick Webb](https://commons.wikimedia.org/wiki/File:This_is_for_Everyone.jpg), CC BY 2.0" -->
 
 # "This is for everyone."
+
+![bg left:44%](assets/photos/this-is-for-everyone.webp)
 
 これはすべての人のためのもの
 
@@ -1117,8 +1142,11 @@ Walled Garden（囲われた庭）：管理者が参加者とコンテンツを�
 ---
 
 <!-- _class: compare -->
+<!-- _footer: "写真：[Acabashi](https://commons.wikimedia.org/wiki/File:%27Lion_Gate%27_to_the_Walled_Garden_of_Parham_House,_West_Sussex,_England.jpg), CC BY-SA 4.0" -->
 
 # 囲うことにも価値がある
+
+![bg right:28%](assets/photos/walled-garden.webp)
 
 | 観点             | Walled Garden                  | オープンな Web       |
 | ---------------- | ------------------------------ | -------------------- |
@@ -1204,8 +1232,11 @@ HTML の仕様は現在 WHATWG が維持し、W3C と協力関係にある。質
 ---
 
 <!-- _class: cover -->
+<!-- _footer: "写真：[Garrett A. Wollman](https://commons.wikimedia.org/wiki/File:David_D_Clark_in_office_%28cropped%29.jpg), CC BY 3.0" -->
 
 # "We reject: kings, presidents and voting."
+
+![bg left:34%](assets/photos/david-clark.webp)
 
 王も大統領も投票も拒否する
 
@@ -1317,8 +1348,11 @@ PART 2
 ---
 
 <!-- _class: compare late-note -->
+<!-- _footer: "画像：[Andrew Levine](https://commons.wikimedia.org/wiki/File:PhishingTrustedBank.png), パブリックドメイン" -->
 
 # フィッシングは今も増加
+
+![bg right:30% contain](assets/photos/phishing-email.webp)
 
 | 時期         | 観測されたフィッシング攻撃       |
 | ------------ | -------------------------------- |
@@ -1553,8 +1587,18 @@ NIST は定期的なパスワード変更と、文字種の組み合わせの要
 ---
 
 <!-- _class: compare late-note -->
+<!-- _footer: "写真：[Aldolat](https://commons.wikimedia.org/wiki/File:Yubikey4.jpg), CC BY-SA 4.0" -->
+
+<style scoped>
+section table { font-size: 23px; }
+section th, section td { padding-top: 2px; padding-bottom: 2px; }
+section h1 { margin-bottom: 20px; }
+section > p { font-size: 28px; }
+</style>
 
 # 同期型パスキーは、二要素か
+
+![bg right:22%](assets/photos/yubikey.webp)
 
 | 観点                 | 端末固定型          | 同期型                       |
 | -------------------- | ------------------- | ---------------------------- |
@@ -1844,6 +1888,20 @@ AAL：Authenticator Assurance Level。AAL3 が最も高い。
 - GovTech Singapore, [Singpass](https://www.tech.gov.sg/media/singpass-launches-passkeys-a-safer-login-method/)
 - HID, [フィリピン中央銀行の規則](https://fidoalliance.org/back-end-news-hid-offers-passwordless-authentication-to-support-bsp-compliance/)
 - Authsignal, [インド準備銀行の規則](https://authsignal.com/blog/articles/passwordless-authentication-in-2025-the-year-passkeys-went-mainstream)
+
+---
+
+<!-- _class: refs -->
+
+# Image credits / 画像クレジット
+
+Via Wikimedia Commons. Resized and cropped / Wikimedia Commons より。縮小、トリミングして使用
+
+- Nick Webb, [This is for Everyone](https://commons.wikimedia.org/wiki/File:This_is_for_Everyone.jpg), 2012, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)
+- Acabashi, ['Lion Gate' to the Walled Garden of Parham House](https://commons.wikimedia.org/wiki/File:%27Lion_Gate%27_to_the_Walled_Garden_of_Parham_House,_West_Sussex,_England.jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+- Garrett A. Wollman, [David D Clark in office](https://commons.wikimedia.org/wiki/File:David_D_Clark_in_office_%28cropped%29.jpg), [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)
+- Andrew Levine, [PhishingTrustedBank.png](https://commons.wikimedia.org/wiki/File:PhishingTrustedBank.png), public domain / パブリックドメイン
+- Aldolat, [Yubikey4.jpg](https://commons.wikimedia.org/wiki/File:Yubikey4.jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
 
 ---
 
