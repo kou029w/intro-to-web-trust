@@ -578,8 +578,17 @@ OTPs aren't useless. They stop reuse of leaked passwords.
 ---
 
 <!-- _class: compare late-note -->
+<!-- _footer: "Screenshot: KeePassXC, [VulcanSphere](https://commons.wikimedia.org/wiki/File:KeePassXC_2.7.10_entries_screenshot.webp), GPL-2.0-or-later" -->
+
+<style scoped>
+section table { font-size: 23px; }
+section th, section td { padding-top: 2px; padding-bottom: 2px; }
+section > p { font-size: 28px; }
+</style>
 
 # Password managers already solved this
+
+![bg right:32% contain](assets/photos/keepassxc.webp)
 
 | Problem    | Done by hand             | Password manager           |
 | ---------- | ------------------------ | -------------------------- |
@@ -1497,8 +1506,17 @@ OTP が無意味という主張ではない。漏えいしたパスワードの�
 ---
 
 <!-- _class: compare late-note -->
+<!-- _footer: "画面：KeePassXC, [VulcanSphere](https://commons.wikimedia.org/wiki/File:KeePassXC_2.7.10_entries_screenshot.webp), GPL-2.0-or-later" -->
+
+<style scoped>
+section table { font-size: 23px; }
+section th, section td { padding-top: 2px; padding-bottom: 2px; }
+section > p { font-size: 28px; }
+</style>
 
 # パスワードマネージャは、すでに解いていた
+
+![bg right:32% contain](assets/photos/keepassxc.webp)
 
 | 問題     | 人間が管理       | パスワードマネージャ   |
 | -------- | ---------------- | ---------------------- |
@@ -1885,6 +1903,7 @@ Via Wikimedia Commons. Resized and cropped / Wikimedia Commons より。縮小�
 - Garrett A. Wollman, [David D Clark in office](https://commons.wikimedia.org/wiki/File:David_D_Clark_in_office_%28cropped%29.jpg), [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)
 - Andrew Levine, [PhishingTrustedBank.png](https://commons.wikimedia.org/wiki/File:PhishingTrustedBank.png), public domain / パブリックドメイン
 - Aldolat, [Yubikey4.jpg](https://commons.wikimedia.org/wiki/File:Yubikey4.jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+- KeePassXC Team, VulcanSphere, [KeePassXC 2.7.10 entries screenshot](https://commons.wikimedia.org/wiki/File:KeePassXC_2.7.10_entries_screenshot.webp), [GPL-2.0-or-later](https://www.gnu.org/licenses/old-licenses/gpl-2.0.html)
 
 ---
 
