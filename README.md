@@ -804,6 +804,23 @@ Risks to discuss afterwards: password, leaks and reuse. MFA, SIM swap (tricking 
 
 <!-- _class: seq -->
 
+# Hands-on: open the demo site
+
+![w:320 QR code for the demo site](assets/qr-hands-on.svg)
+
+[auth-playground.webdinojp.workers.dev/?w=apt-2027](https://auth-playground.webdinojp.workers.dev/?w=apt-2027)
+
+> Source: [shandyG/authentication-playground](https://github.com/shandyG/authentication-playground)
+
+<!--
+Scan the QR code with your phone's camera. The URL is printed below it for those who prefer to type it.
+The demo site is a fictional service. Don't use real accounts or real passwords.
+-->
+
+---
+
+<!-- _class: seq -->
+
 # Summary
 
 1. A secure connection, trust in the other side, and the user's peace of mind are different things
@@ -1678,6 +1695,23 @@ AAL：Authenticator Assurance Level。AAL3 が最も高い。
 休憩の後、スマートフォンでデモサイトの QR コードを読み取って始める。
 デモサイトは架空のサービス。実在のアカウントは使わない。
 試した後に考えるリスク：パスワードは漏えいと使い回し。多要素認証は SIM スワップ（携帯電話事業者をだまして、他人の電話番号の SIM を再発行させる攻撃）と OTP の中継。パスキーは端末をなくしたときの復旧。
+-->
+
+---
+
+<!-- _class: seq -->
+
+# ハンズオンのデモサイトを開く
+
+![w:320 デモサイトの QR コード](assets/qr-hands-on.svg)
+
+[auth-playground.webdinojp.workers.dev/?w=apt-2027](https://auth-playground.webdinojp.workers.dev/?w=apt-2027)
+
+> ソースコード：[shandyG/authentication-playground](https://github.com/shandyG/authentication-playground)
+
+<!--
+スマートフォンのカメラで QR コードを読み取る。入力したい人向けに、下に URL を表示。
+デモサイトは架空のサービス。実在のアカウントや普段のパスワードは使わない。
 -->
 
 ---
