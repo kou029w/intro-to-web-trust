@@ -20,11 +20,11 @@ description: Passkeys, digital identity, and the future of digital trust / パ�
 
 ## Part 1: ideas and awareness
 
-# Rethinking trust on the Web
+# <a id="en"></a>Rethinking trust on the Web
 
 Passkeys, digital identity, and the future of digital trust
 
-> January 25, 2027 · [日本語版](#44)
+> January 25, 2027 · [日本語版](#ja)
 
 ---
 
@@ -804,6 +804,23 @@ Risks to discuss afterwards: password, leaks and reuse. MFA, SIM swap (tricking 
 
 <!-- _class: seq -->
 
+# Hands-on: open the demo site
+
+![w:320 QR code for the demo site](assets/qr-hands-on.svg)
+
+[auth-playground.webdinojp.workers.dev/?w=apt-2027](https://auth-playground.webdinojp.workers.dev/?w=apt-2027)
+
+> Source: [shandyG/authentication-playground](https://github.com/shandyG/authentication-playground)
+
+<!--
+Scan the QR code with your phone's camera. The URL is printed below it for those who prefer to type it.
+The demo site is a fictional service. Don't use real accounts or real passwords.
+-->
+
+---
+
+<!-- _class: seq -->
+
 # Summary
 
 1. A secure connection, trust in the other side, and the user's peace of mind are different things
@@ -892,11 +909,11 @@ Leave the question open. It feeds into the closing question
 
 ## 第1部 理念と啓蒙
 
-# Web の「信頼」を問い直す
+# <a id="ja"></a>Web の「信頼」を問い直す
 
 パスキー、デジタル ID、デジタルトラストの未来
 
-> 2027年1月25日 · [English](#1)
+> 2027年1月25日 · [English](#en)
 
 ---
 
@@ -1684,6 +1701,23 @@ AAL：Authenticator Assurance Level。AAL3 が最も高い。
 
 <!-- _class: seq -->
 
+# ハンズオンのデモサイトを開く
+
+![w:320 デモサイトの QR コード](assets/qr-hands-on.svg)
+
+[auth-playground.webdinojp.workers.dev/?w=apt-2027](https://auth-playground.webdinojp.workers.dev/?w=apt-2027)
+
+> ソースコード：[shandyG/authentication-playground](https://github.com/shandyG/authentication-playground)
+
+<!--
+スマートフォンのカメラで QR コードを読み取る。入力したい人向けに、下に URL を表示。
+デモサイトは架空のサービス。実在のアカウントや普段のパスワードは使わない。
+-->
+
+---
+
+<!-- _class: seq -->
+
 # 理念と啓蒙のまとめ
 
 1. 通信の安全、相手への信頼、利用者の安心は別のもの
@@ -1801,7 +1835,7 @@ AAL：Authenticator Assurance Level。AAL3 が最も高い。
 [Edit / 編集する](https://github.com/kou029w/intro-to-web-trust/edit/main/README.md) / [Report an issue / 問題を報告する](https://github.com/kou029w/intro-to-web-trust/issues/new)
 
 <script type="module">
-document.querySelectorAll("a").forEach(function (a) {
+document.querySelectorAll('a:not([href^="#"])').forEach(function (a) {
   Object.assign(a, {
     target: "_blank",
     rel: "noreferrer",
