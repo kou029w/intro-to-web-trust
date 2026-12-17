@@ -4,6 +4,8 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="referrer" content="no-referrer" />
+    <!-- 共同編集サーバーの URL。空ならこのページの配信元 -->
+    <meta name="collab-server" content="" />
     <title>Live translation / リアルタイム翻訳</title>
     <style>
       :root {
@@ -26,6 +28,7 @@
         block-size: 100dvh;
         display: grid;
         grid-template-rows: auto 1fr auto;
+        grid-template-columns: minmax(0, 1fr);
       }
       header {
         display: flex;
@@ -94,11 +97,9 @@
         flex-direction: column;
         gap: 0.75em;
         min-block-size: 0;
-        padding: 24px 48px 32px;
-        /* 新しい字幕を下に積み、古い字幕は上へ流してスクロールで読み返せるようにする */
+        padding: 24px clamp(16px, 4vw, 48px) 32px;
         overflow-y: auto;
         scrollbar-width: thin;
-        /* 上端に近い古い字幕を薄くして、最新の字幕に目が行くようにする */
         mask-image: linear-gradient(to bottom, transparent, black 4lh);
 
         > :first-child {
@@ -141,7 +142,8 @@
       }
       footer {
         display: flex;
-        gap: 16px;
+        flex-wrap: wrap;
+        gap: 4px 16px;
         align-items: center;
         padding: 8px 24px;
         font-size: 13px;
@@ -149,14 +151,15 @@
         border-block-start: 1px solid var(--rule);
 
         .note {
-          margin-inline-start: auto;
+          flex: 1 1 20em;
+          text-align: end;
         }
       }
       #status {
         flex-shrink: 0;
       }
       #status::before {
-        /* 飾りの記号なので読み上げない。"/" 構文に対応しないブラウザ向けに 1 行目を残す */
+        /* 1 行目は "/" 構文の非対応ブラウザー向け */
         content: "●";
         content: "●" / "";
         margin-inline-end: 6px;
@@ -204,7 +207,90 @@
         inline-size: 120px;
         block-size: 6px;
       }
-      /* 投影中は設定を隠して字幕だけにする */
+      .line [contenteditable] {
+        border-radius: 4px;
+        outline-offset: 4px;
+
+        &:focus {
+          outline: 2px solid var(--red);
+        }
+      }
+      #collab {
+        color: var(--ink);
+        white-space: nowrap;
+      }
+      body:not(.shared) :is(#collab, .placeholder .viewer),
+      body.shared .placeholder .solo {
+        display: none;
+      }
+      #share-dialog {
+        box-sizing: border-box;
+        inline-size: min(26rem, 100% - 2rem);
+        padding: 24px;
+        border: none;
+        border-radius: 8px;
+        color: var(--ink);
+        background: var(--surface);
+
+        h1 {
+          font-size: 1.25rem;
+          font-weight: 400;
+          margin: 0 0 8px;
+        }
+        p {
+          margin: 0 0 16px;
+          font-size: 14px;
+          color: var(--sub);
+          text-wrap: pretty;
+        }
+        &:modal {
+          overscroll-behavior: contain;
+        }
+        &::backdrop {
+          background: rgb(0 0 0 / 0.5);
+          overflow: hidden;
+          overscroll-behavior: contain;
+        }
+      }
+      .qr {
+        display: block;
+        aspect-ratio: 1;
+      }
+      #qr {
+        inline-size: min(16rem, 100%);
+        margin: 0 auto 16px;
+      }
+      .copy-row {
+        display: flex;
+        gap: 8px;
+
+        input {
+          flex: 1;
+          min-inline-size: 0;
+        }
+      }
+      #copy-status {
+        min-block-size: 1lh;
+        margin-block: 8px;
+      }
+      .dialog-actions {
+        display: flex;
+        justify-content: space-between;
+        gap: 8px;
+      }
+      #corner-qr {
+        display: none;
+      }
+      body.projecting.shared #corner-qr {
+        display: block;
+        position: fixed;
+        inset-block-end: 16px;
+        inset-inline-end: 16px;
+        inline-size: clamp(6rem, 4rem + 6vw, 10rem);
+      }
+      body.projecting.shared main {
+        padding-inline-end: calc(clamp(6rem, 4rem + 6vw, 10rem) + 32px);
+      }
       body.projecting {
         grid-template-rows: 1fr;
 
@@ -256,6 +342,7 @@
           </div>
         </div>
         <button id="toggle" class="primary" type="submit">Start / 開始</button>
+        <button id="share" type="button">Share / 共有</button>
         <div class="field">
           <span id="project-hint">Esc to exit / Esc で戻る</span>
           <button id="project" type="button" aria-describedby="project-hint">
@@ -308,11 +395,19 @@
 
     <main id="captions" aria-live="polite">
       <p class="placeholder">
-        Enter an API key and press Start. Translations of what you say appear
-        here.<br />
-        <span lang="ja"
-          >API
-          キーを入力して「開始」を押すと、話した言葉の翻訳がここに表示される</span
+        <span class="solo"
+          >Enter an API key and press Start. Translations of what you say appear
+          here.<br />
+          <span lang="ja"
+            >API
+            キーを入力して「開始」を押すと、話した言葉の翻訳がここに表示される</span
+          ></span
+        >
+        <span class="viewer"
+          >Waiting for captions. Click a caption to correct it.<br />
+          <span lang="ja"
+            >字幕を待っている。字幕をクリックすると直せる</span
+          ></span
         >
       </p>
     </main>
@@ -326,6 +421,7 @@
         value="0"
         aria-label="Microphone level / マイクの入力レベル"
       ></meter>
+      <span id="collab"></span>
       <span class="note"
         >Audio goes straight to Google's Gemini API. The API key never leaves
         this page.
@@ -336,14 +432,43 @@
       >
     </footer>
 
+    <dialog id="share-dialog" closedby="any" aria-labelledby="share-title">
+      <h1 id="share-title">Share captions / 字幕を共有</h1>
+      <p>
+        Anyone with this link can view and correct the captions live. The link
+        is the key, so share it only with your audience.<br />
+        <span lang="ja"
+          >このリンクを知る人は誰でも、字幕をリアルタイムに見て直せる。リンクが鍵なので、聴衆にだけ伝える</span
+        >
+      </p>
+      <svg
+        id="qr"
+        class="qr"
+        role="img"
+        aria-label="QR code of the link / リンクの QR コード"
+      ></svg>
+      <div class="copy-row">
+        <input id="share-url" type="url" readonly aria-label="Link / リンク" />
+        <button id="copy" type="button" autofocus>Copy / コピー</button>
+      </div>
+      <p id="copy-status" role="status"></p>
+      <form method="dialog" class="dialog-actions">
+        <button id="unshare" type="button">Stop sharing / 共有をやめる</button>
+        <button>Close / 閉じる</button>
+      </form>
+    </dialog>
+    <svg id="corner-qr" class="qr" aria-hidden="true"></svg>
+
     <script type="module">
+      import { Y, WebrtcProvider, qrcode } from "./vendor/collab-deps.js";
+
       const ENDPOINT =
         "wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContent";
       const DEFAULT_MODEL = "gemini-4-live-translate";
       const INPUT_RATE = 16000;
       const OUTPUT_RATE = 24000;
       const CHUNK_SAMPLES = INPUT_RATE / 10; // 100ms
-      const MAX_LINES = 50; // 読み返せる字幕の数
+      const MAX_LINES = 50;
       const MIN_CHARS = 20; // これより短い文は次の文とまとめて 1 行にする
       const MAX_CHARS = 160; // 文末が来なくても、これを超えたら区切りで改行する
       const MAX_SOURCE = 80; // 原文は新しい方からこの字数だけ表示する
@@ -368,11 +493,19 @@
         toggle: $("toggle"),
         project: $("project"),
         captions: $("captions"),
+        share: $("share"),
+        shareDialog: $("share-dialog"),
+        shareUrl: $("share-url"),
+        copy: $("copy"),
+        copyStatus: $("copy-status"),
+        unshare: $("unshare"),
+        qr: $("qr"),
+        cornerQr: $("corner-qr"),
+        collab: $("collab"),
         status: $("status"),
         level: $("level"),
       };
 
-      // 設定の読み込み。API キーは「Remember on this device / この端末に保存」を選んだときだけ保存する
       const saved = JSON.parse(localStorage.getItem(STORE) ?? "{}");
       ui.key.value = saved.key ?? "";
       ui.remember.checked = Boolean(saved.key);
@@ -380,8 +513,7 @@
       ui.target.value = saved.target ?? "en";
       ui.speak.checked = saved.speak ?? false;
       ui.volume.value = saved.volume ?? 100;
-      // API キーが未入力のときだけ設定を開いておく
-      ui.more.open = !ui.key.value;
+      ui.more.open = !ui.key.value && !location.hash;
 
       function save() {
         localStorage.setItem(
@@ -427,98 +559,279 @@
       listMics();
       navigator.mediaDevices.addEventListener("devicechange", listMics);
 
-      // 字幕。1 文ずつ行に分け、最新の行を大きく表示する
-      let line = null;
+      // 字幕は Yjs の文書に置き、共有中は同じ部屋の全員と同期する
+      const doc = new Y.Doc();
+      const lines = doc.getArray("lines"); // Y.Map { target: Y.Text, source: Y.Text }
+      let line = null; // 自分が書き足している行
+
+      const append = (ytext, text) => text && ytext.insert(ytext.length, text);
+      // 差分だけを書き換え、他の人の同時編集を残す
+      function setText(ytext, next) {
+        const prev = ytext.toString();
+        let start = 0;
+        let end = 0;
+        while (start < prev.length && prev[start] === next[start]) start++;
+        while (
+          end < Math.min(prev.length, next.length) - start &&
+          prev.at(-1 - end) === next.at(-1 - end)
+        )
+          end++;
+        if (prev.length - start - end)
+          ytext.delete(start, prev.length - start - end);
+        if (next.length - start - end)
+          ytext.insert(start, next.slice(start, next.length - end));
+      }
+
       function currentLine() {
         if (line) return line;
-        ui.captions.querySelector(".placeholder")?.remove();
-        const p = document.createElement("p");
-        p.className = "line";
-        const target = document.createElement("span");
-        target.className = "target";
-        const source = document.createElement("span");
-        source.className = "source";
-        p.append(target, source);
-        ui.captions.append(p);
-        while (ui.captions.children.length > MAX_LINES)
-          ui.captions.firstElementChild.remove();
-        line = { target, source };
+        line = new Y.Map([
+          ["target", new Y.Text()],
+          ["source", new Y.Text()],
+        ]);
+        lines.push([line]);
+        if (lines.length > MAX_LINES) lines.delete(0, lines.length - MAX_LINES);
         return line;
       }
       function endLine() {
         line = null;
       }
-      // 訳文の区切りで次の行へ移る。原文は訳文より先に届くので、
-      // 最後の文末より後ろ（次の文の書き出し）を次の行へ持ち越す
+      // 原文は訳文より先に届くので、最後の文末より後ろを次の行へ持ち越す
       function nextLine() {
-        const { source } = line;
-        const ends = [...source.textContent.matchAll(SENTENCE_ENDS)];
-        const cut = ends.length ? ends.at(-1).index + ends.at(-1)[0].length : 0;
-        const carry = source.textContent.slice(cut);
-        source.textContent = source.textContent.slice(0, cut).trimEnd();
+        const source = line.get("source");
+        const text = source.toString();
+        const end = [...text.matchAll(SENTENCE_ENDS)].at(-1);
+        const cut = end ? end.index + end[0].length : 0;
+        setText(source, text.slice(0, cut).trimEnd());
         endLine();
-        if (carry.trim()) currentLine().source.textContent = carry.trimStart();
-      }
-      // 読み返しのためにスクロールしている間は、最下部へ戻さない
-      function keepAtBottom(update) {
-        const el = ui.captions;
-        const atBottom = el.scrollHeight - el.scrollTop - el.clientHeight < 48;
-        update();
-        if (atBottom) el.scrollTop = el.scrollHeight;
+        const carry = text.slice(cut).trim();
+        if (carry) append(currentLine().get("source"), carry);
       }
       function addTarget(text) {
         while (text) {
-          const { target } = currentLine();
-          if (!target.textContent) text = text.trimStart();
+          const target = currentLine().get("target");
+          if (!target.length) text = text.trimStart();
           const end = SENTENCE_END.exec(text);
-          if (end && target.textContent.length + end.index >= MIN_CHARS) {
+          if (end && target.length + end.index >= MIN_CHARS) {
             const cut = end.index + end[0].length;
-            target.textContent += text.slice(0, cut).trimEnd();
+            append(target, text.slice(0, cut).trimEnd());
             nextLine();
             text = text.slice(cut);
             continue;
           }
-          target.textContent += text;
+          append(target, text);
           splitLongLine(target);
           return;
         }
       }
-      // 文末が来ないまま長くなった行は、最後の区切りで次の行へ送る
       function splitLongLine(target) {
-        const text = target.textContent;
+        const text = target.toString();
         if (text.length <= MAX_CHARS) return;
-        const breaks = [...text.matchAll(BREAK)].filter(
-          (m) => m.index >= MAX_CHARS / 2,
-        );
-        const at = breaks.at(-1)?.index ?? MAX_CHARS;
-        target.textContent = text.slice(0, at + 1).trimEnd();
+        const at =
+          [...text.matchAll(BREAK)]
+            .filter((m) => m.index >= MAX_CHARS / 2)
+            .at(-1)?.index ?? MAX_CHARS;
+        setText(target, text.slice(0, at + 1).trimEnd());
         nextLine();
-        currentLine().target.textContent = text.slice(at + 1).trimStart();
+        append(currentLine().get("target"), text.slice(at + 1).trimStart());
       }
-      // 原文は補助なので、長くなったら新しい方の MAX_SOURCE 字だけ残す
       function addSource(text) {
-        const { source } = currentLine();
-        const all = source.textContent + text;
-        if (all.length <= MAX_SOURCE) {
-          source.textContent = all;
-          return;
-        }
+        const source = currentLine().get("source");
+        const all = source.toString() + text;
+        if (all.length <= MAX_SOURCE) return append(source, text);
         const from = all.length - MAX_SOURCE;
         const at = [...all.matchAll(BREAK)].find((m) => m.index >= from);
-        source.textContent = all.slice(at ? at.index + 1 : from).trimStart();
+        setText(source, all.slice(at ? at.index + 1 : from).trimStart());
       }
       function showCaptions(sc) {
         const target = sc.outputTranscription?.text;
         const source = sc.inputTranscription?.text;
-        if (!target && !source && !sc.turnComplete && !sc.interrupted) return;
-        keepAtBottom(() => {
+        doc.transact(() => {
           if (source) addSource(source);
           if (target) addTarget(target);
           if (sc.turnComplete || sc.interrupted) endLine();
         });
       }
 
-      // マイク入力を 16kHz、16bit PCM、100ms ごとに切り出す AudioWorklet
+      const placeholder = ui.captions.querySelector(".placeholder");
+      const views = new WeakMap();
+      function view(map) {
+        let p = views.get(map);
+        if (!p) {
+          p = document.createElement("p");
+          p.className = "line";
+          for (const key of ["target", "source"]) {
+            const span = document.createElement("span");
+            span.className = key;
+            try {
+              span.contentEditable = "plaintext-only";
+            } catch {
+              span.contentEditable = "true";
+            }
+            span.addEventListener("input", () =>
+              doc.transact(() => setText(map.get(key), span.textContent)),
+            );
+            span.addEventListener("blur", render);
+            p.append(span);
+          }
+          views.set(map, p);
+        }
+        for (const span of p.children) {
+          const text = map.get(span.className).toString();
+          if (span !== document.activeElement && span.textContent !== text)
+            span.textContent = text;
+        }
+        return p;
+      }
+      function render() {
+        const el = ui.captions;
+        const atBottom = el.scrollHeight - el.scrollTop - el.clientHeight < 48;
+        const wanted = lines.length ? lines.map(view) : [placeholder];
+        for (const child of [...el.children])
+          if (!wanted.includes(child)) child.remove();
+        // 動かすとフォーカスが外れるので、位置の違う要素だけを動かす
+        wanted.forEach((p, i) => {
+          if (el.children[i] !== p) el.insertBefore(p, el.children[i] ?? null);
+        });
+        if (atBottom) el.scrollTop = el.scrollHeight;
+      }
+      let frame = 0;
+      lines.observeDeep(() => {
+        frame ||= requestAnimationFrame(() => {
+          frame = 0;
+          render();
+        });
+      });
+      ui.captions.addEventListener("keydown", (event) => {
+        if (event.key !== "Enter" || event.isComposing) return;
+        event.preventDefault();
+        event.target.blur();
+      });
+
+      // 部屋の秘密は URL の # にだけ置く。サーバーにはそのハッシュ値を部屋名として渡す
+      const ROOM = /^#([\w-]{22,})$/;
+      const server = new URL(
+        document.querySelector('meta[name="collab-server"]').content || "/",
+        location.href,
+      );
+      let provider = null;
+
+      const base64url = (bytes) =>
+        bytes.toBase64?.({ alphabet: "base64url", omitPadding: true }) ??
+        btoa(String.fromCharCode(...bytes))
+          .replace(/=+$/, "")
+          .replaceAll("+", "-")
+          .replaceAll("/", "_");
+
+      async function iceServers() {
+        const res = await fetch(new URL("turn", server)).catch(() => null);
+        const { iceServers = [] } = res?.ok ? await res.json() : {};
+        return iceServers.length
+          ? iceServers
+          : [{ urls: "stun:stun.cloudflare.com:3478" }];
+      }
+      async function join(secret) {
+        document.body.classList.add("shared");
+        ui.shareUrl.value = location.href;
+        drawQr(ui.qr, location.href);
+        drawQr(ui.cornerQr, location.href);
+        showPeers();
+        const hash = await crypto.subtle.digest(
+          "SHA-256",
+          new TextEncoder().encode(`intro-to-web-trust/translate:${secret}`),
+        );
+        const room = base64url(new Uint8Array(hash));
+        const signaling = new URL(`signal/${room}`, server);
+        signaling.protocol = signaling.protocol.replace("http", "ws");
+        provider = new WebrtcProvider(room, doc, {
+          signaling: [signaling.href],
+          password: secret,
+          peerOpts: { config: { iceServers: await iceServers() } },
+        });
+        provider.awareness.on("change", showPeers);
+        showPeers();
+      }
+      function leave() {
+        provider?.destroy();
+        provider = null;
+        document.body.classList.remove("shared");
+        history.replaceState(null, "", location.pathname);
+      }
+      function showPeers() {
+        const n = provider?.awareness.getStates().size ?? 1;
+        ui.collab.textContent = `Shared · ${n} / 共有中 · ${n} 人`;
+      }
+
+      function drawQr(svg, text) {
+        const qr = qrcode(0, "M");
+        qr.addData(text);
+        qr.make();
+        const n = qr.getModuleCount();
+        const bg = `M-4-4h${n + 8}v${n + 8}h-${n + 8}z`;
+        let dark = "";
+        for (let y = 0; y < n; y++)
+          for (let x = 0; x < n; x++)
+            if (qr.isDark(y, x)) dark += `M${x} ${y}h1v1h-1z`;
+        const paths = [
+          [bg, "#fff"],
+          [dark, "#000"],
+        ].map(([d, fill]) => {
+          const path = document.createElementNS(svg.namespaceURI, "path");
+          path.setAttribute("d", d);
+          path.setAttribute("fill", fill);
+          return path;
+        });
+        svg.setAttribute("viewBox", `-4 -4 ${n + 8} ${n + 8}`);
+        svg.replaceChildren(...paths);
+      }
+
+      ui.share.addEventListener("click", () => {
+        if (!provider) {
+          const secret = base64url(crypto.getRandomValues(new Uint8Array(16)));
+          history.replaceState(null, "", `#${secret}`);
+          join(secret);
+        }
+        ui.shareDialog.showModal();
+      });
+      ui.unshare.addEventListener("click", () => {
+        leave();
+        ui.shareDialog.close();
+      });
+      addEventListener("hashchange", () => location.reload());
+      const secret = ROOM.exec(location.hash)?.[1];
+      if (secret) join(secret);
+
+      // closedby 非対応ブラウザー（Safari）向け
+      if (!("closedBy" in HTMLDialogElement.prototype)) {
+        const outside = ({ clientX: x, clientY: y }) => {
+          const r = ui.shareDialog.getBoundingClientRect();
+          return x < r.left || x > r.right || y < r.top || y > r.bottom;
+        };
+        let pressedOutside = false;
+        ui.shareDialog.addEventListener("pointerdown", (e) => {
+          pressedOutside = outside(e);
+        });
+        ui.shareDialog.addEventListener("pointerup", (e) => {
+          if (pressedOutside && outside(e)) ui.shareDialog.close();
+        });
+      }
+
+      let copyTimer = 0;
+      ui.copy.addEventListener("click", async () => {
+        const ok = await navigator.clipboard.writeText(ui.shareUrl.value).then(
+          () => true,
+          () => false,
+        );
+        clearTimeout(copyTimer);
+        // 同じ文言が続くと VoiceOver が読まないので、空白を交互に付ける
+        const pad = ui.copyStatus.dataset.pad === "" ? "\u00A0" : "";
+        ui.copyStatus.dataset.pad = pad;
+        ui.copyStatus.textContent =
+          (ok ? "Copied / コピーした" : "Copy failed / コピーできなかった") +
+          pad;
+        copyTimer = setTimeout(() => (ui.copyStatus.textContent = ""), 2000);
+      });
+
+      // 16kHz 16bit PCM を 100ms ごとに送る
       const workletSource = `
         class Capture extends AudioWorkletProcessor {
           constructor() {
@@ -558,7 +871,6 @@
         return btoa(s);
       }
 
-      // 翻訳音声（24kHz、16bit PCM）の再生
       let player = null;
       let gain = null;
       let playAt = 0;
@@ -597,14 +909,13 @@
         playAt += audio.duration;
       }
 
-      // セッション
       let running = false;
       let ws = null;
       let ready = false;
       let mic = null;
       let ctx = null;
       let retries = 0;
-      // 接続の寿命は上限ではない。サーバーが渡すハンドルで同じセッションを張り直す
+      // 接続が切れてもハンドルで同じセッションを再開する
       let resumeHandle = null;
       let goingAway = false;
 
@@ -653,7 +964,6 @@
           const update = msg.sessionResumptionUpdate;
           if (update?.resumable && update.newHandle)
             resumeHandle = update.newHandle;
-          // 接続が切られる前に、ハンドルを使って自分から張り直す
           if (msg.goAway && resumeHandle) {
             goingAway = true;
             socket.close();

@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "build": "marp README.md --output pages/index.html && marp README.md --pdf --output pages/intro-to-web-trust.pdf && cp -r assets translate pages/",
+    "build": "npm --prefix translate ci && npm --prefix translate run vendor && marp README.md --output pages/index.html && marp README.md --pdf --output pages/intro-to-web-trust.pdf && cp -r assets pages/ && mkdir -p pages/translate && cp -r translate/index.html translate/vendor pages/translate/",
     "test": "markdown-link-check -c .markdown-link-check.json README.md",
     "format": "prettier --write ."
   },
