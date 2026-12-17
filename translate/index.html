@@ -391,15 +391,22 @@
       let mic = null;
       let ctx = null;
       let retries = 0;
+      // 接続の寿命は上限ではない。サーバーが渡すハンドルで同じセッションを張り直す
+      let resumeHandle = null;
+      let goingAway = false;
 
       function connect() {
         const key = ui.key.value.trim();
         const model = ui.model.value.trim() || DEFAULT_MODEL;
         ready = false;
-        setStatus("Connecting / 接続中");
-        ws = new WebSocket(`${ENDPOINT}?key=${encodeURIComponent(key)}`);
-        ws.addEventListener("open", () => {
-          ws.send(
+        goingAway = false;
+        setStatus(resumeHandle ? "Resuming / 再開中" : "Connecting / 接続中");
+        const socket = new WebSocket(
+          `${ENDPOINT}?key=${encodeURIComponent(key)}`,
+        );
+        ws = socket;
+        socket.addEventListener("open", () => {
+          socket.send(
             JSON.stringify({
               setup: {
                 model: `models/${model}`,
@@ -409,11 +416,13 @@
                 },
                 inputAudioTranscription: {},
                 outputAudioTranscription: {},
+                sessionResumption: resumeHandle ? { handle: resumeHandle } : {},
               },
             }),
           );
         });
-        ws.addEventListener("message", async (event) => {
+        socket.addEventListener("message", async (event) => {
+          if (socket !== ws) return;
           const data =
             event.data instanceof Blob ? await event.data.text() : event.data;
           const msg = JSON.parse(data);
@@ -430,16 +439,24 @@
               if (part.inlineData?.data) play(part.inlineData.data);
             if (sc.turnComplete || sc.interrupted) endLine();
           }
-          if (msg.goAway)
-            setStatus(
-              `Reconnecting soon / まもなく再接続 (${msg.goAway.timeLeft})`,
-              "live",
-            );
+          const update = msg.sessionResumptionUpdate;
+          if (update?.resumable && update.newHandle)
+            resumeHandle = update.newHandle;
+          // 接続が切られる前に、ハンドルを使って自分から張り直す
+          if (msg.goAway && resumeHandle) {
+            goingAway = true;
+            socket.close();
+          }
         });
-        ws.addEventListener("close", (event) => {
+        socket.addEventListener("close", (event) => {
+          if (socket !== ws) return;
           ready = false;
           endLine();
           if (!running) return;
+          if (goingAway) {
+            connect();
+            return;
+          }
           // 1007 は設定の誤り。再接続しても直らない
           if (event.code === 1007 || retries >= 5) {
             stop(
@@ -461,6 +478,7 @@
         }
         save();
         running = true;
+        resumeHandle = null;
         ui.toggle.textContent = "Stop / 停止";
         for (const el of [ui.key, ui.model, ui.target, ui.mic])
           el.disabled = true;
