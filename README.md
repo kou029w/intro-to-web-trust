@@ -118,12 +118,12 @@ PART 1
 
 A fake site can get a certificate for its own domain, and the lock with it
 
-> Chrome dropped the lock icon in 2023. Only 11% knew what it meant. Source: Chromium Blog, An Update on the Lock Icon (May 2023)
+> Chrome replaced the lock icon in 2023. In Google's 2021 study, only 11% of participants knew what it meant. Source: Chromium Blog, An Update on the Lock Icon (May 2023)
 
 <!--
 Participants already know this. Keep it short.
 The point: "the connection is secure" and "the other side is trustworthy" are different claims.
-OV and EV certificates include an organization check, but major browsers stopped showing the EV name in 2019.
+OV and EV certificates include an organization check, but major browsers stopped showing the EV name in the address bar in 2018 and 2019.
 Ask: do awareness campaigns in your country still say "look for the lock"?
 -->
 
@@ -135,8 +135,8 @@ Ask: do awareness campaigns in your country still say "look for the lock"?
 
 | Term          | Meaning                                 | Based on                           |
 | ------------- | --------------------------------------- | ---------------------------------- |
-| **Safety**    | No unacceptable risk                    | Measurement, testing               |
-| **Assurance** | Expecting a system to stop betrayal     | Audits, penalties, incentives      |
+| **Safety**    | No intolerable risk                     | Measurement, testing               |
+| **Assurance** | Expecting betrayal would cost them      | Audits, penalties, incentives      |
 | **Trust**     | Expecting good intent under uncertainty | What you know about the other side |
 
 Technology can give safety. For trust it can only give _evidence_
@@ -175,12 +175,12 @@ Audits and penalties can be bought. Trust has to be built by everyone.
 | ---------------- | ------------------------------ | ----------------------------- |
 | Encryption       | Citizens avoiding surveillance | Criminals can hide too        |
 | Anonymity        | Whistleblowers, journalists    | Criminals are harder to trace |
-| App store review | Users who make mistakes        | Competitors get shut out      |
+| App store review | Users who make mistakes        | Fees, and power over rivals   |
 
 Before calling it "safer", say who it protects
 
 <!--
-Source of the argument: Jxck, "The relativity of security, safety and trust on the Web" (April 2025).
+Source of the argument: Jxck, "The relativity of security, safety and trust on the Web" (April 2025). "Power over rivals" in the app store row is the speaker's addition.
 The eavesdropper is not always a criminal. It can be a state.
 For encryption, many cryptographers point out that a way in for the police alone can't be built safely. A way in for one party is a way in for others. (Mozilla makes the same point, December 2026.)
 Government participants may sit on both sides: protecting and monitoring.
@@ -264,7 +264,7 @@ Examples for protecting minors in the JFTC guidelines:
 - parental controls that limit minors' access to alternative app stores with harmful content
 - requiring alternative app stores to use proper age ratings
 - requiring alternative app stores to protect minors' data more strictly, for example no profiling-based targeted ads
-These are justified only when the alternative store doesn't offer an equivalent feature (scenarios 36 and 77).
+Two have worked scenarios. Scenario 36 (alternative app stores) is justified only if the alternative store has no equivalent parental control. Scenario 77 (payments) is justified only if the app developer using alternative payment has none.
 Similar law: the EU Digital Markets Act. Japan used the EU as a reference and adjusted it.
 Ask: is there a similar debate in your country?
 -->
@@ -275,10 +275,10 @@ Ask: is there a similar debate in your country?
 
 # Standards still leave safety and freedom in tension
 
-| Standard | You get                       | You pay                                     |
-| -------- | ----------------------------- | ------------------------------------------- |
-| HTTPS    | No eavesdropping or tampering | Harder investigations and network debugging |
-| Passkeys | Phishing resistance           | Dependence on devices and sync providers    |
+| Standard | You get                      | You pay                                     |
+| -------- | ---------------------------- | ------------------------------------------- |
+| HTTPS    | Encryption, tamper detection | Harder investigations and network debugging |
+| Passkeys | Phishing resistance          | Dependence on devices and sync providers    |
 
 A standard can put the costs up for public debate
 
@@ -384,7 +384,7 @@ Few participants come from the Asia-Pacific region today.
 
 # Quantum-safe takes more than one company
 
-Firefox: post-quantum key exchange since 2024, on 52% of secure connections
+Firefox: post-quantum key exchange since 2024, on 52% of Firefox's secure connections
 
 | Ask of governments           | What it means                                       |
 | ---------------------------- | --------------------------------------------------- |
@@ -397,7 +397,7 @@ Firefox: post-quantum key exchange since 2024, on 52% of secure connections
 
 <!--
 General background (not from the post): a large quantum computer could break today's public-key cryptography (RSA, elliptic curves). Traffic recorded now can be decrypted later, so key exchange moves first. NIST published ML-KEM as FIPS 203 in August 2024.
-From the post: NIST began its open process in 2016, and Mozilla pushed for judging candidates by real-world performance. Mozilla cryptographers co-designed ML-KEM.
+From the post: NIST began its open process in 2016, and Mozilla pushed for judging candidates by real-world performance. One of ML-KEM's co-designers works on Mozilla's cryptography team.
 Why now: the post cites the NSA's advice to move to post-quantum cryptography immediately. Mozilla also says it remains confident in the cryptography Firefox uses today. Don't frame this as a panic.
 The rest depends largely on websites and servers. The browser can't raise the number alone.
 Certificates and signatures still need work.
@@ -426,7 +426,7 @@ PART 2
 <!-- _class: compare late-note -->
 <!-- _footer: "Image: [Andrew Levine](https://commons.wikimedia.org/wiki/File:PhishingTrustedBank.png), public domain" -->
 
-# Phishing is still on the rise
+# Phishing stays high
 
 ![bg right:30% contain](assets/photos/phishing-email.webp)
 
@@ -436,13 +436,15 @@ PART 2
 | Apr to Jun 2026 | **1,069,681** (up 10.1%)  |
 | June 2026       | 425,808                   |
 
-More attacks, and more of them outside email
+Up from last quarter, though below a year earlier. More of it outside email
 
 > Source: APWG, Phishing Activity Trends Report, 2nd Quarter 2026 (August 2026)
 
 <!--
 APWG (Anti-Phishing Working Group) is an industry group that counts reported phishing sites every quarter.
 These are what APWG and its members saw, not a global total.
+Year on year it fell: Q2 2025 was 1,130,393. June 2026 was the highest month since April 2023.
+Outside email: APWG reports more attacks on social media, and smishing and vishing rising from Q1 to Q2.
 -->
 
 ---
@@ -460,12 +462,13 @@ These are what APWG and its members saw, not a global total.
 
 Each one wins when a person judges by how real it looks
 
-> Quishing rose 146% in Jan to Mar 2026 (Microsoft). Vishing was the second most common way in during 2025 (Mandiant)
+> Quishing rose 146% from January to March 2026, then fell (Microsoft). Vishing was the second most common way in during 2025 (Mandiant)
 
 <!--
 Vishing: voice phishing. Quishing: QR code phishing.
 QR codes slip past email filters, and you scan them with a phone, outside the company's protected devices.
 Vendor numbers come from their own customers, not the whole world.
+Quishing: 7.6 million in January to 18.7 million in March 2026, in email Microsoft detected. March was the peak; Q3 2026 was down 67% from Q2.
 How big a threat is says nothing about whether a given fix works. Ask which attack it stops, and at which step.
 -->
 
@@ -482,7 +485,7 @@ Stopping the next one takes better processes, not blame
 > January 2024, a British engineering firm in Hong Kong. Source: Fortune, Dezeen (May 17, 2024)
 
 <!--
-The employee first suspected phishing. The video call's faces and voices ended that.
+The employee first suspected a phishing email (Hong Kong police, as reported in February 2024). The video call's faces and voices ended that.
 The employee sent the money, so passkeys would not have stopped this.
 The point is the limit of checking identity by face and voice. We come back to scope later.
 -->
@@ -554,12 +557,13 @@ The problem is a design that asks people to do this every time.
 
 ![w:1000 The real apple.com uses Latin letters and the fake аррӏө.com uses Cyrillic letters. The code points differ but they look the same](assets/diagrams/en/homograph.svg)
 
-Chrome has shown `аррӏе.com` as Punycode since 2017. Chrome 154 showed `аррӏө.com` as is
+Chrome shows lookalikes as code like `xn--80ak6aa92e.com`. One swapped letter slipped past that
 
 > Source: Have I Been Squatted, Turning IDN edge cases into typosquats (October 2026)
 
 <!--
 IDN: internationalized domain name. The xn-- form is Punycode.
+Chrome has shown аррӏе.com as Punycode since 2017. In the October 2026 research, Chrome 154 showed аррӏө.com as is.
 Chrome shows Punycode when every letter is on its list of Cyrillic lookalikes of Latin letters.
 "ө" (U+04E9) isn't on the list, so changing one letter passes the check. The site also has a valid certificate.
 Chrome's behavior changes between versions. Check the latest version right before January 25.
@@ -617,7 +621,9 @@ Ask: what do government sites in your country require?
 
 ![w:1060 The phone keeps a private key and unlocks it with face, fingerprint, or PIN. apple.com keeps only the public key. The site sends a challenge, the browser checks the domain, the phone signs, and the site verifies with the public key](assets/diagrams/en/passkey-basics.svg)
 
-> Your face or fingerprint only unlocks the key, and it stays on your phone
+Each sign-in, the site sends a new challenge. Only your key can sign it
+
+> Your face or fingerprint only unlocks the key. That data stays on your phone
 
 ---
 
@@ -625,12 +631,12 @@ Ask: what do government sites in your country require?
 
 # Passkeys can force the domain check
 
-| Property             | By hand  | Password manager           | Passkey                          |
-| -------------------- | -------- | -------------------------- | -------------------------------- |
-| Unique per site      | Optional | Recommended                | **Required**                     |
-| Strong enough        | Optional | Recommended                | **Required**                     |
-| Domain check         | By eye   | Automatic, can be bypassed | **Automatic, can't be bypassed** |
-| Secret on the server | Yes      | Yes                        | **No**                           |
+| Property        | By hand  | Password manager           | Passkey                          |
+| --------------- | -------- | -------------------------- | -------------------------------- |
+| Unique per site | Optional | Recommended                | **Required**                     |
+| Strong enough   | Optional | Recommended                | **Required**                     |
+| Domain check    | By eye   | Automatic, can be bypassed | **Automatic, can't be bypassed** |
+| Stored secret   | Yes      | Yes                        | **No**                           |
 
 The check runs every time, even when users slip
 
@@ -685,7 +691,7 @@ section > p { font-size: 28px; }
 
 Easier migration has a price. "Something you have" now includes the sync account
 
-> AAL: NIST's authenticator assurance level, AAL3 is the highest. Source of the argument: Jxck (April 2025)
+> AAL: the strength grade in NIST's US government guidelines. AAL3 is the highest. Source of the argument: Jxck (April 2025)
 
 <!--
 AAL: Authenticator Assurance Level. AAL3 is the highest.
@@ -740,13 +746,14 @@ Possible similarities: dependence on a few providers, users can't check how it w
 | ------------------------------------ | ------------ | ------------------------- |
 | Credential theft on a fake site      | **Stops it** | Domain check              |
 | Reuse of leaked passwords            | **Stops it** | No shared secret          |
-| Stolen session cookies               | Out of scope | Happens after sign-in     |
+| Cookies stolen by malware            | Out of scope | Happens after sign-in     |
 | Impersonating users to the help desk | Out of scope | Attacks the reset process |
 | Fake boss ordering a transfer        | Out of scope | The real user does it     |
 
 > This holds only if passkeys are the only way to sign in. Keep passwords or SMS around and attackers pick the weaker one
 
 <!--
+A phishing proxy that steals the session during sign-in fails, because the domain check stops the sign-in. Cookies stolen from the device after a real sign-in are out of scope.
 The deepfake case is "fake boss ordering a transfer".
 What helps there: confirm through another channel, require two approvers, set transfer limits.
 False information and checking who published something are topics for the later discussion.
@@ -764,7 +771,7 @@ False information and checking who published something are topics for the later 
 
 <!--
 One person registers passkeys with many services, so the count is higher than the number of users.
-The October figure covers 15 major services. Over a third of successful sign-ins used passkeys.
+The 7 billion is a worldwide FIDO estimate. Separately, FIDO's Passkey Index 2026 (October) covers 15 services. Averaged over the 12 that shared sign-in data, 36% of successful sign-ins used passkeys.
 -->
 
 ---
@@ -797,20 +804,22 @@ Adoption rates don't tell you whether passkeys fit your country.
 
 # Public services in the Asia-Pacific
 
-| Country     | What happened                                                                                             |
-| ----------- | --------------------------------------------------------------------------------------------------------- |
-| Australia   | myGov offers passkeys since June 2024. Users can choose to turn off passwords. Over 200,000 have          |
-| Singapore   | Singpass offers passkeys since July 2026, starting with iPhone                                            |
-| Philippines | The central bank requires a move away from SMS OTP for high-risk transactions (deadline: June 2026)       |
-| India       | The Reserve Bank revised digital payment authentication rules (from April 2026). SMS OTP is still allowed |
+| Country     | What happened                                                                                              |
+| ----------- | ---------------------------------------------------------------------------------------------------------- |
+| Australia   | myGov offers passkeys since June 2024. Users can turn off passwords. Over 200,000 had by end of 2024       |
+| Singapore   | Singpass offers passkeys since July 2026, starting with iPhone (beta)                                      |
+| Philippines | The central bank tells financial institutions to limit SMS and email OTPs (compliance deadline: June 2026) |
+| India       | The Reserve Bank revised digital payment authentication rules (from April 2026). SMS OTP is still allowed  |
 
 Some countries offer passkeys as an option. Others regulate
 
-> Sources: itnews, GovTech Singapore, HID, Authsignal. The Philippines and India entries rely on vendor summaries
+> Sources: itnews (March 2025), GovTech Singapore, BSP Circular No. 1213, RBI press release (September 2025)
 
 <!--
 In Australia, users turn passwords off themselves. Passwords weren't abolished.
-Singapore chose device-bound passkeys to avoid cloud sync risks.
+Singapore chose device-bound passkeys, held in the Singpass app, so they can't be moved through the cloud and exploited for scams (GovTech, Annex A Passkeys Factsheet).
+Philippines: the circular says to limit interceptable methods such as SMS and email OTPs. The "high-risk transactions" framing comes from later BSP statements and press coverage.
+India: the RBI says the framework does not discontinue SMS OTP. Compliance by April 1, 2026.
 If participants come from these countries, ask them to add or correct.
 -->
 
@@ -820,7 +829,7 @@ If participants come from these countries, ask them to add or correct.
 
 # Hands-on: three methods in order
 
-![w:1100 1, password: proof is what you know, you enter it, it works on a fake site. 2, MFA: what you know and have, you copy a code, it works on a fake site through a relay. 3, passkey: what you have, your device signs, it doesn't work on a fake site. From passwords that work anywhere to proof that works only on that site](assets/diagrams/en/who-checks.svg)
+![w:1100 1, password: proof is what you know, you enter it, it works on a fake site. 2, MFA: what you know and have, you copy a code, it works on a fake site through a relay. 3, passkey: what you have plus face or PIN, your device signs, it doesn't work on a fake site. From passwords that work anywhere to proof that works only on that site](assets/diagrams/en/who-checks.svg)
 
 After the break, on your own phone
 
@@ -840,7 +849,7 @@ Risks to discuss afterwards: password, leaks and reuse. MFA, SIM swap (tricking 
 
 ![w:320 QR code for the demo site](assets/qr-hands-on.svg)
 
-[auth-playground.webdinojp.workers.dev/?w=apt-2027](https://auth-playground.webdinojp.workers.dev/?w=apt-2027)
+[auth-playground.webdinojp.workers.dev](https://auth-playground.webdinojp.workers.dev/)
 
 > Source: [shandyG/authentication-playground](https://github.com/shandyG/authentication-playground)
 
@@ -859,6 +868,23 @@ The site is fictional. No real accounts, no everyday passwords.
 1. Whether something is safe depends on who you protect, and from what
 1. Passkeys replace passwords that work anywhere with proof that works only on that site
 1. Still open: dependence on the devices and sync services that hold the keys, recovery, and attacks outside sign-in
+
+---
+
+<!-- _class: seq -->
+
+# What public services can do next
+
+1. Offer passkeys as a sign-in option
+1. Harden recovery paths too (SMS codes, help desk)
+1. Don't block password managers or pasting
+1. Rethink "look for the lock" in awareness materials
+1. Keep an option for people without a smartphone
+
+<!--
+Each item comes from a slide in Part 2: passkeys, recovery, password managers, the lock icon.
+Options for people without a smartphone include a security key or an in-person counter.
+-->
 
 ---
 
@@ -893,15 +919,42 @@ AFTER THE TUTORIAL
 
 # Look back at the four URLs
 
-You've set up a passkey. Look at the four URLs again
+With a password, an OTP, and a passkey, what does each site get?
 
-1. Which ones would a password have let through? A one-time code?
-1. What would happen on each with a passkey?
+1. `https://support.apple.com`
+1. `https://apple-support.example`
+1. `https://apple.com.account.example`
+1. `https://аррӏө.com`
 
 > 1 minute alone, then 2 minutes with your neighbor
 
 <!--
-The answer is that a passkey for apple.com doesn't work on 2, 3, or 4. Passwords and one-time codes work on all of them if the person types them in.
+Answer: passwords and OTPs reach 2 to 4 if the person types them in. An OTP gets relayed before it expires and used to sign in.
+A passkey for apple.com works on 1, a subdomain of apple.com, if the site asks for apple.com as the RP ID. On 2 to 4 the browser check fails, so nothing is handed over.
+Remind participants of the order they tried in the hands-on: password, MFA, passkey.
+-->
+
+---
+
+<!-- _class: compare late-note -->
+
+# Discussion topic: a government service with passkeys only
+
+A plan in some country: the government portal accepts passkeys only. No passwords, no SMS. Recovery means proving who you are at a service counter
+
+| Role                       | Concerns                                          |
+| -------------------------- | ------------------------------------------------- |
+| Resident with a smartphone | Fake sites, and the hassle of losing the phone    |
+| Resident without one       | Can I still use the service?                      |
+| The service's department   | Fewer account takeovers, counter workload, cost   |
+| Device and sync providers  | Their role and responsibility as sign-in platform |
+
+> A fictional plan. For reference: Australia's myGov lets users turn off the password for sign-in. It is still used for recovery
+
+<!--
+The plan is fictional. Don't turn this into a debate about any one country's policy.
+Links to Part 2: "What passkeys stop", "Lose your phone", and "Who did we hand the checking to?".
+Passkeys only closes the phishing door. Attacks move to recovery at the counter, and dependence on device and sync providers grows.
 -->
 
 ---
@@ -912,21 +965,24 @@ The answer is that a passkey for apple.com doesn't work on 2, 3, or 4. Passwords
 <!-- _backgroundPosition: right 60px bottom 40px -->
 <!-- _backgroundRepeat: no-repeat -->
 
-# Discussion: limit freedom for safety?
+# Discussion: switch sides
 
-Topic: a government demands access to encrypted messages
+1. In pairs, take the top two or the bottom two roles, one each
+1. "I gain …, I lose …": 2 min alone, 3 min in pairs
+1. Swap roles with your partner. Does your answer change? (2 min)
+1. Find one condition both roles accept, and share (5 min)
 
-1. In pairs, pick a role: citizen, police, telecom operator, whistleblower
-1. From that role, what do you gain and lose? (3 min)
-1. Swap roles. Does your answer change? (2 min)
-1. Share with the room (3 min)
+> No yes-or-no vote. Speak as your role, not as yourself
 
 <!--
-Goal: feel how the same technology looks different from each role. No yes-or-no vote.
-Speak as the assigned role. Don't ask for personal views or your government's position.
-If the police role proposes "access for us only", mention that many cryptographers say exceptional access can't be built safely. Keep the question open.
-If this is hard for government officials, use app store opening as the topic instead.
-Leave the question open. It feeds into the closing question.
+About 15 minutes in total, including 2 minutes to read the topic. For sharing, call on about three pairs.
+Assign half the room the top two roles and the other half the bottom two. Go back to the topic slide while pairs work, so the table stays visible.
+Goal: feel how the same system looks different from each role. Don't ask for personal views or your government's position.
+Example conditions: alternatives to the counter (security keys, a proxy), a gradual rollout, how strongly recovery checks identity, options that don't depend on one provider, what happens during an outage.
+If talk stalls, ask: what if counter staff are fooled? What if the sync account is taken over? May a family member sign in for an elderly parent?
+Write the conditions on the board. Come back to them with the closing question: who should do the checking, and on what terms?
+Alternative topic 1: a government demands access to encrypted messages. Roles: citizen, police, app provider, journalist. Real case: in February 2025, Apple stopped offering Advanced Data Protection for iCloud to new UK users, after a reported UK government demand. If the police role proposes "access for us only", mention that many cryptographers say exceptional access can't be built safely.
+Alternative topic 2: opening app stores. Same shape of question: who does the review?
 -->
 
 ---
@@ -1040,11 +1096,11 @@ PART 1
 
 偽サイトも自ドメインの証明書を取得可能。鍵マークも付く
 
-> Chrome は2023年に鍵マークを廃止。意味を正しく理解していた人は11%。出典：Chromium Blog, An Update on the Lock Icon（2023年5月）
+> Chrome は2023年に鍵マークを別のアイコンに置き換え。2021年の調査で、意味を正しく理解していた参加者は11%。出典：Chromium Blog, An Update on the Lock Icon（2023年5月）
 
 <!--
 参加者には既知の内容。ここは短く済ませ、「接続が安全」と「相手が信頼できる」は別の命題、という点だけ押さえる。
-OV証明書とEV証明書は組織の実在確認を含む。ただし主要ブラウザーは、EV証明書の組織名のアドレスバー表示を2019年に廃止。
+OV証明書とEV証明書は組織の実在確認を含む。ただし主要ブラウザーは、EV証明書の組織名のアドレスバー表示を2018〜2019年に廃止。
 参加者への質問：自国の啓発資料に「鍵マークを確認」という記述は残っているか。
 -->
 
@@ -1057,7 +1113,7 @@ OV証明書とEV証明書は組織の実在確認を含む。ただし主要ブ�
 | 用語                  | 意味                                 | 判断の根拠         |
 | --------------------- | ------------------------------------ | ------------------ |
 | **安全**（safety）    | 許容できないリスクがない状態         | 測定、検証         |
-| **安心**（assurance） | 相手が裏切らない仕組みへの期待       | 監視、罰則、利害   |
+| **安心**（assurance） | 裏切れば相手が損をする、という期待   | 監視、罰則、利害   |
 | **信頼**（trust）     | 不確実な状況での、相手の意図への期待 | 相手についての情報 |
 
 技術が提供できるのは安全。信頼には*判断材料*まで
@@ -1097,12 +1153,12 @@ Web は初対面の相手と日常的にやりとりする場。だから信頼�
 | ------------------ | ------------------ | -------------------- |
 | 通信の暗号化       | 盗聴を避けたい市民 | 犯罪者の通信の秘匿   |
 | 匿名化             | 内部告発者、記者   | 犯罪者の追跡の困難   |
-| アプリストアの審査 | 操作を誤る利用者   | 競合する事業者の排除 |
+| アプリストアの審査 | 操作を誤る利用者   | 手数料、競合への支配 |
 
 「安全になった」と言う前に、誰を守るかを決める
 
 <!--
-論点の出典：Jxck「Web における Security, Safety, Trust の相対性」（2025年4月）。
+論点の出典：Jxck「Web における Security, Safety, Trust の相対性」（2025年4月）。アプリストアの行の「競合への支配」は講師の補足。
 盗聴者は犯罪者とは限らない。国家の場合もある。
 暗号については、捜査機関だけが使える抜け道は安全に作れない、と多くの暗号研究者が指摘する。一者のための入口は、他者の入口にもなる。（Mozilla, 2026年12月も同旨）
 行政官である参加者は、守る側と監視する側の両方の立場を持ちうる。
@@ -1188,7 +1244,7 @@ Walled Garden の利点も認める。操作を誤りやすい利用者や、端
 - 有害なコンテンツを扱う代替アプリストアの利用を、未成年者に制限するペアレンタルコントロール
 - 代替アプリストアに、適切な年齢制限（レーティング）を求めること
 - 代替アプリストアに、未成年者の情報のより厳格な保護（プロファイリングに基づくターゲティング広告をしない等）を求めること
-いずれも、代替アプリストア側が同等の機能を提供していない場合に限って正当化される（想定例36、77）。
+具体的な想定例があるのは2つ。想定例36（代替アプリストアの制限）は、代替アプリストアに同等のペアレンタルコントロールがない場合に限って正当化。想定例77（課金の制限）は、代替課金を使うアプリ事業者に同等の機能がない場合に限って正当化。
 同種の制度として EU のデジタル市場法（DMA）。日本は EU を参考にしつつ、事業者の事情も考慮した設計。
 参加者への質問：自国に同様の議論はあるか。
 -->
@@ -1199,10 +1255,10 @@ Walled Garden の利点も認める。操作を誤りやすい利用者や、端
 
 # 標準でも、安全と自由の対立は残る
 
-| 標準     | 得るもの             | 対価                       |
-| -------- | -------------------- | -------------------------- |
-| HTTPS    | 盗聴と改ざんの防止   | 捜査や通信障害の調査の困難 |
-| パスキー | フィッシングへの耐性 | 端末と同期事業者への依存   |
+| 標準     | 得るもの                 | 対価                       |
+| -------- | ------------------------ | -------------------------- |
+| HTTPS    | 盗聴の防止、改ざんの検知 | 捜査や通信障害の調査の困難 |
+| パスキー | フィッシングへの耐性     | 端末と同期事業者への依存   |
 
 標準の役割：対価を公開の場に出すこと
 
@@ -1310,7 +1366,7 @@ RFC 8890 のエンドユーザー：インターネットを使う人間。サ�
 
 # 耐量子暗号への移行は、社会全体の仕事
 
-Firefox は2024年から耐量子の鍵交換に対応。安全な接続の52%に適用済み
+Firefox は2024年から耐量子の鍵交換に対応。Firefox の安全な接続の52%に適用済み
 
 | 政府への提言       | 内容                                               |
 | ------------------ | -------------------------------------------------- |
@@ -1323,7 +1379,7 @@ Firefox は2024年から耐量子の鍵交換に対応。安全な接続の52%�
 
 <!--
 一般的な背景（記事外）：大規模な量子コンピューターは、現在の公開鍵暗号（RSA、楕円曲線）を解読しうる。今の通信を保存して将来解読する攻撃があるため、鍵交換から先に移行。ML-KEM は2024年8月に FIPS 203 として標準化。
-記事から：NIST は2016年に公開の選定を開始。Mozilla は実環境での性能で選ぶよう主張した。ML-KEM は Mozilla の暗号研究者が共同設計。
+記事から：NIST は2016年に公開の選定を開始。Mozilla は実環境での性能で選ぶよう主張した。Mozilla の暗号チームには ML-KEM の共同設計者の1人が在籍。
 なぜ今か：記事は、NSA による即時移行の勧告に触れる。同時に、Firefox の現在の暗号には自信があるとも述べる。危機を煽る話にしない。
 残りは、Web サイトやサーバーの対応に左右される。ブラウザーだけでは上げられない。
 証明書と署名の移行は、まだこれから。
@@ -1352,7 +1408,7 @@ PART 2
 <!-- _class: compare late-note -->
 <!-- _footer: "画像：[Andrew Levine](https://commons.wikimedia.org/wiki/File:PhishingTrustedBank.png), パブリックドメイン" -->
 
-# フィッシングは今も増加
+# フィッシングは高止まり
 
 ![bg right:30% contain](assets/photos/phishing-email.webp)
 
@@ -1362,13 +1418,15 @@ PART 2
 | 2026年4〜6月 | **1,069,681件**（前期比10.1%増） |
 | 2026年6月    | 425,808件                        |
 
-件数は増加。手口もメールの外へ拡大
+前期比で増加。前年同期よりは減少。手口はメールの外へも拡大
 
 > 出典：APWG, Phishing Activity Trends Report, 2nd Quarter 2026（2026年8月）
 
 <!--
 APWG（Anti-Phishing Working Group）：フィッシング対策の国際的な業界団体。報告されたフィッシングサイトの数を四半期ごとに集計。
 APWG と会員が観測した件数。世界全体の件数とは別。
+前年同期（2025年4〜6月）は1,130,393件。2026年6月は2023年4月以降で最多の月。
+メールの外：APWG は SNS での増加と、SMS と電話による手口の前期比での増加を報告。
 -->
 
 ---
@@ -1386,12 +1444,13 @@ APWG と会員が観測した件数。世界全体の件数とは別。
 
 どれも、人間の「本物らしさ」の判断を突く
 
-> クイッシング：2026年1〜3月に146%増（Microsoft の観測）。ビッシングは2025年の侵入経路で2位（Mandiant）
+> クイッシング：2026年1月から3月で146%増、その後は減少（Microsoft の観測）。ビッシングは2025年の侵入経路で2位（Mandiant）
 
 <!--
 ビッシング（vishing）：voice phishing。クイッシング（quishing）：QR code phishing。
 QR コードはメールのフィルターを通りやすく、読み取りはスマートフォンで行うため、会社の端末の保護の外に出る。
 数値は各社の顧客環境での観測。世界全体の件数ではない。
+クイッシング：2026年1月の760万件から3月の1,870万件へ（Microsoft が検知したメール）。3月が頂点で、7〜9月は4〜6月から67%減。
 脅威の大きさは、特定の対策の有効性を示さない。対策を選ぶ前に、どの攻撃をどの段階で防ぐかを確かめる。
 -->
 
@@ -1408,7 +1467,7 @@ QR コードはメールのフィルターを通りやすく、読み取りは�
 > 2024年1月、香港の英国系設計会社の事例。出典：Fortune、Dezeen（2024年5月17日）
 
 <!--
-従業員は最初の連絡をフィッシングと疑っていた。疑念を解いたのが、ビデオ会議の顔と声。
+従業員は最初の連絡をフィッシングと疑っていた（香港警察の説明、2024年2月の報道）。疑念を解いたのが、ビデオ会議の顔と声。
 送金したのは従業員本人。パスキーでは防げない。
 ここでの論点は「顔と声による本人確認」の限界。射程の議論は後のスライドで回収。
 -->
@@ -1480,12 +1539,13 @@ QR コードはメールのフィルターを通りやすく、読み取りは�
 
 ![w:1000 正規の apple.com はラテン文字、偽の аррӏө.com はキリル文字。コードポイントは違うが、見た目は同じ](assets/diagrams/homograph.svg)
 
-`аррӏе.com` は2017年から Punycode 表示。`аррӏө.com` は Chrome 154 でそのまま表示
+Chrome は紛らわしいドメインを `xn--80ak6aa92e.com` のような記号列で表示。1文字の置き換えで回避
 
 > 出典：Have I Been Squatted, Turning IDN edge cases into typosquats（2026年10月）
 
 <!--
 IDN：国際化ドメイン名（Internationalized Domain Name）。xn-- で始まる表記は Punycode。
+аррӏе.com は2017年から Punycode 表示。2026年10月の調査では、Chrome 154 が аррӏө.com をそのまま表示。
 Chrome は、全文字がラテン文字に似たキリル文字の一覧に含まれる場合、Punycode で表示。
 「ө」（U+04E9）は一覧にないため、1文字の置き換えで検査を通過。有効な証明書もある。
 Chrome の扱いは版によって変わる。1月25日の直前に、最新版での表示を確認する。
@@ -1543,6 +1603,8 @@ NIST は定期的なパスワード変更と、文字種の組み合わせの要
 
 ![w:1060 スマートフォンがプライベート鍵を持ち、顔、指紋、PIN で解除する。apple.com は公開鍵だけを持つ。サイトがチャレンジを送り、ブラウザーがドメインを照合し、端末が署名し、サイトが公開鍵で検証する](assets/diagrams/passkey-basics.svg)
 
+毎回違うチャレンジに、鍵の持ち主だけが署名で答える
+
 > 顔や指紋は端末内で鍵を解除するだけ。データは端末の中にとどまる
 
 ---
@@ -1551,12 +1613,12 @@ NIST は定期的なパスワード変更と、文字種の組み合わせの要
 
 # パスキーは、照合を「強制」できる
 
-| 性質               | 手入力 | パスワードマネージャ | パスキー               |
-| ------------------ | ------ | -------------------- | ---------------------- |
-| サイトごとに別の値 | 任意   | 推奨                 | **必須**               |
-| 十分な強度         | 任意   | 推奨                 | **必須**               |
-| ドメインの照合     | 目視   | 自動、回避できる     | **自動、回避できない** |
-| サーバー側の秘密   | あり   | あり                 | **なし**               |
+| 性質                 | 手入力 | パスワードマネージャ | パスキー               |
+| -------------------- | ------ | -------------------- | ---------------------- |
+| サイトごとに別の値   | 任意   | 推奨                 | **必須**               |
+| 十分な強度           | 任意   | 推奨                 | **必須**               |
+| ドメインの照合       | 目視   | 自動、回避できる     | **自動、回避できない** |
+| サイトが保管する秘密 | あり   | あり                 | **なし**               |
 
 うっかりしても、照合は毎回実行
 
@@ -1611,7 +1673,7 @@ section > p { font-size: 28px; }
 
 移行しやすさの代償：「所有」に同期用アカウントが追加
 
-> AAL：NIST の認証の保証レベル。AAL3 が最高。論点の出典：Jxck（2025年4月）
+> AAL：米国政府の指針 NIST SP 800-63 が定める認証の強さの等級。AAL3 が最高。論点の出典：Jxck（2025年4月）
 
 <!--
 AAL：Authenticator Assurance Level。AAL3 が最も高い。
@@ -1662,17 +1724,18 @@ AAL：Authenticator Assurance Level。AAL3 が最も高い。
 
 # パスキーで防げるもの、防げないもの
 
-| 攻撃                       | 効果       | 理由                   |
-| -------------------------- | ---------- | ---------------------- |
-| 偽サイトでの詐取           | **防げる** | ドメインの照合         |
-| 漏えいパスワードの使い回し | **防げる** | 共有する秘密がない     |
-| ログイン後の Cookie の窃取 | 対象外     | 認証の後の攻撃         |
-| ヘルプデスクへのなりすまし | 対象外     | 再設定の手続きへの攻撃 |
-| 偽の上司による送金指示     | 対象外     | 本人による正規の操作   |
+| 攻撃                           | 効果       | 理由                   |
+| ------------------------------ | ---------- | ---------------------- |
+| 偽サイトでの詐取               | **防げる** | ドメインの照合         |
+| 漏えいパスワードの使い回し     | **防げる** | 共有する秘密がない     |
+| マルウェアによる Cookie の窃取 | 対象外     | 認証の後の攻撃         |
+| ヘルプデスクへのなりすまし     | 対象外     | 再設定の手続きへの攻撃 |
+| 偽の上司による送金指示         | 対象外     | 本人による正規の操作   |
 
 > 条件：ログイン手段がパスキーのみ。パスワードや SMS が残れば、攻撃者は弱い方を選択
 
 <!--
+サインイン中にセッションを盗む中継型のフィッシングは、ドメインの照合でログイン自体が成立しない。対象外なのは、正規のログイン後に端末から盗まれる Cookie。
 ディープフェイクの事例は「偽の上司による送金指示」に該当。
 必要な対策は、別経路での確認、複数人による承認、送金限度額など。
 偽情報や発信者の確認は、後半のディスカッションの主題。
@@ -1690,7 +1753,7 @@ AAL：Authenticator Assurance Level。AAL3 が最も高い。
 
 <!--
 1人が複数のサービスで登録するため、個数は利用者数を上回る。
-10月発表の調査対象は15の主要サービス。成功したログインの3分の1超がパスキー。
+70億は FIDO による世界全体の推計。別途、FIDO の Passkey Index 2026（10月）では、参加は15サービス。データを提供した12サービスの平均で、成功したログインの36%がパスキー。
 -->
 
 ---
@@ -1723,20 +1786,22 @@ AAL：Authenticator Assurance Level。AAL3 が最も高い。
 
 # アジア太平洋の公共分野の動き
 
-| 国             | 動き                                                                          |
-| -------------- | ----------------------------------------------------------------------------- |
-| オーストラリア | myGov で提供（2024年6月〜）。パスワードの無効化は任意で、20万人超が実施       |
-| シンガポール   | Singpass で提供（2026年7月〜、iPhone から）                                   |
-| フィリピン     | 中央銀行が高リスク取引で SMS OTP からの移行を要求（期限：2026年6月）          |
-| インド         | 準備銀行がデジタル決済の認証規則を改定（2026年4月適用）。SMS OTP も引き続き可 |
+| 国             | 動き                                                                            |
+| -------------- | ------------------------------------------------------------------------------- |
+| オーストラリア | myGov で提供（2024年6月〜）。パスワードの無効化は任意。2024年末で20万人超が実施 |
+| シンガポール   | Singpass で提供（2026年7月〜、iPhone から、ベータ版）                           |
+| フィリピン     | 中央銀行が金融機関に SMS やメールの OTP の利用制限を要求（期限：2026年6月）     |
+| インド         | 準備銀行がデジタル決済の認証規則を改定（2026年4月適用）。SMS OTP も引き続き可   |
 
 選択肢として追加する国、規制で求める国
 
-> 出典：itnews、GovTech Singapore、HID、Authsignal。フィリピンとインドは事業者による紹介に基づく
+> 出典：itnews（2025年3月）、GovTech Singapore、フィリピン中央銀行 Circular No. 1213、インド準備銀行の発表（2025年9月）
 
 <!--
 オーストラリアは、利用者が自分でパスワードを無効にする方式。「パスワードの廃止」とは別。
-シンガポールは端末固定型を採用。クラウド同期のリスクを避ける判断。
+シンガポールは端末固定型を採用。Singpass アプリが鍵を持ち、クラウド経由で移せないため詐欺に悪用されにくい、という説明（GovTech、Annex A Passkeys Factsheet）。
+フィリピン：通達は、SMS やメールの OTP など傍受されうる方式の利用制限を求める。「高リスク取引」という説明は、その後の中央銀行の発言や報道による。
+インド：準備銀行は SMS の OTP を廃止しないと明言。適用は2026年4月1日。
 参加者に該当国の出身者がいる場合、補足と訂正を依頼。
 -->
 
@@ -1746,7 +1811,7 @@ AAL：Authenticator Assurance Level。AAL3 が最も高い。
 
 # ハンズオン：3つの方式を順に試す
 
-![w:1100 1 パスワード：証明は知識、入力は人、偽サイトで使える。2 多要素認証：知識と所有、人がコードを書き写す、中継されて偽サイトで使える。3 パスキー：所有、端末が署名する、偽サイトで使えない。どこでも使えるパスワードから、そのサイトでしか使えない証明へ](assets/diagrams/who-checks.svg)
+![w:1100 1 パスワード：証明は知識、入力は人、偽サイトで使える。2 多要素認証：知識と所有、人がコードを書き写す、中継されて偽サイトで使える。3 パスキー：所有と生体認証か PIN、端末が署名する、偽サイトで使えない。どこでも使えるパスワードから、そのサイトでしか使えない証明へ](assets/diagrams/who-checks.svg)
 
 休憩後、自分のスマートフォンでデモサイトを利用
 
@@ -1766,7 +1831,7 @@ AAL：Authenticator Assurance Level。AAL3 が最も高い。
 
 ![w:320 デモサイトの QR コード](assets/qr-hands-on.svg)
 
-[auth-playground.webdinojp.workers.dev/?w=apt-2027](https://auth-playground.webdinojp.workers.dev/?w=apt-2027)
+[auth-playground.webdinojp.workers.dev](https://auth-playground.webdinojp.workers.dev/)
 
 > ソースコード：[shandyG/authentication-playground](https://github.com/shandyG/authentication-playground)
 
@@ -1785,6 +1850,23 @@ AAL：Authenticator Assurance Level。AAL3 が最も高い。
 1. 安全の評価は、誰を何から守るか次第
 1. パスキー：どこでも使えるパスワードから、そのサイト専用の証明へ
 1. 残る課題：鍵を持つ端末と同期サービスへの依存、復旧、ログイン外の攻撃
+
+---
+
+<!-- _class: seq -->
+
+# 公共サービスで、次にできること
+
+1. パスキーをログインの選択肢に加える
+1. 復旧手続き（SMS、ヘルプデスク）も強くする
+1. パスワードマネージャと貼り付けを妨げない
+1. 啓発資料の「鍵マークを確認」を見直す
+1. スマートフォンを持たない人の選択肢を残す
+
+<!--
+いずれも第2部のスライドから：パスキー、復旧、パスワードマネージャ、鍵マーク。
+スマートフォンを持たない人の選択肢の例：セキュリティキー、対面の窓口。
+-->
 
 ---
 
@@ -1819,15 +1901,42 @@ AAL：Authenticator Assurance Level。AAL3 が最も高い。
 
 # 4つの URL を振り返る
 
-パスキー設定後、4つの URL を再確認
+パスワード、OTP、パスキーのそれぞれで、各サイトに何が渡るか
 
-1. パスワードで通ってしまうのはどれか。ワンタイムコードでは
-1. パスキーでは、それぞれ何が起きるか
+1. `https://support.apple.com`
+1. `https://apple-support.example`
+1. `https://apple.com.account.example`
+1. `https://аррӏө.com`
 
 > 1人で1分、隣の人と2分
 
 <!--
-答え：apple.com のパスキーは 2、3、4 では使えない。パスワードとワンタイムコードは、人が入力すればどれでも通る。
+答え：パスワードと OTP は、人が入力すれば2〜4にも渡る。OTP は有効期限内に中継され、ログインに使われる。
+apple.com のパスキーは1では使える（apple.com のサブドメイン。サイトが RP ID に apple.com を指定した場合）。2〜4ではブラウザーの照合が一致せず、何も渡らない。
+ハンズオンで試した順番（パスワード、多要素認証、パスキー）を思い出してもらう。
+-->
+
+---
+
+<!-- _class: compare late-note -->
+
+# 討議の題材：パスキーだけの行政サービス
+
+ある国の方針案：行政ポータルのログインをパスキーのみに。パスワードと SMS は廃止。復旧は窓口での本人確認
+
+| 立場                         | 関心                                     |
+| ---------------------------- | ---------------------------------------- |
+| スマートフォンを持つ住民     | 偽サイトの被害、端末をなくしたときの手間 |
+| スマートフォンを持たない住民 | サービスを使い続けられるか               |
+| サービスの担当部署           | 不正ログインの削減、窓口の負担、費用     |
+| 端末と同期の事業者           | 認証基盤としての役割と責任               |
+
+> 架空の方針案。参考：オーストラリアの myGov は、ログイン時のパスワードを利用者が無効にできる。復旧には引き続き使用
+
+<!--
+題材は架空の方針案。特定の国の政策の是非を問う場にしない。
+前半とのつながり：「防げるもの、防げないもの」「復旧」「確かめる役割を誰に任せたか」の3枚。
+パスキーのみにすると、フィッシングの入口は閉じる。代わりに攻撃は窓口での復旧へ移り、端末と同期の事業者への依存が増える。
 -->
 
 ---
@@ -1838,21 +1947,24 @@ AAL：Authenticator Assurance Level。AAL3 が最も高い。
 <!-- _backgroundPosition: right 60px bottom 40px -->
 <!-- _backgroundRepeat: no-repeat -->
 
-# 討議：安全のために自由を制限すべきか
+# 討議：立場を変えて考える
 
-題材：政府による暗号化通信の開示要求
+1. 2人1組。表の上の2つか下の2つを、1人1つずつ担当
+1. 「得るものは＿、失うものは＿」を1人で2分、ペアで3分
+1. ペアで立場を交換。判断は変わるか（2分）
+1. 2人とも受け入れられる条件を1つ決めて共有（5分）
 
-1. 2人1組で立場を選ぶ：市民、捜査機関、通信事業者、内部告発者
-1. その立場で得るものと失うもの（3分）
-1. 立場を交換。判断は変わるか（2分）
-1. 全体で共有（3分）
+> 賛否は決めない。発言は担当した立場として
 
 <!--
-目的は、同じ技術の評価が立場で変わることの体験。賛否は決めない。
-発言は割り当てられた立場として。参加者個人や自国政府の見解は求めない。
-捜査機関の立場から「自分たちだけが使える入口」の案が出たら、例外的なアクセスは安全に作れないと多くの暗号研究者が指摘している、と紹介する。問いは開いたまま残す。
-行政官に答えにくい場合の代替題材：アプリストアの開放。
-問いを残して終える。最後の問いにつながる。
+全体で約15分（題材を読む2分を含む）。共有は時間に合わせて3組ほどを指名。
+会場の半分ずつに、表の上の2つと下の2つを割り当てる。作業中は題材のスライドに戻し、表を見えるようにしておく。
+目的は、同じ仕組みの評価が立場で変わることの体験。参加者個人や自国政府の見解は求めない。
+条件の例：窓口以外の代替手段（セキュリティキー、代理人）、段階的な移行、復旧時の本人確認の強さ、特定の事業者に依存しない選択肢、障害時の対応。
+議論が止まったら問う：窓口の職員がだまされたら。同期用のアカウントが乗っ取られたら。高齢の親の代わりに家族がログインしてよいか。
+共有で出た条件を板書。最後の問い「確かめる役割を、誰に、どの条件で任せるか」で回収する。
+代替題材1：政府による暗号化メッセージの開示要求。立場は市民、捜査機関、アプリ事業者、記者。実例：2025年2月、Apple は英国で iCloud の高度なデータ保護の新規提供を停止。英国政府の要求が報じられた。捜査機関の立場から「自分たちだけが使える入口」の案が出たら、例外的なアクセスは安全に作れないと多くの暗号研究者が指摘している、と紹介する。
+代替題材2：アプリストアの開放。審査を誰が担うか、という同じ構造の問い。
 -->
 
 ---
@@ -1870,7 +1982,7 @@ AAL：Authenticator Assurance Level。AAL3 が最も高い。
 - IAB, [RFC 8890, The Internet is for End Users](https://www.rfc-editor.org/rfc/rfc8890.html), 2020
 - W3C, [Process Document](https://www.w3.org/policies/process/), 2025
 - Mozilla Blog, [Building collective resilience: A policy agenda for the post-quantum transition](https://blog.mozilla.org/en/mozilla/internet-policy/post-quantum-transition-policy-agenda/), 2026
-- W3C, [Web Authentication](https://www.w3.org/TR/webauthn-3/)
+- W3C, [Web Authentication Level 3](https://www.w3.org/TR/webauthn-3/), 2026
 - NIST, [SP 800-63B-4](https://pages.nist.gov/800-63-4/sp800-63b.html), 2025
 
 ---
@@ -1880,16 +1992,17 @@ AAL：Authenticator Assurance Level。AAL3 が最も高い。
 # References (cont.) / 参考文献（続き）
 
 - APWG, [Phishing Activity Trends Report, 2nd Quarter 2026](https://docs.apwg.org/reports/apwg_trends_report_q2_2026.pdf), 2026
-- TechRadar, [QR code phishing surges 146 percent](https://www.techradar.com/pro/security/qr-code-phishing-surges-146-percent-as-microsoft-detects-and-analyzes-8-3-billion-phishing-threats-in-q1-2026-attackers-are-changing-tactics-to-bypass-security), 2026
+- Microsoft Security Blog, [Email threat landscape: Q1 2026](https://www.microsoft.com/en-us/security/blog/2026/04/30/email-threat-landscape-q1-2026-trends-and-insights/), [Q3 2026](https://www.microsoft.com/en-us/security/blog/2026/11/05/email-threat-landscape-q3-2026-trends-and-insights/), 2026
 - Fortune, [Arup deepfake fraud](https://fortune.com/europe/2024/05/17/arup-deepfake-fraud-scam-victim-hong-kong-25-million-cfo/), 2024
-- Mandiant, [M-Trends 2026](https://cloud.google.com/blog/topics/threat-intelligence/m-trends-2026)
+- Mandiant, [M-Trends 2026](https://cloud.google.com/blog/topics/threat-intelligence/m-trends-2026), 2026
 - Have I Been Squatted, [Turning IDN edge cases into typosquats](https://haveibeensquatted.com/blog/turning-idn-edge-cases-into-typosquats), 2026
-- FIDO Alliance, [State of Passkeys 2026](https://fidoalliance.org/the-state-of-passkeys-2026/)
+- FIDO Alliance, [State of Passkeys 2026](https://fidoalliance.org/the-state-of-passkeys-2026/), 2026
+- FIDO Alliance, [Passkey Index 2026](https://fidoalliance.org/passkey-index-2026/), 2026
 - FIDO Alliance, [7 billion passkeys and counting](https://fidoalliance.org/7-billion-passkeys-and-counting-the-next-chapter-of-passwordless-authentication/), 2026
-- itnews, [myGov](https://www.itnews.com.au/news/over-200000-mygov-users-disable-passwords-in-passkey-shift-615664)
-- GovTech Singapore, [Singpass](https://www.tech.gov.sg/media/singpass-launches-passkeys-a-safer-login-method/)
-- HID, [フィリピン中央銀行の規則](https://fidoalliance.org/back-end-news-hid-offers-passwordless-authentication-to-support-bsp-compliance/)
-- Authsignal, [インド準備銀行の規則](https://authsignal.com/blog/articles/passwordless-authentication-in-2025-the-year-passkeys-went-mainstream)
+- itnews, [Over 200,000 myGov users disable passwords](https://www.itnews.com.au/news/over-200000-mygov-users-disable-passwords-in-passkey-shift-615664), 2025
+- GovTech Singapore, [Singpass launches passkeys](https://www.tech.gov.sg/media/singpass-launches-passkeys-a-safer-login-method/), 2026
+- Bangko Sentral ng Pilipinas, [Circular No. 1213](https://www.bsp.gov.ph/Regulations/Issuances/2025/1213.pdf), 2025
+- Reserve Bank of India, [Press release 2025-2026/1165](https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=61282), 2025
 
 ---
 
