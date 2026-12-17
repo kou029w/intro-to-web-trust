@@ -192,8 +192,8 @@
             spellcheck="false"
           />
           <datalist id="models">
-            <option value="gemini-3.5-live-translate-preview"></option>
             <option value="gemini-4-live-translate"></option>
+            <option value="gemini-3.5-live-translate-preview"></option>
           </datalist>
         </div>
         <div class="field">
@@ -263,7 +263,7 @@
     <script type="module">
       const ENDPOINT =
         "wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContent";
-      const DEFAULT_MODEL = "gemini-3.5-live-translate-preview";
+      const DEFAULT_MODEL = "gemini-4-live-translate";
       const INPUT_RATE = 16000;
       const OUTPUT_RATE = 24000;
       const CHUNK_SAMPLES = INPUT_RATE / 10; // 100ms
