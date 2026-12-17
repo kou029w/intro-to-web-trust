@@ -20,11 +20,11 @@ description: Passkeys, digital identity, and the future of digital trust / パ�
 
 ## Part 1: ideas and awareness
 
-# Rethinking trust on the Web
+# <a id="en"></a>Rethinking trust on the Web
 
 Passkeys, digital identity, and the future of digital trust
 
-> January 25, 2027 · [日本語版](#44)
+> January 25, 2027 · [日本語版](#ja)
 
 ---
 
@@ -892,11 +892,11 @@ Leave the question open. It feeds into the closing question
 
 ## 第1部 理念と啓蒙
 
-# Web の「信頼」を問い直す
+# <a id="ja"></a>Web の「信頼」を問い直す
 
 パスキー、デジタル ID、デジタルトラストの未来
 
-> 2027年1月25日 · [English](#1)
+> 2027年1月25日 · [English](#en)
 
 ---
 
@@ -1801,7 +1801,7 @@ AAL：Authenticator Assurance Level。AAL3 が最も高い。
 [Edit / 編集する](https://github.com/kou029w/intro-to-web-trust/edit/main/README.md) / [Report an issue / 問題を報告する](https://github.com/kou029w/intro-to-web-trust/issues/new)
 
 <script type="module">
-document.querySelectorAll("a").forEach(function (a) {
+document.querySelectorAll('a:not([href^="#"])').forEach(function (a) {
   Object.assign(a, {
     target: "_blank",
     rel: "noreferrer",
