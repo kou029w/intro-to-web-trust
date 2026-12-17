@@ -23,7 +23,7 @@
         font-weight: 300;
         background: var(--bg);
         color: var(--ink);
-        min-block-size: 100dvh;
+        block-size: 100dvh;
         display: grid;
         grid-template-rows: auto 1fr auto;
       }
@@ -92,23 +92,35 @@
       main {
         display: flex;
         flex-direction: column;
-        justify-content: flex-end;
-        gap: 18px;
+        gap: 0.75em;
+        min-block-size: 0;
         padding: 24px 48px 32px;
-        overflow: hidden;
+        /* 新しい字幕を下に積み、古い字幕は上へ流してスクロールで読み返せるようにする */
+        overflow-y: auto;
+        scrollbar-width: thin;
+        /* 上端に近い古い字幕を薄くして、最新の字幕に目が行くようにする */
+        mask-image: linear-gradient(to bottom, transparent, black 4lh);
+
+        > :first-child {
+          margin-block-start: auto;
+        }
       }
       .line {
         margin: 0;
+        text-wrap: pretty;
 
-        .target {
+        .target,
+        .source {
           display: block;
-          font-size: clamp(28px, 4.2vw, 64px);
+          max-inline-size: 50ch;
+        }
+        .target {
+          font-size: clamp(2rem, 1rem + 3vw, 4rem);
           font-weight: 400;
           line-height: 1.35;
         }
         .source {
-          display: block;
-          font-size: clamp(16px, 1.8vw, 26px);
+          font-size: clamp(1rem, 0.75rem + 1vw, 1.625rem);
           color: var(--sub);
           line-height: 1.5;
         }
@@ -116,7 +128,10 @@
           opacity: 0.45;
 
           .target {
-            font-size: clamp(20px, 2.4vw, 36px);
+            font-size: clamp(1.25rem, 0.75rem + 1.5vw, 2.25rem);
+          }
+          .source {
+            display: none;
           }
         }
       }
@@ -137,6 +152,9 @@
           margin-inline-start: auto;
         }
       }
+      #status {
+        flex-shrink: 0;
+      }
       #status::before {
         /* 飾りの記号なので読み上げない。"/" 構文に対応しないブラウザ向けに 1 行目を残す */
         content: "●";
@@ -147,6 +165,41 @@
       #status[data-state="live"]::before {
         color: var(--red);
       }
+      .audio {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        color: var(--ink);
+
+        .check {
+          padding: 0;
+        }
+        output {
+          min-inline-size: 3.5em;
+          font-size: 14px;
+          font-variant-numeric: tabular-nums;
+        }
+      }
+      #volume {
+        inline-size: 8em;
+      }
+      .more {
+        flex-basis: 100%;
+        font-size: 14px;
+        color: var(--sub);
+
+        summary {
+          cursor: pointer;
+          inline-size: fit-content;
+        }
+      }
+      .more-body {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px 20px;
+        align-items: end;
+        padding-block-start: 12px;
+      }
       #level {
         inline-size: 120px;
         block-size: 6px;
@@ -154,6 +207,10 @@
       /* 投影中は設定を隠して字幕だけにする */
       body.projecting {
         grid-template-rows: 1fr;
+
+        main {
+          scrollbar-width: none;
+        }
 
         header,
         footer {
@@ -166,36 +223,6 @@
     <header>
       <h1>Live translation / リアルタイム翻訳</h1>
       <form id="settings">
-        <div class="field">
-          <label for="key">API key / API キー</label>
-          <input
-            id="key"
-            type="password"
-            autocomplete="off"
-            autocorrect="off"
-            autocapitalize="none"
-            spellcheck="false"
-            placeholder="Gemini API key"
-          />
-        </div>
-        <label class="check">
-          <input id="remember" type="checkbox" />
-          Remember on this device / この端末に保存
-        </label>
-        <div class="field">
-          <label for="model">Model / モデル</label>
-          <input
-            id="model"
-            list="models"
-            autocorrect="off"
-            autocapitalize="none"
-            spellcheck="false"
-          />
-          <datalist id="models">
-            <option value="gemini-4-live-translate"></option>
-            <option value="gemini-3.5-live-translate-preview"></option>
-          </datalist>
-        </div>
         <div class="field">
           <label for="target">Translate to / 翻訳先</label>
           <select id="target">
@@ -211,15 +238,23 @@
           </select>
         </div>
         <div class="field">
-          <label for="mic">Microphone / マイク</label>
-          <select id="mic">
-            <option value="">Default mic / 既定のマイク</option>
-          </select>
+          <span>Translated audio / 翻訳音声</span>
+          <div class="audio">
+            <label class="check">
+              <input id="speak" type="checkbox" />
+              Play / 再生
+            </label>
+            <input
+              id="volume"
+              type="range"
+              min="0"
+              max="100"
+              step="5"
+              aria-label="Volume / 音量"
+            />
+            <output id="volume-value" for="volume"></output>
+          </div>
         </div>
-        <label class="check">
-          <input id="speak" type="checkbox" />
-          Play translated audio / 翻訳音声を再生
-        </label>
         <button id="toggle" class="primary" type="submit">Start / 開始</button>
         <div class="field">
           <span id="project-hint">Esc to exit / Esc で戻る</span>
@@ -227,6 +262,47 @@
             Project / 投影
           </button>
         </div>
+        <details id="more" class="more">
+          <summary>Settings / 設定</summary>
+          <div class="more-body">
+            <div class="field">
+              <label for="key">API key / API キー</label>
+              <input
+                id="key"
+                type="password"
+                autocomplete="off"
+                autocorrect="off"
+                autocapitalize="none"
+                spellcheck="false"
+                placeholder="Gemini API key"
+              />
+            </div>
+            <label class="check">
+              <input id="remember" type="checkbox" />
+              Remember on this device / この端末に保存
+            </label>
+            <div class="field">
+              <label for="model">Model / モデル</label>
+              <input
+                id="model"
+                list="models"
+                autocorrect="off"
+                autocapitalize="none"
+                spellcheck="false"
+              />
+              <datalist id="models">
+                <option value="gemini-4-live-translate"></option>
+                <option value="gemini-3.5-live-translate-preview"></option>
+              </datalist>
+            </div>
+            <div class="field">
+              <label for="mic">Microphone / マイク</label>
+              <select id="mic">
+                <option value="">Default mic / 既定のマイク</option>
+              </select>
+            </div>
+          </div>
+        </details>
       </form>
     </header>
 
@@ -267,7 +343,14 @@
       const INPUT_RATE = 16000;
       const OUTPUT_RATE = 24000;
       const CHUNK_SAMPLES = INPUT_RATE / 10; // 100ms
-      const MAX_LINES = 4;
+      const MAX_LINES = 50; // 読み返せる字幕の数
+      const MIN_CHARS = 20; // これより短い文は次の文とまとめて 1 行にする
+      const MAX_CHARS = 160; // 文末が来なくても、これを超えたら区切りで改行する
+      const MAX_SOURCE = 80; // 原文は新しい方からこの字数だけ表示する
+      // 文末。英語などは後ろの空白か、チャンクの終わりまでを含める
+      const SENTENCE_END = /[.!?]+["'”’)\]]*(?:\s+|$)|[。！？]+[」』）]*/u;
+      const SENTENCE_ENDS = new RegExp(SENTENCE_END, "gu");
+      const BREAK = /[\s、，,]/gu;
       const STORE = "intro-to-web-trust:translate";
 
       const $ = (id) => document.getElementById(id);
@@ -278,7 +361,10 @@
         target: $("target"),
         mic: $("mic"),
         speak: $("speak"),
+        volume: $("volume"),
+        volumeValue: $("volume-value"),
         settings: $("settings"),
+        more: $("more"),
         toggle: $("toggle"),
         project: $("project"),
         captions: $("captions"),
@@ -293,6 +379,9 @@
       ui.model.value = saved.model ?? DEFAULT_MODEL;
       ui.target.value = saved.target ?? "en";
       ui.speak.checked = saved.speak ?? false;
+      ui.volume.value = saved.volume ?? 100;
+      // API キーが未入力のときだけ設定を開いておく
+      ui.more.open = !ui.key.value;
 
       function save() {
         localStorage.setItem(
@@ -302,6 +391,7 @@
             model: ui.model.value.trim(),
             target: ui.target.value,
             speak: ui.speak.checked,
+            volume: ui.volume.valueAsNumber,
             mic: ui.mic.value,
           }),
         );
@@ -312,6 +402,7 @@
         ui.model,
         ui.target,
         ui.speak,
+        ui.volume,
         ui.mic,
       ])
         el.addEventListener("change", save);
@@ -336,30 +427,95 @@
       listMics();
       navigator.mediaDevices.addEventListener("devicechange", listMics);
 
-      // 字幕
+      // 字幕。1 文ずつ行に分け、最新の行を大きく表示する
       let line = null;
       function currentLine() {
         if (line) return line;
         ui.captions.querySelector(".placeholder")?.remove();
         const p = document.createElement("p");
         p.className = "line";
-        for (const kind of ["target", "source"]) {
-          const span = document.createElement("span");
-          span.className = kind;
-          p.append(span);
-        }
+        const target = document.createElement("span");
+        target.className = "target";
+        const source = document.createElement("span");
+        source.className = "source";
+        p.append(target, source);
         ui.captions.append(p);
         while (ui.captions.children.length > MAX_LINES)
           ui.captions.firstElementChild.remove();
-        line = p;
-        return p;
-      }
-      function appendText(kind, text) {
-        if (!text) return;
-        currentLine().querySelector(`.${kind}`).textContent += text;
+        line = { target, source };
+        return line;
       }
       function endLine() {
         line = null;
+      }
+      // 訳文の区切りで次の行へ移る。原文は訳文より先に届くので、
+      // 最後の文末より後ろ（次の文の書き出し）を次の行へ持ち越す
+      function nextLine() {
+        const { source } = line;
+        const ends = [...source.textContent.matchAll(SENTENCE_ENDS)];
+        const cut = ends.length ? ends.at(-1).index + ends.at(-1)[0].length : 0;
+        const carry = source.textContent.slice(cut);
+        source.textContent = source.textContent.slice(0, cut).trimEnd();
+        endLine();
+        if (carry.trim()) currentLine().source.textContent = carry.trimStart();
+      }
+      // 読み返しのためにスクロールしている間は、最下部へ戻さない
+      function keepAtBottom(update) {
+        const el = ui.captions;
+        const atBottom = el.scrollHeight - el.scrollTop - el.clientHeight < 48;
+        update();
+        if (atBottom) el.scrollTop = el.scrollHeight;
+      }
+      function addTarget(text) {
+        while (text) {
+          const { target } = currentLine();
+          if (!target.textContent) text = text.trimStart();
+          const end = SENTENCE_END.exec(text);
+          if (end && target.textContent.length + end.index >= MIN_CHARS) {
+            const cut = end.index + end[0].length;
+            target.textContent += text.slice(0, cut).trimEnd();
+            nextLine();
+            text = text.slice(cut);
+            continue;
+          }
+          target.textContent += text;
+          splitLongLine(target);
+          return;
+        }
+      }
+      // 文末が来ないまま長くなった行は、最後の区切りで次の行へ送る
+      function splitLongLine(target) {
+        const text = target.textContent;
+        if (text.length <= MAX_CHARS) return;
+        const breaks = [...text.matchAll(BREAK)].filter(
+          (m) => m.index >= MAX_CHARS / 2,
+        );
+        const at = breaks.at(-1)?.index ?? MAX_CHARS;
+        target.textContent = text.slice(0, at + 1).trimEnd();
+        nextLine();
+        currentLine().target.textContent = text.slice(at + 1).trimStart();
+      }
+      // 原文は補助なので、長くなったら新しい方の MAX_SOURCE 字だけ残す
+      function addSource(text) {
+        const { source } = currentLine();
+        const all = source.textContent + text;
+        if (all.length <= MAX_SOURCE) {
+          source.textContent = all;
+          return;
+        }
+        const from = all.length - MAX_SOURCE;
+        const at = [...all.matchAll(BREAK)].find((m) => m.index >= from);
+        source.textContent = all.slice(at ? at.index + 1 : from).trimStart();
+      }
+      function showCaptions(sc) {
+        const target = sc.outputTranscription?.text;
+        const source = sc.inputTranscription?.text;
+        if (!target && !source && !sc.turnComplete && !sc.interrupted) return;
+        keepAtBottom(() => {
+          if (source) addSource(source);
+          if (target) addTarget(target);
+          if (sc.turnComplete || sc.interrupted) endLine();
+        });
       }
 
       // マイク入力を 16kHz、16bit PCM、100ms ごとに切り出す AudioWorklet
@@ -404,10 +560,28 @@
 
       // 翻訳音声（24kHz、16bit PCM）の再生
       let player = null;
+      let gain = null;
       let playAt = 0;
+      function showVolume() {
+        const text = `${ui.volume.value}%`;
+        ui.volumeValue.value = text;
+        ui.volume.setAttribute("aria-valuetext", text);
+        gain?.gain.setTargetAtTime(
+          ui.volume.valueAsNumber / 100,
+          player.currentTime,
+          0.02,
+        );
+      }
+      ui.volume.addEventListener("input", showVolume);
+      showVolume();
       function play(base64) {
         if (!ui.speak.checked) return;
-        player ??= new AudioContext({ sampleRate: OUTPUT_RATE });
+        if (!player) {
+          player = new AudioContext({ sampleRate: OUTPUT_RATE });
+          gain = player.createGain();
+          gain.gain.value = ui.volume.valueAsNumber / 100;
+          gain.connect(player.destination);
+        }
         const bin = atob(base64);
         const pcm = new Int16Array(bin.length / 2);
         for (let i = 0; i < pcm.length; i++)
@@ -417,7 +591,7 @@
         for (let i = 0; i < pcm.length; i++) ch[i] = pcm[i] / 0x8000;
         const src = player.createBufferSource();
         src.buffer = audio;
-        src.connect(player.destination);
+        src.connect(gain);
         playAt = Math.max(playAt, player.currentTime);
         src.start(playAt);
         playAt += audio.duration;
@@ -472,11 +646,9 @@
           }
           const sc = msg.serverContent;
           if (sc) {
-            appendText("target", sc.outputTranscription?.text);
-            appendText("source", sc.inputTranscription?.text);
+            showCaptions(sc);
             for (const part of sc.modelTurn?.parts ?? [])
               if (part.inlineData?.data) play(part.inlineData.data);
-            if (sc.turnComplete || sc.interrupted) endLine();
           }
           const update = msg.sessionResumptionUpdate;
           if (update?.resumable && update.newHandle)
@@ -511,6 +683,7 @@
 
       async function start() {
         if (!ui.key.value.trim()) {
+          ui.more.open = true;
           ui.key.focus();
           setStatus("Enter an API key / API キーを入力する");
           return;
