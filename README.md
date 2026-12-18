@@ -27,6 +27,10 @@ Passkeys, digital identity, and the future of digital trust
 
 [kou029w.github.io/intro-to-web-trust](https://kou029w.github.io/intro-to-web-trust/)
 
+<!--
+スライド：表紙。タイトル、日付、日本語版へのリンク、スライドの QR コード
+-->
+
 ---
 
 <!-- _class: seq -->
@@ -44,6 +48,10 @@ Engineer, WebDINO Japan
 
 - Research and development of Web technology
 - Training for developers
+
+<!--
+スライド：講師紹介。名前、所属、仕事
+-->
 
 ---
 
@@ -77,6 +85,10 @@ Research on choosing how much
 personal data to give an AI
 [webdino/puda-palafito](https://github.com/webdino/puda-palafito)
 
+<!--
+スライド：WebDINO Japan の紹介と取り組み
+-->
+
 ---
 
 <!-- _class: seq -->
@@ -86,12 +98,13 @@ personal data to give an AI
 ![w:960 Site A is apple.com and site B is аррӏө.com. Both use HTTPS and show the same sign-in form](assets/diagrams/en/two-sites.svg)
 
 <!--
-Show of hands: A, B, or can't tell.
-Point out that both use HTTPS and look identical.
-Ask two or three people why they chose. Hold back the answer.
-Answer: A. B is a different domain made of five Cyrillic letters. Explained later.
-The pages are mock-ups. B is a real domain, so participants must not visit it.
-Check on the venue projector whether the bar on "ө" is visible.
+スライド：「信頼できるサイトはどちらか」。apple.com と аррӏө.com の比較図
+挙手で確認。A、B、判断できない、の三択。
+確認点：どちらも HTTPS であること。ページの見た目が同一であること。
+この場では判断の根拠を2、3人に質問。正解はまだ示さない。違いに気付いた人がいれば、内容は伏せて後の演習へ。
+正解はA。Bは全5文字がキリル文字の別ドメイン。啓蒙の「見た目が似た別の文字」で解説。
+ページは説明用の架空の画面。Bは実在するドメインのため、参加者にアクセスさせない。
+投影環境によっては「ө」の横線が見え、すぐに気付かれる可能性あり。会場のスクリーンで事前に確認する。
 -->
 
 ---
@@ -103,6 +116,10 @@ PART 1
 # Ideas
 
 ## Trust, freedom, and standards
+
+<!--
+スライド：第1部「理念」の扉。副題：信頼、自由、標準
+-->
 
 ---
 
@@ -117,10 +134,11 @@ A fake site can get a certificate for its own domain, so HTTPS works there too
 > The answer comes in the exercise. Source: Chromium Blog, An Update on the Lock Icon (May 2023)
 
 <!--
-HTTPS covers the channel and the domain name. It does not cover whether the other side is honest or the content is true.
-Participants already know this. Keep it short.
-The next exercise shows a fake domain that looks real and still gets HTTPS.
-Ask: do awareness campaigns in your country still say "HTTPS means safe"?
+スライド：「HTTPS があれば、本物か？」。HTTPS が保証する範囲の図
+HTTPS の保証は、通信路と接続先のドメイン名まで。相手が誠実か、内容が正しいかは含まない。
+参加者には既知の内容とみて、短く済ませる。
+次の演習で、本物と見分けがつかないドメイン名に HTTPS が付く例を確かめる。
+参加者への質問：自国の啓発資料に「HTTPS なら安全」という記述は残っているか。
 -->
 
 ---
@@ -140,8 +158,10 @@ Technology can give safety. For trust it can only give _evidence_
 > Safety: summary of ISO/IEC Guide 51:2014. Assurance and trust: summary of Toshio Yamagishi, The Structure of Trust (1998)
 
 <!--
-The Japanese word "anshin" is close to "peace of mind". Here we follow Yamagishi and use "assurance".
-Ask: does your language have separate words for assurance and trust?
+スライド：「安全と安心と信頼は別物」。3語の意味と根拠の表
+日本語の「安心」は英訳が難しい語。日常語としては peace of mind に近い。
+ここでは山岸の用語法に従い、assurance と対応づける。
+参加者への質問：自国語に「安心」と「信頼」を区別する語はあるか。
 -->
 
 ---
@@ -157,8 +177,9 @@ On the Web you deal with strangers all the time. That takes trust
 > Based on the concepts in Toshio Yamagishi, The Structure of Trust (1998)
 
 <!--
-Yamagishi: an expectation rooted in the other side's self-interest is assurance. What remains is trust.
-Audits and penalties can be bought. Trust has to be built by everyone.
+スライド：「信頼は買えない」。安心と信頼の違いの図
+山岸の整理：相手の自己利益に根差した期待が安心。それを除いた残りが信頼。
+監視や罰則は費用をかければ用意できる。信頼は、社会の全員で育てるもの。
 -->
 
 ---
@@ -176,11 +197,12 @@ Audits and penalties can be bought. Trust has to be built by everyone.
 Decide whose protection comes first
 
 <!--
-Source of the argument: Jxck, "The relativity of security, safety and trust on the Web" (April 2025). "Power over rivals" in the app store row is the speaker's addition.
-The eavesdropper is not always a criminal. It can be a state.
-For encryption, many cryptographers point out that a way in for the police alone can't be built safely. A way in for one party is a way in for others. (Mozilla makes the same point, December 2026.)
-Government participants may sit on both sides: protecting and monitoring.
-Ask: in your country, who do the measures "for safety" protect?
+スライド：「誰にとっての安全か」。技術ごとの守る相手と副作用の表。締め：誰を守るかの優先度を決める
+論点の出典：Jxck「Web における Security, Safety, Trust の相対性」（2025年4月）。アプリストアの行の「競合への支配」は講師の補足。
+盗聴者は犯罪者とは限らない。国家の場合もある。
+暗号については、捜査機関だけが使える抜け道は安全に作れない、と多くの暗号研究者が指摘する。一者のための入口は、他者の入口にもなる。（Mozilla, 2026年12月も同旨）
+行政官である参加者は、守る側と監視する側の両方の立場を持ちうる。
+参加者への質問：自国で「安全のため」と説明される施策が守る相手は誰か。
 -->
 
 ---
@@ -195,8 +217,9 @@ Ask: in your country, who do the measures "for safety" protect?
 > Tim Berners-Lee, inventor of the Web, at the London 2012 Olympics opening ceremony
 
 <!--
-Publishing on the Web needs no permission. No company or country owns it. Links connect you to anyone.
-That openness is where both the value and the danger come from.
+スライド：引用「This is for everyone.」。Tim Berners-Lee の写真
+Webの特徴：公開に許可が不要。特定の企業や国が所有しない。リンクで誰とでもつながる。
+この開放性が、Webの価値と危険の両方の源。
 -->
 
 ---
@@ -208,9 +231,10 @@ That openness is where both the value and the danger come from.
 ![w:1060 A walled garden has one entrance and a gatekeeper who reviews and removes. The open Web needs no permission to publish, so attackers can join too](assets/diagrams/en/walled-garden.svg)
 
 <!--
-A walled garden is a closed space where a gatekeeper picks who and what gets in.
-Smartphone app stores are the usual example.
-Review doesn't catch every bad app.
+スライド：「囲われた庭と、開かれた Web」の対比図
+Walled Garden（囲われた庭）：管理者が参加者とコンテンツを選別する閉じた環境。
+典型例はスマートフォンのアプリストア。
+審査があっても、不正なアプリの混入を完全には防げない。
 -->
 
 ---
@@ -231,10 +255,11 @@ Review doesn't catch every bad app.
 Gatekeepers carry heavy responsibility. Opening up matters, but someone has to take that role
 
 <!--
-Source: Jxck (April 2025).
-Walled gardens have real benefits. They help users who make mistakes and companies that manage devices.
-Whether the fee is a cost of safety or exploitation depends on where you stand.
-The gatekeeper can be a company or a government.
+スライド：「Walled Garden の価値」。得るもの、払うもの、確かめる人の比較表
+論点の出典：Jxck「Web における Security, Safety, Trust の相対性」（2025年4月）。
+Walled Garden の利点も認める。操作を誤りやすい利用者や、端末を管理する企業には明確な利点。
+手数料を安全の必要経費と見るか、搾取と見るかは、立場によって異なる。
+管理者は企業の場合も政府の場合もある。
 -->
 
 ---
@@ -252,15 +277,16 @@ The gatekeeper can be a company or a government.
 > Mobile Software Competition Act (Act No. 58 of 2024), fully in force since December 18, 2025. Enforced by the Japan Fair Trade Commission
 
 <!--
-A restriction is allowed only if it is needed for protection and no less restrictive way would work.
-Examples for protecting minors in the JFTC guidelines:
-- parental controls that, with parental consent, limit minors' payments, including alternative payment
-- parental controls that limit minors' access to alternative app stores with harmful content
-- requiring alternative app stores to use proper age ratings
-- requiring alternative app stores to protect minors' data more strictly, for example no profiling-based targeted ads
-Two have worked scenarios. Scenario 36 (alternative app stores) is justified only if the alternative store has no equivalent parental control. Scenario 77 (payments) is justified only if the app developer using alternative payment has none.
-Similar law: the EU Digital Markets Act. Japan used the EU as a reference and adjusted it.
-Ask: is there a similar debate in your country?
+スライド：「日本でもスマートフォンの開放が始動」。スマホ新法の自由、安全、対象の表
+正当化の条件：保護に必要な行為であり、競争をより制限しない他の方法では目的の達成が困難な場合。
+青少年の保護の具体例（公正取引委員会の指針）：
+- 保護者の同意に基づき、代替課金を含む課金を未成年者に制限するペアレンタルコントロール
+- 有害なコンテンツを扱う代替アプリストアの利用を、未成年者に制限するペアレンタルコントロール
+- 代替アプリストアに、適切な年齢制限（レーティング）を求めること
+- 代替アプリストアに、未成年者の情報のより厳格な保護（プロファイリングに基づくターゲティング広告をしない等）を求めること
+具体的な想定例があるのは2つ。想定例36（代替アプリストアの制限）は、代替アプリストアに同等のペアレンタルコントロールがない場合に限って正当化。想定例77（課金の制限）は、代替課金を使うアプリ事業者に同等の機能がない場合に限って正当化。
+同種の制度として EU のデジタル市場法（DMA）。日本は EU を参考にしつつ、事業者の事情も考慮した設計。
+参加者への質問：自国に同様の議論はあるか。
 -->
 
 ---
@@ -277,9 +303,10 @@ Ask: is there a similar debate in your country?
 A standard can put the costs up for public debate
 
 <!--
-"Standards make safety and freedom compatible" is not accurate.
-Their value is that the costs can be argued about and checked in the open.
-Bridge to the next slide: so who makes those rules?
+スライド：「標準でも、安全と自由の対立は残る」。HTTPS とパスキーの得失の表
+「標準なら安全と自由が両立する」という説明は不正確。
+標準の価値は、対価を含めて議論と検証の対象にできること。
+次の問いへの橋渡し：では、そのルールを誰が決めるのか。
 -->
 
 ---
@@ -297,8 +324,9 @@ Bridge to the next slide: so who makes those rules?
 > Standards bodies, for example: W3C (HTML, WebAuthn), IETF (HTTP, TLS)
 
 <!--
-The three work together. Laws cite standards, and companies implement them.
-HTML is maintained by WHATWG in cooperation with W3C, if someone asks.
+スライド：「Web のルールを決めるのは誰か」。政府、企業、標準化団体の比較表
+三者は協働する関係。法律が標準を参照し、企業が標準を実装する。
+HTML の仕様は現在 WHATWG が維持し、W3C と協力関係にある。質問が出た場合の補足。
 -->
 
 ---
@@ -313,10 +341,11 @@ HTML is maintained by WHATWG in cooperation with W3C, if someone asks.
 > David Clark (1992). Source: RFC 7282, On Consensus and Humming in the IETF (2014)
 
 <!--
-The IETF decides by rough consensus after considering objections, not by majority vote.
-The reason: counting heads buries a minority's technical concerns. It rejects voting, and keeps democracy.
-Every objection gets considered. Not every objection wins.
-The quote continues with believing in "rough consensus and running code".
+スライド：引用「We reject: kings, presidents and voting.」。David Clark の写真
+IETF の決め方は、反対意見の検討を経た「おおまかな合意」（rough consensus）。多数決は使わない。
+投票を拒否する理由：頭数を数えると、少数者の技術的な懸念が埋もれるため。民主主義の否定とは別。
+すべての反対意見を検討する。採用するかは別。
+原文の続きは「おおまかな合意と動くコード」を信じるという趣旨。
 -->
 
 ---
@@ -330,9 +359,10 @@ The quote continues with believing in "rough consensus and running code".
 > Simplified from the W3C Process Document (August 2025)
 
 <!--
-Participants who can't agree can file a Formal Objection.
-Web Authentication (WebAuthn), the base of passkeys, went through this process.
-Most specs and discussions are public. Government officials can take part in public review.
+スライド：「W3C の仕様には誰でも意見を出せる」。W3C プロセスの図
+合意できない参加者には、正式な異議（Formal Objection）の手続きあり。
+パスキーの基盤である Web Authentication（WebAuthn）もこの手続きで標準化。
+仕様と議論の多くは公開。行政官も公開レビューに参加可能。
 -->
 
 ---
@@ -344,11 +374,12 @@ Most specs and discussions are public. Government officials can take part in pub
 > Melvin Kranzberg (1986), the first of his six laws. Source: Technology and Culture 27(3)
 
 <!--
-Technology has effects and side effects only once people use it in society.
-Example: DDT was first seen as a boon to humanity. As its use spread, it became a threat.
-"Not neutral" means technologies carry value judgments. Readings of the law differ.
-Passkey specs also embed choices about which safety to put first. The same question as the walled garden.
-Ask: where in your work does this law apply?
+スライド：引用「Technology is neither good nor bad; nor is it neutral.」（Kranzberg）
+技術は社会の中で使われて初めて、効果と副作用を持つ。
+例：DDT は当初、人類の恩恵とみなされた。広く使われて、脅威になった。
+「中立ではない」とは、技術に価値判断が含まれるという意味。解釈は分かれる。
+パスキーの仕様にも、どの安全を優先するかという判断が含まれている。Walled Garden の問いと同じ。
+参加者への質問：この言葉は、あなたの仕事のどの判断に当てはまるか。
 -->
 
 ---
@@ -366,10 +397,11 @@ Ask: where in your work does this law apply?
 Join, and you help write the rules
 
 <!--
-Standards are an attempt at democracy, still unfinished. Avoid idealizing them.
-You can often comment on public repositories without being a member.
-Only three browser engines are widely used: Blink, WebKit and Gecko.
-Few participants come from the Asia-Pacific region today.
+スライド：「標準化は民主的であろうとする試み」。民主的な面と限界の表
+標準化は民主的であろうとする試み。完成形として理想化しない。
+公開リポジトリでの意見提出は、会員でなくても可能な場合が多い。
+広く使われるブラウザーエンジンは、Blink、WebKit、Gecko の3つ。
+アジア太平洋からの参加はまだ少ない。
 -->
 
 ---
@@ -390,15 +422,16 @@ Firefox: post-quantum key exchange since 2024, on 52% of Firefox's secure connec
 > Mozilla Blog, Building collective resilience: A policy agenda for the post-quantum transition (December 2026)
 
 <!--
-General background (not from the post): a large quantum computer could break today's public-key cryptography (RSA, elliptic curves). Traffic recorded now can be decrypted later, so key exchange moves first. NIST published ML-KEM as FIPS 203 in August 2024.
-From the post: NIST began its open process in 2016, and Mozilla pushed for judging candidates by real-world performance. One of ML-KEM's co-designers works on Mozilla's cryptography team.
-Why now: the post cites the NSA's advice to move to post-quantum cryptography immediately. Mozilla also says it remains confident in the cryptography Firefox uses today. Don't frame this as a panic.
-The rest depends largely on websites and servers. The browser can't raise the number alone.
-Certificates and signatures still need work.
-"Keep encryption strong" ties straight into the closing discussion.
-The authors work on policy at Mozilla. The post argues that an independent engine (Gecko) and root program let Mozilla test and ship security changes without relying on others. The speaker is formerly of Mozilla Japan.
-Ask: does your public sector have a migration plan and a deadline?
-If time is short, skip this slide.
+スライド：「耐量子暗号への移行は、社会全体の仕事」。Firefox の導入状況と政府への要望の表
+一般的な背景（記事外）：大規模な量子コンピューターは、現在の公開鍵暗号（RSA、楕円曲線）を解読しうる。今の通信を保存して将来解読する攻撃があるため、鍵交換から先に移行。ML-KEM は2024年8月に FIPS 203 として標準化。
+記事から：NIST は2016年に公開の選定を開始。Mozilla は実環境での性能で選ぶよう主張した。Mozilla の暗号チームには ML-KEM の共同設計者の1人が在籍。
+なぜ今か：記事は、NSA による即時移行の勧告に触れる。同時に、Firefox の現在の暗号には自信があるとも述べる。危機を煽る話にしない。
+残りは、Web サイトやサーバーの対応に左右される。ブラウザーだけでは上げられない。
+証明書と署名の移行は、まだこれから。
+「暗号の強度を保つ」は、最後の討議の題材に直結。
+執筆者は Mozilla の政策担当。独立したエンジン（Gecko）とルート証明書プログラムがあるから、他社に頼らず安全の変更を試して出荷できる、と記事は主張する。登壇者は元 Mozilla Japan。
+参加者への質問：自国の公共機関に、移行の計画と期限はあるか。
+時間が押したら省略可。
 -->
 
 ---
@@ -410,6 +443,10 @@ PART 2
 # Awareness
 
 ## Moving the checking from people to machines
+
+<!--
+スライド：第2部「啓蒙」の扉。副題：確かめる役割を人から機械へ
+-->
 
 ---
 
@@ -425,11 +462,12 @@ PART 2
 > Sources: CrowdStrike (2025); Japan's police white paper (2026); Fortune (2024)
 
 <!--
-Vishing: voice phishing, a scam by phone.
-CrowdStrike's 442% is growth in observed activity between two halves. It is not a count of breaches, and I have not found an independent check.
-Arup: the employee first suspected phishing (Hong Kong police, reported February 2024). What removed the doubt was a video call with a faked CFO and colleagues. The employee made the transfers, and passkeys would not have stopped that.
-A live face and voice are not proof of identity.
-Ask: when a call asks for a payment or an access change, what does your team check?
+スライド：「ログイン情報を狙う攻撃の増加」。ビッシングとディープフェイクの事例、増加のグラフ
+ビッシング（vishing）：voice phishing。クイッシング（quishing）：QR code phishing。
+CrowdStrike の +442% は、同社の観測による活動量の前期比。侵入件数そのものではない。独立の検証はまだ見つけていない。
+Arup の事例：従業員は最初の連絡をフィッシングと疑っていた（香港警察の説明、2024年2月の報道）。疑念を解いたのが、偽の CFO と同僚が映るビデオ会議。送金したのは従業員本人で、パスキーでは防げない。
+顔と声は、本人であることの証拠にならない。
+参加者への質問：電話で送金や権限変更を頼まれたとき、あなたの職場は何で確かめるか。
 -->
 
 ---
@@ -450,11 +488,12 @@ Each one wins when a person judges by how real it looks
 > Quishing rose 146% from January to March 2026, then fell (Microsoft). Vishing was the second most common way in during 2025 (Mandiant)
 
 <!--
-Vishing: voice phishing. Quishing: QR code phishing.
-QR codes slip past email filters, and you scan them with a phone, outside the company's protected devices.
-Vendor numbers come from their own customers, not the whole world.
-Quishing: 7.6 million in January to 18.7 million in March 2026, in email Microsoft detected. March was the peak; Q3 2026 was down 67% from Q2.
-How big a threat is says nothing about whether a given fix works. Ask which attack it stops, and at which step.
+スライド：「手口の標的は人間の目と耳」。手口、経路、見抜きにくさの表
+ビッシング（vishing）：voice phishing。クイッシング（quishing）：QR code phishing。
+QR コードはメールのフィルターを通りやすく、読み取りはスマートフォンで行うため、会社の端末の保護の外に出る。
+数値は各社の顧客環境での観測。世界全体の件数ではない。
+クイッシング：2026年1月の760万件から3月の1,870万件へ（Microsoft が検知したメール）。3月が頂点で、7〜9月は4〜6月から67%減。
+脅威の大きさは、特定の対策の有効性を示さない。対策を選ぶ前に、どの攻撃をどの段階で防ぐかを確かめる。
 -->
 
 ---
@@ -470,8 +509,9 @@ Typical case: call the help desk and ask them to reset someone's MFA
 > Source: Mandiant, M-Trends 2026. 2025, worldwide. Top entries only, so they don't add up to 100%
 
 <!--
-Voice phishing is second and beats email phishing.
-The reset process becomes the way in. This leads to the recovery slide.
+スライド：「侵入の入口はメールより電話」。M-Trends の侵入経路のグラフ
+音声フィッシングが2位。メールフィッシングを上回る。
+再設定の手続きが攻撃の入口になる。後半の「復旧」の話につながる。
 -->
 
 ---
@@ -491,8 +531,9 @@ The reset process becomes the way in. This leads to the recovery slide.
 > Raise your hand for the one you think is real
 
 <!--
-Count the hands. Don't give the answer yet; the next slide shows it.
-Participants must not visit these domains.
+スライド：演習「本物の公式サイトはどれか」。偽ドメイン5つの一覧
+挙手で数える。答えは次のスライドで示す。
+参加者にこれらのドメインを開かせない。
 -->
 
 ---
@@ -518,9 +559,10 @@ section td:nth-child(-n + 3) { white-space: nowrap; }
 Looks can't tell them apart
 
 <!--
-Answer check. All five are fake domains made to look like the real ones.
-Punycode is how the browser writes internationalised domain names. It starts with xn--.
-Exact domain matching is a job for software, not for people.
+スライド：「どれも偽物」。公式サイト、見えている名前、Punycode、差し替えた文字の表。締め：見た目では区別できない
+答え合わせ。5つとも、見た目を本物と同じにした偽のドメイン。
+Punycode は、ブラウザーが内部で使うドメイン名の表記。xn-- で始まる。
+ドメイン名の完全一致は、人ではなく機械が確かめる仕事。
 -->
 
 ---
@@ -536,12 +578,13 @@ Chrome shows lookalikes as code like `xn--80ak6aa92e.com`. One swapped letter sl
 > Source: Have I Been Squatted, Turning IDN edge cases into typosquats (October 2026)
 
 <!--
-IDN: internationalized domain name. The xn-- form is Punycode.
-Chrome has shown аррӏе.com as Punycode since 2017. In the October 2026 research, Chrome 154 showed аррӏө.com as is.
-Chrome shows Punycode when every letter is on its list of Cyrillic lookalikes of Latin letters.
-"ө" (U+04E9) isn't on the list, so changing one letter passes the check. The site also has a valid certificate.
-Chrome's behavior changes between versions. Check the latest version right before January 25.
-IDNs let people use domain names in their own script. Fixes must not punish Cyrillic users.
+スライド：「1文字の置き換えで、ブラウザーの検査を通過」。apple.com と аррӏө.com の文字比較図
+IDN：国際化ドメイン名（Internationalized Domain Name）。xn-- で始まる表記は Punycode。
+аррӏе.com は2017年から Punycode 表示。2026年10月の調査では、Chrome 154 が аррӏө.com をそのまま表示。
+Chrome は、全文字がラテン文字に似たキリル文字の一覧に含まれる場合、Punycode で表示。
+「ө」（U+04E9）は一覧にないため、1文字の置き換えで検査を通過。有効な証明書もある。
+Chrome の扱いは版によって変わる。1月25日の直前に、最新版での表示を確認する。
+IDN 自体は、自国の文字でドメイン名を使うための正当な仕組み。キリル文字などの利用者に不利益を与えない対策が必要。
 -->
 
 ---
@@ -557,10 +600,11 @@ Passwords, SMS codes, and OTPs are all phishable
 > MFA: multi-factor authentication. OTP: one-time password, from SMS or an authenticator app
 
 <!--
-The diagram is a hypothetical, not an actual attack using аррӏө.com. Classification: NIST SP 800-63B-4 (2025).
-OTP: one-time password. SMS and authenticator apps share this weakness.
-A 30-second window is plenty for an automated relay.
-OTPs still help: they stop reuse of leaked passwords.
+スライド：「多要素認証も入力先を誤れば突破」。OTP 中継攻撃の図
+図は説明用の想定。аррӏө.com による実際の攻撃事例とは別。分類の出典：NIST SP 800-63B-4（2025年）。
+OTP：ワンタイムパスワード。SMS、認証アプリのどちらも同じ弱点。
+有効期限が30秒でも、自動化された中継には十分な長さ。
+OTP は漏えいパスワードの使い回しには有効。無意味という主張ではない。
 -->
 
 ---
@@ -582,11 +626,12 @@ Issue: use is optional. Users can bypass it by copying the password and typing i
 > NIST SP 800-63B-4: verifiers SHALL allow the use of password managers and autofill
 
 <!--
-When autofill doesn't fire, that is the warning. Users read it as a bug and paste anyway.
-Sites have a history of blocking paste and autofill.
-NIST also forbids forced periodic password changes and composition rules.
-NIST requires services to allow password managers. Nobody can require users to use one.
-Ask: what do government sites in your country require?
+スライド：「パスワードマネージャー」。手入力との比較表
+自動入力が動かないこと自体が、偽サイトの警告。しかし利用者は「不具合」と解釈し、手で貼り付ける場合がある。
+サイト側が貼り付けや自動入力を妨げてきた歴史もある。
+NIST は定期的なパスワード変更と、文字種の組み合わせの要求も禁止している。
+義務づけられるのは「許可」まで。利用者に「使わせる」手段はない。
+参加者への質問：自国の政府サイトの規則はどうなっているか。
 -->
 
 ---
@@ -600,6 +645,10 @@ Ask: what do government sites in your country require?
 A new challenge each time, signed only by the key holder
 
 > Your face or fingerprint only unlocks the key. That data stays on your phone
+
+<!--
+スライド：「パスキーの仕組み」。鍵、チャレンジ、署名の図
+-->
 
 ---
 
@@ -617,11 +666,12 @@ A new challenge each time, signed only by the key holder
 Passwordless: no password to type
 
 <!--
-The view: phishing gave us, for the first time, a legitimate reason to force the right behavior.
-Source: Jxck (April 2025). Not an official position of any standards body.
-The check applies only when you sign in with a passkey. Most services still make registering optional.
-The server stores only a public key. A leak can't be used to sign in.
-Biometric data never leaves the device.
+スライド：「パスキーはドメインの照合を強制」。手入力、パスワードマネージャー、パスキーの比較表
+フィッシング対策という目的により、望ましい挙動を初めて正当に「強制」できる手段を得た、という見方。
+出典：Jxck「Web における Security, Safety, Trust の相対性」（2025年4月）。標準化団体の公式見解ではない。
+強制が及ぶのはパスキーでログインする場合だけ。登録するかどうかは多くのサービスで任意。
+サーバーが保存するのは公開鍵だけ。漏えいしてもログインには使えない。
+生体情報は端末の外に送信されない。
 -->
 
 ---
@@ -637,9 +687,10 @@ The browser does the checking
 > Spec: W3C Web Authentication. Simplified. The browser checks the site's domain (the RP ID)
 
 <!--
-Even if the user believes the fake site, no passkey exists for it.
-The defense: even when fooled, you have nothing to give away.
-The public key cryptography comes in the hands-on session.
+スライド：「だまされても、渡すものがない」。正規サイトと偽サイトでのパスキーの動作図
+利用者が偽サイトを本物と信じても、偽サイト用のパスキーは存在しない。
+防御の根拠は、だまされても渡すものがないこと。
+公開鍵暗号の仕組みは、後半のハンズオンで説明。
 -->
 
 ---
@@ -670,9 +721,10 @@ Easier migration has a price. "Something you have" now includes the sync account
 > AAL: the strength grade in NIST's US government guidelines. AAL3 is the highest. Source of the argument: Jxck (April 2025)
 
 <!--
-AAL: Authenticator Assurance Level. AAL3 is the highest.
-Synced passkeys spread because they're convenient, and they broke the old rule that the key never leaves the device.
-Whether they count as two factors is debated. Judge by which attacks they stop, not by counting factors.
+スライド：「同期型パスキー」。端末固定型と同期型の比較表、YubiKey の写真
+AAL：Authenticator Assurance Level。AAL3 が最も高い。
+同期型は利便性で普及を進めた一方、プライベート鍵が端末から出ないという従来の前提を変えた。
+二要素と呼べるかには議論がある。評価の軸は防げる攻撃。要素の数だけでは決まらない。
 -->
 
 ---
@@ -686,10 +738,11 @@ Whether they count as two factors is debated. Judge by which attacks they stop, 
 Recovery is becoming the target
 
 <!--
-Recovery is the hardest part of rolling out passkeys.
-If recovery falls back to a password or SMS, that is how strong the whole system is.
-Ties back to vishing: the help desk reset.
-Government services also need an option for people without a smartphone.
+スライド：「端末をなくしたら、どう復旧するか」。復旧経路の図
+復旧はパスキー導入で最も難しい課題。
+復旧の手段がパスワードや SMS なら、全体の強さはそこで決まる。
+ビッシングの典型例（ヘルプデスクでの再設定）とつながる。
+行政サービスでは、スマートフォンを持たない人への代替手段も要る。
 -->
 
 ---
@@ -707,9 +760,10 @@ Government services also need an option for people without a smartphone.
 How is this forcing different from a walled garden's review?
 
 <!--
-Back to the opening question. Leave it open.
-Possible differences: an open spec, a choice of providers, no review needed for sites to join.
-Possible similarities: dependence on a few providers, users can't check how it works.
+スライド：「確かめる役割を誰に任せるのか」。立場ごとの得るものと対価の表
+理念の問いへの回帰。結論は示さない。
+違いの候補：公開された仕様、複数の事業者からの選択、サイト側の参加に審査が不要。
+共通点の候補：少数の事業者への依存、利用者が仕組みを検証する難しさ。
 -->
 
 ---
@@ -729,10 +783,11 @@ Possible similarities: dependence on a few providers, users can't check how it w
 > This holds only if passkeys are the only way to sign in. Keep passwords or SMS around and attackers pick the weaker one
 
 <!--
-A phishing proxy that steals the session during sign-in fails, because the domain check stops the sign-in. Cookies stolen from the device after a real sign-in are out of scope.
-The deepfake case is "fake boss ordering a transfer".
-What helps there: confirm through another channel, require two approvers, set transfer limits.
-False information and checking who published something are topics for the later discussion.
+スライド：「パスキーで防げるもの、防げないもの」。攻撃ごとの効果の表
+サインイン中にセッションを盗む中継型のフィッシングは、ドメインの照合でログイン自体が成立しない。対象外なのは、正規のログイン後に端末から盗まれる Cookie。
+ディープフェイクの事例は「偽の上司による送金指示」に該当。
+必要な対策は、別経路での確認、複数人による承認、送金限度額など。
+偽情報や発信者の確認は、後半のディスカッションの主題。
 -->
 
 ---
@@ -748,9 +803,12 @@ An estimated 7 billion passkeys are in use. More than half of companies still si
 > Source: FIDO Alliance, State of Passkeys 2026 (11,000 consumers and 1,400 enterprise decision makers, 10 countries). 7 billion: FIDO Alliance estimate (October 2026)
 
 <!--
-This counts passkeys, not people. One person registers passkeys with many services, so the count is higher than the number of users.
-57%: share naming a phishable method as employees' primary sign-in (Q10). Breakdown: password plus authenticator app 28%, password plus SMS or email code 18%, password only 11%. 90% is "aware" (only 7% not familiar at all).
-Most participants' countries may not be among the 10 surveyed. Adoption rates don't tell you whether passkeys fit your country.
+スライド：「パスキーの普及」。FIDO Alliance の調査のグラフ
+数えたのはパスキーの個数（利用者数とは別）。1人が複数のサービスに登録するため、個数は利用者数を上回る。
+57%は、従業員の主なログイン方式がフィッシング耐性のない方式だと答えた組織の割合。
+消費者の90%は「知っている」と答えた割合（「まったく知らない」は7%）。
+調査の10か国に、参加者の国の多くは含まれない可能性。普及率は、自国に適しているかの根拠にはならない。
+参加者への質問：自国の職場では、どの方式でログインしているか。
 -->
 
 ---
@@ -766,10 +824,11 @@ One card now serves as both an ID and an insurance card
 > Source: Digital Agency, pages on health insurance (updated Feb 2026) and driving licence (updated Nov 2025)
 
 <!--
-The electronic certificate (public personal authentication) also allows identity checks online.
-My Number insurance: a My Number Card that works as a health insurance card. Certificate of eligibility: a document issued to people without that card, so they can still receive care.
-The card in the diagram is simplified and differs from the real card design.
-Ask: in your country, is the public ID linked to insurance or to a driving licence?
+スライド：「マイナンバーカードに、保険証と免許証」。カードの図
+電子証明書（公的個人認証）を使えば、オンラインの本人確認もできる。
+カードの図は簡略図。実物の券面とは異なる。
+マイナ保険証：健康保険証の機能を持つマイナンバーカード。資格確認書：マイナ保険証がない人に発行される、保険診療を受けるための書類。
+参加者への質問：あなたの国の公的な身分証は、保険や運転免許と一体化しているか。
 -->
 
 ---
@@ -790,9 +849,10 @@ More convenience also means more paperwork and reliance on one system
 > Sources: Digital Agency pages on the driving licence and health insurance. Licence use and data concentration: press reports and commentary
 
 <!--
-When the card is reissued, licence details must be recorded again. A process that finishes in one step is still a challenge.
-Concentrating data is two sides of one coin. The more one card does, the wider the impact of a failure in that system.
-Ask: in your country, where do you rely on a single ID?
+スライド：「便利になったが、運用の課題はまだ多い」。課題の表
+カードを更新すると、免許情報の再記録が必要になる。手続きを一度で済ませる仕組みは、まだ課題。
+情報の集約は、利便性と表裏。一つのカードに頼るほど、その仕組みの障害の影響が広がる。
+参加者への質問：自国で、一つの身分証に頼る場面はどこか。
 -->
 
 ---
@@ -813,11 +873,12 @@ Some countries offer passkeys as an option. Others regulate
 > Sources: itnews (March 2025), GovTech Singapore, BSP Circular No. 1213, RBI press release (September 2025)
 
 <!--
-In Australia, users turn passwords off themselves. Passwords weren't abolished.
-Singapore chose device-bound passkeys, held in the Singpass app, so they can't be moved through the cloud and exploited for scams (GovTech, Annex A Passkeys Factsheet).
-Philippines: the circular says to limit interceptable methods such as SMS and email OTPs. The "high-risk transactions" framing comes from later BSP statements and press coverage.
-India: the RBI says the framework does not discontinue SMS OTP. Compliance by April 1, 2026.
-If participants come from these countries, ask them to add or correct.
+スライド：「アジア太平洋の公共分野の動き」。豪州、シンガポール、フィリピン、インドの表
+オーストラリアは、利用者が自分でパスワードを無効にする方式。「パスワードの廃止」とは別。
+シンガポールは端末固定型を採用。Singpass アプリが鍵を持ち、クラウド経由で移せないため詐欺に悪用されにくい、という説明（GovTech、Annex A Passkeys Factsheet）。
+フィリピン：通達は、SMS やメールの OTP など傍受されうる方式の利用制限を求める。「高リスク取引」という説明は、その後の中央銀行の発言や報道による。
+インド：準備銀行は SMS の OTP を廃止しないと明言。適用は2026年4月1日。
+参加者に該当国の出身者がいる場合、補足と訂正を依頼。
 -->
 
 ---
@@ -833,9 +894,10 @@ After the break, on your own phone
 > MFA: multi-factor authentication. OTP: one-time password
 
 <!--
-After the break, participants scan the demo site's QR code with their phones.
-The demo site is a fictional service. Don't use real accounts.
-Risks to discuss afterwards: password, leaks and reuse. MFA, SIM swap (tricking a carrier into issuing a SIM for someone else's number) and OTP relay. Passkey, recovery after losing the phone.
+スライド：「ハンズオン：3つの方式を順に試す」。パスワード、多要素認証、パスキーの比較図
+休憩の後、スマートフォンでデモサイトの QR コードを読み取って始める。
+デモサイトは架空のサービス。実在のアカウントは使わない。
+試した後に考えるリスク：パスワードは漏えいと使い回し。多要素認証は SIM スワップ（携帯電話事業者をだまして、他人の電話番号の SIM を再発行させる攻撃）と OTP の中継。パスキーは端末をなくしたときの復旧。
 -->
 
 ---
@@ -851,8 +913,9 @@ Risks to discuss afterwards: password, leaks and reuse. MFA, SIM swap (tricking 
 > Source: [shandyG/authentication-playground](https://github.com/shandyG/authentication-playground)
 
 <!--
-Scan the QR code with your phone camera, or type the URL below it.
-The site is fictional. No real accounts, no everyday passwords.
+スライド：「スマートフォンでデモサイトを開く」。QR コードと URL
+カメラで QR コードを読み取る。読み取れなければ、下の URL を入力。
+架空のサービス。実在のアカウントも普段のパスワードも使わない。
 -->
 
 ---
@@ -865,6 +928,10 @@ The site is fictional. No real accounts, no everyday passwords.
 1. Whether something is safe depends on who you protect, and from what
 1. Passkeys replace passwords that work anywhere with proof that works only on that site
 1. Still open: dependence on the devices and sync services that hold the keys, recovery, and attacks outside sign-in
+
+<!--
+スライド：「まとめ」。4項目
+-->
 
 ---
 
@@ -879,8 +946,9 @@ The site is fictional. No real accounts, no everyday passwords.
 1. Keep an option for people without a smartphone
 
 <!--
-Each item comes from a slide in Part 2: passkeys, recovery, password managers, HTTPS.
-Options for people without a smartphone include a security key or an in-person counter.
+スライド：「公共サービスで、次にできること」。5項目
+いずれも第2部のスライドから：パスキー、復旧、パスワードマネージャー、HTTPS。
+スマートフォンを持たない人の選択肢の例：セキュリティキー、対面の窓口。
 -->
 
 ---
@@ -896,6 +964,10 @@ The question that remains
 
 > After the break: where your country stands, and who should do the checking
 
+<!--
+スライド：締め「確かめる役割を、誰に、どの条件で任せるか」
+-->
+
 ---
 
 <!-- _class: part -->
@@ -905,6 +977,10 @@ After the tutorial
 # Discussion
 
 ## Think alone, then share with the room
+
+<!--
+スライド：「討議」の扉。副題：一人で考えてから共有
+-->
 
 ---
 
@@ -924,11 +1000,12 @@ Some countries offer passkeys as an option. Others regulate
 > Sources: itnews (March 2025), GovTech Singapore, BSP Circular No. 1213, RBI press release (September 2025)
 
 <!--
-In Australia, users turn passwords off themselves. Passwords weren't abolished.
-Singapore chose device-bound passkeys, held in the Singpass app, so they can't be moved through the cloud and exploited for scams (GovTech, Annex A Passkeys Factsheet).
-Philippines: the circular says to limit interceptable methods such as SMS and email OTPs. The "high-risk transactions" framing comes from later BSP statements and press coverage.
-India: the RBI says the framework does not discontinue SMS OTP. Compliance by April 1, 2026.
-If participants come from these countries, ask them to add or correct.
+スライド：「アジア太平洋の公共分野の動き」。討議用の再掲
+オーストラリアは、利用者が自分でパスワードを無効にする方式。「パスワードの廃止」とは別。
+シンガポールは端末固定型を採用。Singpass アプリが鍵を持ち、クラウド経由で移せないため詐欺に悪用されにくい、という説明（GovTech、Annex A Passkeys Factsheet）。
+フィリピン：通達は、SMS やメールの OTP など傍受されうる方式の利用制限を求める。「高リスク取引」という説明は、その後の中央銀行の発言や報道による。
+インド：準備銀行は SMS の OTP を廃止しないと明言。適用は2026年4月1日。
+参加者に該当国の出身者がいる場合、補足と訂正を依頼。
 -->
 
 ---
@@ -945,13 +1022,14 @@ If participants come from these countries, ask them to add or correct.
 > Alone, 5 minutes. Use the slide before this one, and write two lines per item
 
 <!--
-Steps:
-1. Alone, 5 minutes: use the Asia-Pacific slide and write two lines for each row, with a source.
-2. In pairs, 3 minutes: read each other's notes and compare.
-3. Whole room: the next slide collects the issues.
-If someone doesn't know their country's status, make it homework: find a source.
-This is not a judgment of any government. The aim is to organise facts.
-Public digital identity: a public way to prove who you are online (in Japan, the My Number Card).
+スライド：「討議：自分の国は、どこまで来ているか」。記入用の表
+手順：
+1. 一人で5分：アジア太平洋のスライドを参照し、自国の2項目を書く。出典も書く。
+2. ペアで3分：書いたものを読み合い、違いを確認する。
+3. 全体で：次のスライドで課題を挙げる。
+自国の状況が分からない人は、出典を探す宿題にする。
+国や政府の評価が目的ではない。事実を整理するのが目的。
+「公的なデジタル個人確認」：オンラインで本人を確かめる公的な仕組み（日本ならマイナンバーカード）。
 -->
 
 ---
@@ -967,8 +1045,9 @@ Public digital identity: a public way to prove who you are online (in Japan, the
 > Write the issues on the board. Close with: who should do the checking, and on what terms?
 
 <!--
-About 10 minutes in total. Pick three pairs to share, and write their issues on the board.
-If the discussion stalls, ask: what if the front-desk staff are fooled? What if a sync account is taken over?
+スライド：「共有：課題を3つ挙げる」。問いかけ3つ
+全体で約10分。ペアの共有から3組を指名し、課題を板書する。
+議論が止まったら問う：窓口の職員がだまされたら。同期用のアカウントが乗っ取られたら。
 -->
 
 ---
