@@ -499,6 +499,12 @@ Participants must not visit these domains.
 
 <!-- _class: compare punch -->
 
+<style scoped>
+section table { font-size: 22px; }
+section th, section td { padding-top: 4px; padding-bottom: 4px; }
+section td:nth-child(-n + 3) { white-space: nowrap; }
+</style>
+
 # None of them is real
 
 | Official site                             | Shown as                                    | Actual domain (Punycode)  | Swapped letters                         |
@@ -1463,6 +1469,12 @@ QR コードはメールのフィルターを通りやすく、読み取りは�
 ---
 
 <!-- _class: compare punch -->
+
+<style scoped>
+section table { font-size: 22px; }
+section th, section td { padding-top: 4px; padding-bottom: 4px; }
+section td:nth-child(-n + 3) { white-space: nowrap; }
+</style>
 
 # どれも偽物
 
