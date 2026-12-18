@@ -480,20 +480,19 @@ The reset process becomes the way in. This leads to the recovery slide.
 
 # Exercise: which one is the real official site?
 
-| Domain name                                                                  |
-| ---------------------------------------------------------------------------- |
-| ![h:40](assets/brands/apple.svg)      [аррӏө.com](https://аррӏө.com/)           |
-| ![h:40](assets/brands/openai.svg)     [орөпаі.com](https://орөпаі.com/)         |
-| ![h:40](assets/brands/nike.svg)       [niƙe.com](https://niƙe.com/)             |
-| ![h:40](assets/brands/pinterest.svg)  [ріптөгөѕт.com](https://ріптөгөѕт.com/)   |
-| ![h:40](assets/brands/sharepoint.svg) [ѕһагөроіпт.com](https://ѕһагөроіпт.com/) |
+| Domain name                               |
+| ----------------------------------------- |
+| [аррӏө.com](https://аррӏө.com/)           |
+| [орөпаі.com](https://орөпаі.com/)         |
+| [niƙe.com](https://niƙe.com/)             |
+| [ріптөгөѕт.com](https://ріптөгөѕт.com/)   |
+| [ѕһагөроіпт.com](https://ѕһагөроіпт.com/) |
 
 > Raise your hand for the one you think is real
 
 <!--
 Count the hands. Don't give the answer yet; the next slide shows it.
 This list is a mock-up of a fake page. Participants must not visit these domains.
-Logos: Simple Icons (CC0). Trademarks belong to their owners.
 -->
 
 ---
@@ -1446,20 +1445,19 @@ QR コードはメールのフィルターを通りやすく、読み取りは�
 
 # 演習：本物の公式サイトはどれか
 
-| ドメイン名 |
-| ------------------------------------------ |
-| ![h:40](assets/brands/apple.svg)      [аррӏө.com](https://аррӏө.com/) |
-| ![h:40](assets/brands/openai.svg)     [орөпаі.com](https://орөпаі.com/) |
-| ![h:40](assets/brands/nike.svg)       [niƙe.com](https://niƙe.com/) |
-| ![h:40](assets/brands/pinterest.svg)  [ріптөгөѕт.com](https://ріптөгөѕт.com/) |
-| ![h:40](assets/brands/sharepoint.svg) [ѕһагөроіпт.com](https://ѕһагөроіпт.com/) |
+| ドメイン名                                |
+| ----------------------------------------- |
+| [аррӏө.com](https://аррӏө.com/)           |
+| [орөпаі.com](https://орөпаі.com/)         |
+| [niƙe.com](https://niƙe.com/)             |
+| [ріптөгөѕт.com](https://ріптөгөѕт.com/)   |
+| [ѕһагөроіпт.com](https://ѕһагөроіпт.com/) |
 
 > 本物と思うものに挙手
 
 <!--
 挙手で数える。答えは次のスライドで示す。
 このリストは偽サイトの見た目を再現したもの。参加者にこれらのドメインを開かせない。
-ロゴは Simple Icons（CC0）から。商標はそれぞれの企業に帰属する。
 -->
 
 ---
@@ -1983,7 +1981,6 @@ Via Wikimedia Commons. Resized and cropped / Wikimedia Commons より。縮小�
 - Nick Webb, [This is for Everyone](https://commons.wikimedia.org/wiki/File:This_is_for_Everyone.jpg), 2012, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)
 - Acabashi, ['Lion Gate' to the Walled Garden of Parham House](https://commons.wikimedia.org/wiki/File:%27Lion_Gate%27_to_the_Walled_Garden_of_Parham_House,_West_Sussex,_England.jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
 - Garrett A. Wollman, [David D Clark in office](https://commons.wikimedia.org/wiki/File:David_D_Clark_in_office_%28cropped%29.jpg), [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)
-- Logos: [Simple Icons](https://simpleicons.org/), [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). Brand names and logos belong to their owners / ロゴ：Simple Icons（CC0 1.0）。商標はそれぞれの企業に帰属
 - Aldolat, [Yubikey4.jpg](https://commons.wikimedia.org/wiki/File:Yubikey4.jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
 
 ---
