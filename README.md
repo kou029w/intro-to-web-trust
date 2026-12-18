@@ -44,7 +44,7 @@ Passkeys, digital identity, and the future of digital trust
 Kohei Watanabe
 [kou029w.github.io](https://kou029w.github.io/)
 
-Engineer, WebDINO Japan
+Senior Engineer, WebDINO Japan
 
 - Research and development of Web technology
 - Training for developers
