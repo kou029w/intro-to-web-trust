@@ -960,10 +960,12 @@ After the break, on your own phone
 
 # The Web is made<br>by the people who use it
 
+So get involved
+
 > After the break: where your country stands, and who should do the checking
 
 <!--
-スライド：締め「Web は使う人がつくる」
+スライド：締め「Web は使う人がつくる」「だから、関わろう」
 -->
 
 ---
@@ -1941,6 +1943,8 @@ AAL：Authenticator Assurance Level。AAL3 が最も高い。
 ![WebDINO Japan](assets/webdino-logo-stacked.svg)
 
 # Web は使う人がつくる
+
+だから、関わろう
 
 > 後半：自国の状況と、確かめる役割についての討議
 
