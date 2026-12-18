@@ -509,8 +509,6 @@ Participants must not visit these domains.
 | [pinterest.com](https://pinterest.com/)   | [ріптөгөѕт.com](https://ріптөгөѕт.com/)     | xn--c1axcjb7id29iba.com   | р, і, п, т, ө, г, ѕ (Cyrillic)          |
 | [sharepoint.com](https://sharepoint.com/) | [ѕһагөроіпт.com](https://ѕһагөроіпт.com/)   | xn--80ag7aedo1km81ghn.com | ѕ, һ, а, г, ө, р, о, і, п, т (Cyrillic) |
 
-Looks can't tell them apart
-
 <!--
 Answer check. All five are fake domains made to look like the real ones.
 Punycode is how the browser writes internationalised domain names. It starts with xn--.
@@ -1473,8 +1471,6 @@ QR コードはメールのフィルターを通りやすく、読み取りは�
 | [nike.com](https://nike.com/) | [niƙe.com](https://niƙe.com/) | xn--nie-g6a.com | ƙ（ラテン文字拡張） |
 | [pinterest.com](https://pinterest.com/) | [ріптөгөѕт.com](https://ріптөгөѕт.com/) | xn--c1axcjb7id29iba.com | р、і、п、т、ө、г、ѕ（キリル文字） |
 | [sharepoint.com](https://sharepoint.com/) | [ѕһагөроіпт.com](https://ѕһагөроіпт.com/) | xn--80ag7aedo1km81ghn.com | ѕ、һ、а、г、ө、р、о、і、п、т（キリル文字） |
-
-見た目では区別できない
 
 <!--
 答え合わせ。5つとも、見た目を本物と同じにした偽のドメイン。
