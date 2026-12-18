@@ -562,7 +562,7 @@ Looks can't tell them apart
 答え合わせ。5つとも、見た目を本物と同じにした偽のドメイン。
 Punycode は、ブラウザーが内部で使うドメイン名の表記。xn-- で始まる。
 ドメイン名の完全一致は、人ではなく機械が確かめる仕事。
-Chrome で Unicode のまま表示されると出典で確認できているのは、ө を含む名前（apple、openai、pinterest、sharepoint）だけ。niƙe.com の表示は未確認。
+Chrome で Unicode のまま表示されると出典で確認できているのは、ө を含む名前（apple、openai、pinterest、sharepoint）だけ。niƙe.com は、2026年12月18日に Chrome 159.0.8154.107（Android 17）で確認：アドレスバーに niƙe.com がそのまま表示され、警告も出ない。
 -->
 
 ---
@@ -1574,7 +1574,7 @@ section td:nth-child(-n + 3) { white-space: nowrap; }
 答え合わせ。5つとも、見た目を本物と同じにした偽のドメイン。
 Punycode は、ブラウザーが内部で使うドメイン名の表記。xn-- で始まる。
 ドメイン名の完全一致は、人ではなく機械が確かめる仕事。
-Chrome で Unicode のまま表示されると出典で確認できているのは、ө を含む名前（apple、openai、pinterest、sharepoint）だけ。niƙe.com の表示は未確認。
+Chrome で Unicode のまま表示されると出典で確認できているのは、ө を含む名前（apple、openai、pinterest、sharepoint）だけ。niƙe.com は、2026年12月18日に Chrome 159.0.8154.107（Android 17）で確認：アドレスバーに niƙe.com がそのまま表示され、警告も出ない。
 -->
 
 ---
