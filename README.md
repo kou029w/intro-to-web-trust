@@ -23,7 +23,7 @@ Passkeys, digital identity, and the future of digital trust
 
 > January 25, 2027 · [日本語版](#ja)
 
-![w:112 QR code for these slides](assets/qr-slides.webp)
+![w:128 QR code for these slides](assets/qr-slides.webp)
 
 [kou029w.github.io/intro-to-web-trust](https://kou029w.github.io/intro-to-web-trust/)
 
@@ -984,7 +984,7 @@ If the discussion stalls, ask: what if the front-desk staff are fooled? What if 
 
 > 2027年1月25日 · [English](#en)
 
-![w:112 このスライドの QR コード](assets/qr-slides.webp)
+![w:128 このスライドの QR コード](assets/qr-slides.webp)
 
 [kou029w.github.io/intro-to-web-trust](https://kou029w.github.io/intro-to-web-trust/)
 
