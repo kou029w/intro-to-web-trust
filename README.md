@@ -71,18 +71,18 @@ section.cols > p:nth-of-type(4) { grid-column: 3; }
 A non-profit built around the Web and openness. Formerly Mozilla Japan
 
 [![Web×IoT Makers Challenge PLUS](assets/webdino-webiotmakers.webp)](https://webiotmakers.github.io/)
-An event for learning IoT
-with open source and Web standards
+Yearly program across Japan
+on IoT, OSS, and Web standards
 [webiotmakers.github.io](https://webiotmakers.github.io/)
 
 [![Originator Profile](assets/webdino-op.webp)](https://originator-profile.org/)
-Research on letting people
-check who published a page
+Signed publisher info
+that browsers can verify
 [originator-profile.org](https://originator-profile.org/)
 
 [![Chat screen of Puda suggesting a travel plan](assets/webdino-puda.webp)](https://github.com/webdino/puda-palafito)
-Research on choosing how much
-personal data to give an AI
+AI personalization that shares
+only the data it needs
 [webdino/puda-palafito](https://github.com/webdino/puda-palafito)
 
 <!--
@@ -1099,18 +1099,18 @@ section.cols > p:nth-of-type(4) { grid-column: 3; }
 Web とオープンを軸にする非営利組織。前身は Mozilla Japan
 
 [![Web×IoT メイカーズチャレンジ PLUS](assets/webdino-webiotmakers.webp)](https://webiotmakers.github.io/)
-OSSとWeb標準でIoTを学ぶ
-イベント
+OSS と Web 標準で IoT を学ぶ、
+全国で毎年開くプログラム
 [webiotmakers.github.io](https://webiotmakers.github.io/)
 
 [![デジタル空間にもっと信頼を。Originator Profile](assets/webdino-op.webp)](https://originator-profile.org/)
-Webの発信者を確かめられる
-ようにする研究
+発信者の情報を、署名で
+機械が検証する研究
 [originator-profile.org](https://originator-profile.org/)
 
 [![旅行プランを提案する Puda のチャット画面](assets/webdino-puda.webp)](https://github.com/webdino/puda-palafito)
-AIに渡す個人データの粒度を
-選べるようにする研究
+AI に渡す個人データを絞り、
+パーソナライズを保つ研究
 [webdino/puda-palafito](https://github.com/webdino/puda-palafito)
 
 ---
