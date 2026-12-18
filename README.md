@@ -76,8 +76,8 @@ on IoT, OSS, and Web standards
 [webiotmakers.github.io](https://webiotmakers.github.io/)
 
 [![Originator Profile](assets/webdino-op.webp)](https://originator-profile.org/)
-Verifiable publisher info
-backed by digital signatures
+Digital signatures that make
+publisher info verifiable
 [originator-profile.org](https://originator-profile.org/)
 
 [![Chat screen of Puda suggesting a travel plan](assets/webdino-puda.webp)](https://github.com/webdino/puda-palafito)
@@ -1104,8 +1104,8 @@ OSS と Web 標準で IoT を学ぶ、
 [webiotmakers.github.io](https://webiotmakers.github.io/)
 
 [![デジタル空間にもっと信頼を。Originator Profile](assets/webdino-op.webp)](https://originator-profile.org/)
-発信者の情報を、署名で
-検証可能にする研究
+デジタル署名技術で
+発信者の情報を検証可能に
 [originator-profile.org](https://originator-profile.org/)
 
 [![旅行プランを提案する Puda のチャット画面](assets/webdino-puda.webp)](https://github.com/webdino/puda-palafito)
