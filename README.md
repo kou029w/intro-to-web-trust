@@ -711,14 +711,14 @@ section > p { font-size: 28px; }
 
 ![bg right:22%](assets/photos/yubikey.webp)
 
-|                      | Device-bound                          | Synced                                                     |
-| -------------------- | ------------------------------------- | ---------------------------------------------------------- |
-| Private key lives    | Inside one device                     | On several devices, via a sync service                     |
-| Factors              | Face/PIN + what you have (the device) | Face/PIN + what you have (the device and the sync account) |
-| Lost device          | Register again                        | Restore from sync                                          |
-| NIST assurance level | AAL3 if conditions are met            | Up to AAL2                                                 |
+|                      | Device-bound               | Synced                                 |
+| -------------------- | -------------------------- | -------------------------------------- |
+| Private key lives    | Inside one device          | On several devices, via a sync service |
+| What guards the key  | The device                 | The devices and the sync account       |
+| Lost device          | Register again             | Restore from sync                      |
+| NIST assurance level | AAL3 if conditions are met | Up to AAL2                             |
 
-Easier migration has a price. "Something you have" now includes the sync account
+Easier migration has a price: the key is only as safe as the sync account
 
 > AAL: the strength grade in NIST's US government guidelines. AAL3 is the highest. Source of the argument: Jxck (April 2025)
 
@@ -727,6 +727,7 @@ Easier migration has a price. "Something you have" now includes the sync account
 AAL：Authenticator Assurance Level。AAL3 が最も高い。
 同期型は利便性で普及を進めた一方、プライベート鍵が端末から出ないという従来の前提を変えた。
 二要素と呼べるかには議論がある。評価の軸は防げる攻撃。要素の数だけでは決まらない。
+NIST SP 800-63B-4 が定めるのは、同期できる認証器は AAL3 で使えない（上限は AAL2）こと。「同期用アカウントにも依存」は鍵の複製先が増えることからの説明で、NIST の規定ではない。
 -->
 
 ---
@@ -808,7 +809,8 @@ An estimated 7 billion passkeys are in use. More than half of companies still si
 <!--
 スライド：「パスキーの普及」。FIDO Alliance の調査のグラフ
 数えたのはパスキーの個数（利用者数とは別）。1人が複数のサービスに登録するため、個数は利用者数を上回る。
-57%は、従業員の主なログイン方式がフィッシング耐性のない方式だと答えた組織の割合。
+57%は、従業員の主なログイン方式がフィッシング耐性のない方式だと答えた組織の割合（レポート本文の Key finding 4、Q10）。内訳はパスワード＋認証アプリ28%、パスワード＋SMS かメールのコード18%、パスワードのみ11%。
+Q10 に分母の明記はなく、企業調査の回答者全体（1,400）と読める。レポートの要約は「導入済みの組織の中でも57%」と書くが、本文の設問とは食い違う。
 消費者の90%は「知っている」と答えた割合（「まったく知らない」は7%）。
 調査の10か国に、参加者の国の多くは含まれない可能性。普及率は、自国に適しているかの根拠にはならない。
 参加者への質問：自国の職場では、どの方式でログインしているか。
@@ -1707,14 +1709,14 @@ section > p { font-size: 28px; }
 
 ![bg right:22%](assets/photos/yubikey.webp)
 
-| 観点                 | 端末固定型                 | 同期型                                       |
-| -------------------- | -------------------------- | -------------------------------------------- |
-| プライベート鍵の場所 | 一つの端末の中             | 同期サービス経由で複数の端末                 |
-| 認証の要素           | 生体認証/PIN＋所有（端末） | 生体認証/PIN＋所有（端末と同期用アカウント） |
-| 端末をなくしたとき   | 再登録                     | 同期先から復元                               |
-| NIST の保証レベル    | 条件を満たせば AAL3        | AAL2 まで                                    |
+| 観点                 | 端末固定型          | 同期型                       |
+| -------------------- | ------------------- | ---------------------------- |
+| プライベート鍵の場所 | 一つの端末の中      | 同期サービス経由で複数の端末 |
+| 鍵を守るもの         | 端末                | 端末と同期用アカウント       |
+| 端末をなくしたとき   | 再登録              | 同期先から復元               |
+| NIST の保証レベル    | 条件を満たせば AAL3 | AAL2 まで                    |
 
-移行しやすさの代償：「所有」に同期用アカウントが追加
+移行しやすさの代償：鍵の安全が同期用アカウントにも依存
 
 > AAL：米国政府の指針 NIST SP 800-63 が定める認証の強さの等級。AAL3 が最高。論点の出典：Jxck（2025年4月）
 
@@ -1722,6 +1724,7 @@ section > p { font-size: 28px; }
 AAL：Authenticator Assurance Level。AAL3 が最も高い。
 同期型は利便性で普及を進めた一方、プライベート鍵が端末から出ないという従来の前提を変えた。
 二要素と呼べるかには議論がある。評価の軸は防げる攻撃。要素の数だけでは決まらない。
+NIST SP 800-63B-4 が定めるのは、同期できる認証器は AAL3 で使えない（上限は AAL2）こと。「同期用アカウントにも依存」は鍵の複製先が増えることからの説明で、NIST の規定ではない。
 -->
 
 ---
@@ -1799,7 +1802,8 @@ Arup の事例：従業員は最初の連絡をフィッシングと疑ってい
 
 <!--
 数えたのはパスキーの個数（利用者数とは別）。1人が複数のサービスに登録するため、個数は利用者数を上回る。
-57%は、従業員の主なログイン方式がフィッシング耐性のない方式だと答えた組織の割合。
+57%は、従業員の主なログイン方式がフィッシング耐性のない方式だと答えた組織の割合（レポート本文の Key finding 4、Q10）。内訳はパスワード＋認証アプリ28%、パスワード＋SMS かメールのコード18%、パスワードのみ11%。
+Q10 に分母の明記はなく、企業調査の回答者全体（1,400）と読める。レポートの要約は「導入済みの組織の中でも57%」と書くが、本文の設問とは食い違う。
 消費者の90%は「知っている」と答えた割合（「まったく知らない」は7%）。
 調査の10か国に、参加者の国の多くは含まれない可能性。普及率は、自国に適しているかの根拠にはならない。
 参加者への質問：自国の職場では、どの方式でログインしているか。
