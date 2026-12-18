@@ -573,7 +573,7 @@ Punycode は、ブラウザーが内部で使うドメイン名の表記。xn-- 
 
 ![w:1000 The real apple.com uses Latin letters and the fake аррӏө.com uses Cyrillic letters. The code points differ but they look the same](assets/diagrams/en/homograph.svg)
 
-Chrome shows lookalikes as code like `xn--80ak6aa92e.com`. One swapped letter slipped past that
+Lookalike domains are usually shown as code like `xn--80ak6aa92e.com`. That can be bypassed too
 
 > Source: Have I Been Squatted, Turning IDN edge cases into typosquats (October 2026)
 
@@ -1581,7 +1581,7 @@ Punycode は、ブラウザーが内部で使うドメイン名の表記。xn-- 
 
 ![w:1000 正規の apple.com はラテン文字、偽の аррӏө.com はキリル文字。コードポイントは違うが、見た目は同じ](assets/diagrams/homograph.svg)
 
-Chrome は紛らわしいドメインを `xn--80ak6aa92e.com` のような記号列で表示。1文字の置き換えで回避
+紛らわしいドメインの場合、`xn--80ak6aa92e.com` のような記号列で通常表示。しかしそれも回避可能
 
 > 出典：Have I Been Squatted, Turning IDN edge cases into typosquats（2026年10月）
 
