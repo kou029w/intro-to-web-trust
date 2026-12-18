@@ -958,14 +958,12 @@ After the break, on your own phone
 
 ![WebDINO Japan](assets/webdino-logo-stacked.svg)
 
-The question that remains
-
-# Who should do the checking,<br>and on what terms?
+# The Web is made<br>by the people who use it
 
 > After the break: where your country stands, and who should do the checking
 
 <!--
-スライド：締め「確かめる役割を、誰に、どの条件で任せるか」
+スライド：締め「Web は使う人がつくる」
 -->
 
 ---
@@ -1942,9 +1940,7 @@ AAL：Authenticator Assurance Level。AAL3 が最も高い。
 
 ![WebDINO Japan](assets/webdino-logo-stacked.svg)
 
-残る問い
-
-# 確かめる役割を、<br>誰に、どの条件で任せるか
+# Web は使う人がつくる
 
 > 後半：自国の状況と、確かめる役割についての討議
 
