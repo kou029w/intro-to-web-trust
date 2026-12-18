@@ -1076,7 +1076,7 @@ Some countries offer passkeys as an option. Others regulate
 渡邉浩平
 [kou029w.github.io](https://kou029w.github.io/)
 
-WebDINO Japan エンジニア
+WebDINO Japan シニアエンジニア
 
 - Web 技術の研究開発
 - 開発者向けの研修
