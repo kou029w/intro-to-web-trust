@@ -9,12 +9,8 @@ title: Rethinking trust on the Web / Webの「信頼」を問い直す
 description: Passkeys, digital identity, and the future of digital trust / パスキー、デジタルID、デジタルトラストの未来
 ---
 
-<!-- _class: cover seq -->
+<!-- _class: cover seq qr -->
 <!-- _paginate: false -->
-<!-- _backgroundImage: url('assets/avatar-wave.jxl') -->
-<!-- _backgroundSize: 210px -->
-<!-- _backgroundPosition: right 70px bottom 30px -->
-<!-- _backgroundRepeat: no-repeat -->
 <!-- _footer: "![h:24](assets/cc-by.svg) © 2026 Kohei Watanabe [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)" -->
 
 ![WebDINO Japan](assets/webdino-logo-horizontal.svg)
@@ -27,7 +23,7 @@ Passkeys, digital identity, and the future of digital trust
 
 > January 25, 2027 · [日本語版](#ja)
 
-![w:140 QR code for these slides](assets/qr-slides.webp)
+![w:112 QR code for these slides](assets/qr-slides.webp)
 
 [kou029w.github.io/intro-to-web-trust](https://kou029w.github.io/intro-to-web-trust/)
 
@@ -101,10 +97,6 @@ Check on the venue projector whether the bar on "ө" is visible.
 ---
 
 <!-- _class: part -->
-<!-- _backgroundImage: url('assets/avatar-point-left.jxl') -->
-<!-- _backgroundSize: 260px -->
-<!-- _backgroundPosition: right 90px center -->
-<!-- _backgroundRepeat: no-repeat -->
 
 PART 1
 
@@ -412,10 +404,6 @@ If time is short, skip this slide.
 ---
 
 <!-- _class: part -->
-<!-- _backgroundImage: url('assets/avatar-think.jxl') -->
-<!-- _backgroundSize: 250px -->
-<!-- _backgroundPosition: right 90px center -->
-<!-- _backgroundRepeat: no-repeat -->
 
 PART 2
 
@@ -896,10 +884,6 @@ Options for people without a smartphone include a security key or an in-person c
 
 <!-- _class: cover end seq -->
 <!-- _paginate: false -->
-<!-- _backgroundImage: url('assets/avatar-wave.jxl') -->
-<!-- _backgroundSize: 210px -->
-<!-- _backgroundPosition: right 70px bottom 30px -->
-<!-- _backgroundRepeat: no-repeat -->
 
 ![WebDINO Japan](assets/webdino-logo-stacked.svg)
 
@@ -986,12 +970,8 @@ If the discussion stalls, ask: what if the front-desk staff are fooled? What if 
 
 ---
 
-<!-- _class: cover seq -->
+<!-- _class: cover seq qr -->
 <!-- _paginate: false -->
-<!-- _backgroundImage: url('assets/avatar-wave.jxl') -->
-<!-- _backgroundSize: 210px -->
-<!-- _backgroundPosition: right 70px bottom 30px -->
-<!-- _backgroundRepeat: no-repeat -->
 <!-- _footer: "![h:24](assets/cc-by.svg) © 2026 渡邉浩平 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)" -->
 
 ![WebDINO Japan](assets/webdino-logo-horizontal.svg)
@@ -1004,7 +984,7 @@ If the discussion stalls, ask: what if the front-desk staff are fooled? What if 
 
 > 2027年1月25日 · [English](#en)
 
-![w:140 このスライドの QR コード](assets/qr-slides.webp)
+![w:112 このスライドの QR コード](assets/qr-slides.webp)
 
 [kou029w.github.io/intro-to-web-trust](https://kou029w.github.io/intro-to-web-trust/)
 
@@ -1078,10 +1058,6 @@ AIに渡す個人データの粒度を
 ---
 
 <!-- _class: part -->
-<!-- _backgroundImage: url('assets/avatar-point-left.jxl') -->
-<!-- _backgroundSize: 260px -->
-<!-- _backgroundPosition: right 90px center -->
-<!-- _backgroundRepeat: no-repeat -->
 
 PART 1
 
@@ -1396,10 +1372,6 @@ Firefox は2024年から耐量子の鍵交換に対応。Firefox の安全な接
 ---
 
 <!-- _class: part -->
-<!-- _backgroundImage: url('assets/avatar-think.jxl') -->
-<!-- _backgroundSize: 250px -->
-<!-- _backgroundPosition: right 90px center -->
-<!-- _backgroundRepeat: no-repeat -->
 
 PART 2
 
@@ -1883,10 +1855,6 @@ AAL：Authenticator Assurance Level。AAL3 が最も高い。
 
 <!-- _class: cover end seq -->
 <!-- _paginate: false -->
-<!-- _backgroundImage: url('assets/avatar-wave.jxl') -->
-<!-- _backgroundSize: 210px -->
-<!-- _backgroundPosition: right 70px bottom 30px -->
-<!-- _backgroundRepeat: no-repeat -->
 
 ![WebDINO Japan](assets/webdino-logo-stacked.svg)
 
@@ -1983,7 +1951,7 @@ AAL：Authenticator Assurance Level。AAL3 が最も高い。
 - 山岸俊男『信頼の構造：こころと社会の進化ゲーム』東京大学出版会、1998年
 - 公正取引委員会, [スマホソフトウェア競争促進法](https://www.jftc.go.jp/msca/)
 - IETF, [RFC 7282, On Consensus and Humming in the IETF](https://www.rfc-editor.org/rfc/rfc7282.html), 2014
-- Melvin Kranzberg, "Technology and History: 'Kranzberg's Laws'", _Technology and Culture_ 27(3), 1986
+- Melvin Kranzberg, "Technology and History: 'Kranzberg's Laws'", Technology and Culture 27(3), 1986
 - W3C, [Process Document](https://www.w3.org/policies/process/), 2025
 - Mozilla Blog, [Building collective resilience: A policy agenda for the post-quantum transition](https://blog.mozilla.org/en/mozilla/internet-policy/post-quantum-transition-policy-agenda/), 2026
 - W3C, [Web Authentication Level 3](https://www.w3.org/TR/webauthn-3/), 2026
