@@ -318,12 +318,11 @@ A standard can put the costs up for public debate
 | Companies        | Products, terms       | Speed                                | Own interests first  |
 | Standards bodies | Consensus, open specs | Works across countries and companies | Slow, no enforcement |
 
-> Standards bodies, for example: W3C (HTML, WebAuthn), IETF (HTTP, TLS)
+> Standards bodies, for example: W3C (CSS, WebAuthn), IETF (HTTP, TLS)
 
 <!--
 スライド：「Web のルールを決めるのは誰か」。政府、企業、標準化団体の比較表
 三者は協働する関係。法律が標準を参照し、企業が標準を実装する。
-HTML の仕様は現在 WHATWG が維持し、W3C と協力関係にある。質問が出た場合の補足。
 -->
 
 ---
@@ -459,12 +458,12 @@ PART 2
 > Sources: Japan's police white paper (2026); National Police Agency (March 2026)
 
 <!--
-スライド：「ログイン情報を狙う攻撃の増加」。日本のビッシングの手口と、不正送金の被害額のグラフ
-ビッシング（vishing）：voice phishing。クイッシング（quishing）：QR code phishing。
+スライド：「ログイン情報を狙う攻撃の増加」。日本のボイスフィッシングの手口と、不正送金の被害額のグラフ
+ボイスフィッシング（vishing）：voice phishing。クイッシング（quishing）：QR code phishing。
 手口：銀行を名乗る電話（国際電話番号や自動音声のことも）で、手続きが必要と告げてメールアドレスを聞き出す。届いたメールのリンクから偽サイトへ誘導し、ログイン情報を入力させる。
 法人口座の被害は2024年秋から2025年4月に急増し、11月に再び急増。1社で4億円を超える被害も。
 入力先が偽サイトなので、ドメインを照合するパスキーなら成立しない（後半で扱う）。
-世界でも、CrowdStrike の観測ではビッシングの活動量が2024年下半期に前期比+442%。侵入件数そのものではない。
+世界でも、CrowdStrike の観測ではボイスフィッシングの活動量が2024年下半期に前期比+442%。侵入件数そのものではない。
 2026年上半期の不正送金の被害額は約20億7,000万円で、前年同期比51%減（警察庁、2026年9月）。グラフは通年の値のみ。
 2026年5月からの新しい手口：電話を起点に遠隔操作ソフトを入れさせ、偽サイトで ID とパスワードを盗み、企業のふだんの端末から送金させる。金融機関の端末認証や不正取引の監視をかわす狙いとみられる。
 参加者への質問：電話で送金や権限変更を頼まれたとき、あなたの職場は何で確かめるか。
@@ -481,7 +480,7 @@ PART 2
 | Deepfake         | Video call | Your boss's face and voice, synthesized     |
 | Vishing          | Phone      | Callers pose as the help desk or a supplier |
 | Quishing         | QR code    | You can't see the URL until you scan it     |
-| Lookalike domain | Web        | It looks exactly like the real domain       |
+| Lookalike domain | Web        | You can't tell it apart by looking          |
 
 Each one wins when a person judges by how real it looks
 
@@ -489,7 +488,7 @@ Each one wins when a person judges by how real it looks
 
 <!--
 スライド：「手口の標的は人間の目と耳」。手口、経路、見抜きにくさの表
-ビッシング（vishing）：voice phishing。クイッシング（quishing）：QR code phishing。
+ボイスフィッシング（vishing）：voice phishing。クイッシング（quishing）：QR code phishing。
 QR コードはメールのフィルターを通りやすく、読み取りはスマートフォンで行うため、会社の端末の保護の外に出る。
 数値は各社の顧客環境での観測。世界全体の件数ではない。
 クイッシング：2026年1月の760万件から3月の1,870万件へ（Microsoft が検知したメール）。3月が頂点で、7〜9月は4〜6月から67%減。
@@ -510,7 +509,7 @@ Typical case: call the help desk and ask them to reset someone's MFA
 
 <!--
 スライド：「侵入の入口はメールより電話」。M-Trends の侵入経路のグラフ
-音声フィッシングが2位。メールフィッシングを上回る。
+ボイスフィッシングが2位。メールフィッシングを上回る。
 再設定の手続きが攻撃の入口になる。後半の「復旧」の話につながる。
 -->
 
@@ -559,10 +558,11 @@ section td:nth-child(-n + 3) { white-space: nowrap; }
 Looks can't tell them apart
 
 <!--
-スライド：「どれも偽物」。公式サイト、見えている名前、Punycode、差し替えた文字の表。締め：見た目では区別できない
+スライド：「どれも偽物」。公式サイト、見えている名前、Punycode、差し替えた文字の表。締め：見た目では見分けがつかない
 答え合わせ。5つとも、見た目を本物と同じにした偽のドメイン。
 Punycode は、ブラウザーが内部で使うドメイン名の表記。xn-- で始まる。
 ドメイン名の完全一致は、人ではなく機械が確かめる仕事。
+Chrome で Unicode のまま表示されると出典で確認できているのは、ө を含む名前（apple、openai、pinterest、sharepoint）だけ。niƙe.com の表示は未確認。
 -->
 
 ---
@@ -656,14 +656,18 @@ A new challenge each time, signed only by the key holder
 
 <!-- _class: compare punch -->
 
+<style scoped>
+section th { white-space: nowrap; }
+</style>
+
 # Passkeys force the domain check
 
-| Property        | By hand  | Password manager           | Passkey                          |
-| --------------- | -------- | -------------------------- | -------------------------------- |
-| Unique per site | Optional | Recommended                | **Required**                     |
-| Strong enough   | Optional | Recommended                | **Required**                     |
-| Domain check    | By eye   | Automatic, can be bypassed | **Automatic, can't be bypassed** |
-| Stored secret   | Yes      | Yes                        | **No**                           |
+| Property                  | By hand  | Password manager           | Passkey                          |
+| ------------------------- | -------- | -------------------------- | -------------------------------- |
+| Unique per site           | Optional | Recommended                | **Required**                     |
+| Strong enough             | Optional | Recommended                | **Required**                     |
+| Domain check              | By eye   | Automatic, can be bypassed | **Automatic, can't be bypassed** |
+| Secret stored by the site | Yes      | Yes                        | **No**                           |
 
 Passwordless: no password to type
 
@@ -744,7 +748,7 @@ Recovery is becoming the target
 スライド：「端末をなくしたら、どう復旧するか」。復旧経路の図
 復旧はパスキー導入で最も難しい課題。
 復旧の手段がパスワードや SMS なら、全体の強さはそこで決まる。
-ビッシングの典型例（ヘルプデスクでの再設定）とつながる。
+ボイスフィッシングの典型例（ヘルプデスクでの再設定）とつながる。
 行政サービスでは、スマートフォンを持たない人への代替手段も要る。
 -->
 
@@ -1271,7 +1275,7 @@ Walled Garden（囲われた庭）：管理者が参加者とコンテンツを�
 | 対価             | 手数料、公開可否の決定権       | 詐欺や偽情報への露出 |
 | 真偽を確かめる人 | 管理者                         | 利用者               |
 
-管理者の責任は重大、オープンにすることは重要だが担い手が必要
+管理者の責任は重大。オープンにすることは重要だが、その役割を担う人が必要
 
 <!--
 論点の出典：Jxck「Web における Security, Safety, Trust の相対性」（2025年4月）。
@@ -1336,11 +1340,10 @@ Google：Androidはもともと他社ストアを入れられたため、配布�
 | 企業       | 製品、規約     | 速度                     | 自社の利益の優先   |
 | 標準化団体 | 合意、公開仕様 | 国と企業を越えた相互運用 | 遅さ、強制力の欠如 |
 
-> 標準化団体の例：W3C（HTML、WebAuthn など）、IETF（HTTP、TLS など）
+> 標準化団体の例：W3C（CSS、WebAuthn など）、IETF（HTTP、TLS など）
 
 <!--
 三者は協働する関係。法律が標準を参照し、企業が標準を実装する。
-HTML の仕様は現在 WHATWG が維持し、W3C と協力関係にある。質問が出た場合の補足。
 -->
 
 ---
@@ -1465,17 +1468,17 @@ PART 2
 
 ![bg right:44% contain](assets/diagrams/banking-fraud.svg)
 
-- ビッシング（電話でだます詐欺）：銀行を名乗る電話のあと、偽サイトで ID とパスワードを入力させる
+- ボイスフィッシング（電話でだます詐欺）：銀行を名乗る電話のあと、偽サイトで ID とパスワードを入力させる
 - 2025年の不正送金の被害額は過去最高。法人分は前年の4倍超
 
 > 出典：警察白書（令和8年版）、警察庁（2026年3月）
 
 <!--
-ビッシング（vishing）：voice phishing。クイッシング（quishing）：QR code phishing。
+ボイスフィッシング（vishing）：voice phishing。クイッシング（quishing）：QR code phishing。
 手口：銀行を名乗る電話（国際電話番号や自動音声のことも）で、手続きが必要と告げてメールアドレスを聞き出す。届いたメールのリンクから偽サイトへ誘導し、ログイン情報を入力させる。
 法人口座の被害は2024年秋から2025年4月に急増し、11月に再び急増。1社で4億円を超える被害も。
 入力先が偽サイトなので、ドメインを照合するパスキーなら成立しない（後半で扱う）。
-世界でも、CrowdStrike の観測ではビッシングの活動量が2024年下半期に前期比+442%。侵入件数そのものではない。
+世界でも、CrowdStrike の観測ではボイスフィッシングの活動量が2024年下半期に前期比+442%。侵入件数そのものではない。
 2026年上半期の不正送金の被害額は約20億7,000万円で、前年同期比51%減（警察庁、2026年9月）。グラフは通年の値のみ。
 2026年5月からの新しい手口：電話を起点に遠隔操作ソフトを入れさせ、偽サイトで ID とパスワードを盗み、企業のふだんの端末から送金させる。金融機関の端末認証や不正取引の監視をかわす狙いとみられる。
 参加者への質問：電話で送金や権限変更を頼まれたとき、あなたの職場は何で確かめるか。
@@ -1490,16 +1493,16 @@ PART 2
 | 手口               | 経路       | 見分けにくい理由           |
 | ------------------ | ---------- | -------------------------- |
 | ディープフェイク   | ビデオ会議 | 上司の顔と声を合成         |
-| ビッシング         | 電話       | ヘルプデスクや取引先を詐称 |
+| ボイスフィッシング | 電話       | ヘルプデスクや取引先を詐称 |
 | クイッシング       | QR コード  | 読み取るまで URL が不明    |
-| 似た文字のドメイン | Web        | 見た目は正規ドメインと同一 |
+| 似た文字のドメイン | Web        | 見た目では見分けがつかない |
 
 どれも、人間の「本物らしさ」の判断を突く
 
-> クイッシング：2026年1月から3月で146%増、その後は減少（Microsoft の観測）。ビッシングは2025年の侵入経路で2位（Mandiant）
+> クイッシング：2026年1月から3月で146%増、その後は減少（Microsoft の観測）。ボイスフィッシングは2025年の侵入経路で2位（Mandiant）
 
 <!--
-ビッシング（vishing）：voice phishing。クイッシング（quishing）：QR code phishing。
+ボイスフィッシング（vishing）：voice phishing。クイッシング（quishing）：QR code phishing。
 QR コードはメールのフィルターを通りやすく、読み取りはスマートフォンで行うため、会社の端末の保護の外に出る。
 数値は各社の顧客環境での観測。世界全体の件数ではない。
 クイッシング：2026年1月の760万件から3月の1,870万件へ（Microsoft が検知したメール）。3月が頂点で、7〜9月は4〜6月から67%減。
@@ -1512,14 +1515,14 @@ QR コードはメールのフィルターを通りやすく、読み取りは�
 
 # 侵入の入口はメールより電話
 
-![w:1000 初期侵入経路の割合。脆弱性の悪用32%、音声フィッシング11%、侵害済み環境の転用10%、メールフィッシング6%](assets/diagrams/mtrends.svg)
+![w:1000 初期侵入経路の割合。脆弱性の悪用32%、ボイスフィッシング11%、侵害済み環境の転用10%、メールフィッシング6%](assets/diagrams/mtrends.svg)
 
 典型例：ヘルプデスクへの電話で、多要素認証の再設定を依頼
 
 > 出典：Mandiant, M-Trends 2026。2025年、世界。上位の抜粋で、合計は100%にならない
 
 <!--
-音声フィッシングが2位。メールフィッシングを上回る。
+ボイスフィッシングが2位。メールフィッシングを上回る。
 再設定の手続きが攻撃の入口になる。後半の「復旧」の話につながる。
 -->
 
@@ -1564,12 +1567,13 @@ section td:nth-child(-n + 3) { white-space: nowrap; }
 | [pinterest.com](https://pinterest.com/)   | [ріптөгөѕт.com](https://ріптөгөѕт.com/)   | xn--c1axcjb7id29iba.com      | р、і、п、т、ө、г、ѕ（キリル文字）          |
 | [sharepoint.com](https://sharepoint.com/) | [ѕһагөроіпт.com](https://ѕһагөроіпт.com/) | xn--80ag7aedo1km81ghn.com    | ѕ、һ、а、г、ө、р、о、і、п、т（キリル文字） |
 
-見た目では区別できない
+見た目では見分けがつかない
 
 <!--
 答え合わせ。5つとも、見た目を本物と同じにした偽のドメイン。
 Punycode は、ブラウザーが内部で使うドメイン名の表記。xn-- で始まる。
 ドメイン名の完全一致は、人ではなく機械が確かめる仕事。
+Chrome で Unicode のまま表示されると出典で確認できているのは、ө を含む名前（apple、openai、pinterest、sharepoint）だけ。niƙe.com の表示は未確認。
 -->
 
 ---
@@ -1740,7 +1744,7 @@ NIST SP 800-63B-4 が定めるのは、同期できる認証器は AAL3 で使�
 <!--
 復旧はパスキー導入で最も難しい課題。
 復旧の手段がパスワードや SMS なら、全体の強さはそこで決まる。
-ビッシングの典型例（ヘルプデスクでの再設定）とつながる。
+ボイスフィッシングの典型例（ヘルプデスクでの再設定）とつながる。
 行政サービスでは、スマートフォンを持たない人への代替手段も要る。
 -->
 
