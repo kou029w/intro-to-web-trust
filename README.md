@@ -240,7 +240,7 @@ Walled Garden（囲われた庭）：管理者が参加者とコンテンツを�
 <!-- _class: compare -->
 <!-- _footer: "Photo: [Acabashi](https://commons.wikimedia.org/wiki/File:%27Lion_Gate%27_to_the_Walled_Garden_of_Parham_House,_West_Sussex,_England.jpg), CC BY-SA 4.0" -->
 
-# The value of the walled garden
+# What walled gardens offer
 
 ![bg right:28%](assets/photos/walled-garden.webp)
 
