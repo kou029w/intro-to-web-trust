@@ -492,7 +492,7 @@ The reset process becomes the way in. This leads to the recovery slide.
 
 <!--
 Count the hands. Don't give the answer yet; the next slide shows it.
-This list is a mock-up of a fake page. Participants must not visit these domains.
+Participants must not visit these domains.
 -->
 
 ---
@@ -1457,7 +1457,7 @@ QR コードはメールのフィルターを通りやすく、読み取りは�
 
 <!--
 挙手で数える。答えは次のスライドで示す。
-このリストは偽サイトの見た目を再現したもの。参加者にこれらのドメインを開かせない。
+参加者にこれらのドメインを開かせない。
 -->
 
 ---
