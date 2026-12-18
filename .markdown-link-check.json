@@ -3,5 +3,9 @@
     { "pattern": "^https://www\\.jftc\\.go\\.jp/" },
     { "pattern": "^https://www\\.bsp\\.gov\\.ph/" },
     { "pattern": "^#[0-9]+$" }
-  ]
+  ],
+  "timeout": "20s",
+  "retryOn429": true,
+  "retryCount": 3,
+  "fallbackRetryDelay": "30s"
 }
