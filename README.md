@@ -173,7 +173,7 @@ Audits and penalties can be bought. Trust has to be built by everyone.
 | Anonymity        | Whistleblowers, journalists    | Criminals are harder to trace |
 | App store review | Users who make mistakes        | Fees, and power over rivals   |
 
-Before calling it "safer", say who it protects
+Decide whose protection comes first
 
 <!--
 Source of the argument: Jxck, "The relativity of security, safety and trust on the Web" (April 2025). "Power over rivals" in the app store row is the speaker's addition.
@@ -415,7 +415,7 @@ PART 2
 
 <!-- _class: compare late-note -->
 
-# Login attacks are growing
+# Rising attacks on login credentials
 
 ![bg right:44% contain](assets/diagrams/en/vishing-growth.svg)
 
@@ -480,14 +480,13 @@ The reset process becomes the way in. This leads to the recovery slide.
 
 # Exercise: which one is the real official site?
 
-Mock-up. Do not visit these domains
-
-|                                   | Company | Domain name |
-| --------------------------------- | ------- | ----------- |
-| ![h:40](assets/brands/apple.svg)  | Apple   | аррӏе.com   |
-| ![h:40](assets/brands/google.svg) | Google  | gооgle.com  |
-| ![h:40](assets/brands/paypal.svg) | PayPal  | pаypal.com  |
-| ![h:40](assets/brands/line.svg)   | LINE    | lіne.me     |
+| Domain name                                                                  |
+| ---------------------------------------------------------------------------- |
+| ![h:40](assets/brands/apple.svg)      [аррӏө.com](https://аррӏө.com/)           |
+| ![h:40](assets/brands/openai.svg)     [орөпаі.com](https://орөпаі.com/)         |
+| ![h:40](assets/brands/nike.svg)       [niƙe.com](https://niƙe.com/)             |
+| ![h:40](assets/brands/pinterest.svg)  [ріптөгөѕт.com](https://ріптөгөѕт.com/)   |
+| ![h:40](assets/brands/sharepoint.svg) [ѕһагөроіпт.com](https://ѕһагөроіпт.com/) |
 
 > Raise your hand for the one you think is real
 
@@ -503,17 +502,18 @@ Logos: Simple Icons (CC0). Trademarks belong to their owners.
 
 # None of them is real
 
-| Company | Shown as   | Punycode (actual form) | Swapped letters          |
-| ------- | ---------- | ---------------------- | ------------------------ |
-| Apple   | аррӏе.com  | xn--80ak6aa92e.com     | а, р, ӏ, е (Cyrillic)    |
-| Google  | gооgle.com | xn--ggle-55da.com      | о (Cyrillic), used twice |
-| PayPal  | pаypal.com | xn--pypal-4ve.com      | а (Cyrillic)             |
-| LINE    | lіne.me    | xn--lne-jhd.me         | і (Cyrillic)             |
+| Official site                             | Shown as                                    | Actual domain (Punycode)  | Swapped letters                         |
+| ----------------------------------------- | ------------------------------------------- | ------------------------- | --------------------------------------- |
+| [apple.com](https://apple.com/)           | [аррӏө.com](https://аррӏө.com/)             | xn--80a6aa68c8d.com       | а, р, ӏ, ө (Cyrillic)                   |
+| [openai.com](https://openai.com/)         | [орөпаі.com](https://орөпаі.com/)           | xn--80a1add6iv3b.com      | о, р, ө, п, а, і (Cyrillic)             |
+| [nike.com](https://nike.com/)             | [niƙe.com](https://niƙe.com/)               | xn--nie-g6a.com           | ƙ (Latin Extended)                      |
+| [pinterest.com](https://pinterest.com/)   | [ріптөгөѕт.com](https://ріптөгөѕт.com/)     | xn--c1axcjb7id29iba.com   | р, і, п, т, ө, г, ѕ (Cyrillic)          |
+| [sharepoint.com](https://sharepoint.com/) | [ѕһагөроіпт.com](https://ѕһагөроіпт.com/)   | xn--80ag7aedo1km81ghn.com | ѕ, һ, а, г, ө, р, о, і, п, т (Cyrillic) |
 
 Looks can't tell them apart
 
 <!--
-Answer check. All four are fake domains made to look like the real ones.
+Answer check. All five are fake domains made to look like the real ones.
 Punycode is how the browser writes internationalised domain names. It starts with xn--.
 Exact domain matching is a job for software, not for people.
 -->
@@ -543,7 +543,7 @@ IDNs let people use domain names in their own script. Fixes must not punish Cyri
 
 <!-- _class: seq punch -->
 
-# MFA fails too if you type into the wrong site
+# Even MFA falls to the wrong site
 
 ![w:1060 The user types a password and OTP into the fake site. The attacker relays them to the real site before they expire and logs in](assets/diagrams/en/otp-relay.svg)
 
@@ -592,7 +592,7 @@ Ask: what do government sites in your country require?
 
 ![w:1060 The phone keeps a private key and unlocks it with face, fingerprint, or PIN. apple.com keeps only the public key. The site sends a challenge, the browser checks the domain, the phone signs, and the site verifies with the public key](assets/diagrams/en/passkey-basics.svg)
 
-Each sign-in, the site sends a new challenge. Only your key can sign it
+A new challenge each time, signed only by the key holder
 
 > Your face or fingerprint only unlocks the key. That data stays on your phone
 
@@ -600,7 +600,7 @@ Each sign-in, the site sends a new challenge. Only your key can sign it
 
 <!-- _class: compare punch -->
 
-# Passkeys can force the domain check
+# Passkeys force the domain check
 
 | Property        | By hand  | Password manager           | Passkey                          |
 | --------------- | -------- | -------------------------- | -------------------------------- |
@@ -608,8 +608,6 @@ Each sign-in, the site sends a new challenge. Only your key can sign it
 | Strong enough   | Optional | Recommended                | **Required**                     |
 | Domain check    | By eye   | Automatic, can be bypassed | **Automatic, can't be bypassed** |
 | Stored secret   | Yes      | Yes                        | **No**                           |
-
-Guarantees the domain name
 
 Passwordless: no password to type
 
@@ -651,7 +649,7 @@ section h1 { margin-bottom: 20px; }
 section > p { font-size: 28px; }
 </style>
 
-# Are synced passkeys two factors?
+# Synced passkeys
 
 ![bg right:22%](assets/photos/yubikey.webp)
 
@@ -680,7 +678,7 @@ Whether they count as two factors is debated. Judge by which attacks they stop, 
 
 ![w:1060 Sign-in with a passkey is phishing-resistant, but recovery has several paths: sync account, backup key, help desk call, SMS or email link. Attackers pick the weakest path](assets/diagrams/en/recovery-paths.svg)
 
-The stronger sign-in gets, the more attackers go after recovery
+Recovery is becoming the target
 
 <!--
 Recovery is the hardest part of rolling out passkeys.
@@ -693,7 +691,7 @@ Government services also need an option for people without a smartphone.
 
 <!-- _class: compare punch -->
 
-# Who did we hand the checking to?
+# Who do we hand the checking to?
 
 | Who                       | Gains                                    | Pays                           |
 | ------------------------- | ---------------------------------------- | ------------------------------ |
@@ -858,7 +856,7 @@ The site is fictional. No real accounts, no everyday passwords.
 
 # Summary
 
-1. A secure connection, trust in the other side, and the user's peace of mind are different things
+1. A secure connection, trust in the other side, the user's peace of mind
 1. Whether something is safe depends on who you protect, and from what
 1. Passkeys replace passwords that work anywhere with proof that works only on that site
 1. Still open: dependence on the devices and sync services that hold the keys, recovery, and attacks outside sign-in
