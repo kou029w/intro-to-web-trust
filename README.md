@@ -547,13 +547,13 @@ section td:nth-child(-n + 3) { white-space: nowrap; }
 
 # None of them is real
 
-| Official site                             | Shown as                                    | Actual domain (Punycode)  | Swapped letters                         |
-| ----------------------------------------- | ------------------------------------------- | ------------------------- | --------------------------------------- |
-| [apple.com](https://apple.com/)           | [аррӏө.com](https://аррӏө.com/)             | xn--80a6aa68c8d.com       | а, р, ӏ, ө (Cyrillic)                   |
-| [openai.com](https://openai.com/)         | [орөпаі.com](https://орөпаі.com/)           | xn--80a1add6iv3b.com      | о, р, ө, п, а, і (Cyrillic)             |
-| [nike.com](https://nike.com/)             | [niƙe.com](https://niƙe.com/)               | xn--nie-g6a.com           | ƙ (Latin Extended)                      |
-| [pinterest.com](https://pinterest.com/)   | [ріптөгөѕт.com](https://ріптөгөѕт.com/)     | xn--c1axcjb7id29iba.com   | р, і, п, т, ө, г, ѕ (Cyrillic)          |
-| [sharepoint.com](https://sharepoint.com/) | [ѕһагөроіпт.com](https://ѕһагөроіпт.com/)   | xn--80ag7aedo1km81ghn.com | ѕ, һ, а, г, ө, р, о, і, п, т (Cyrillic) |
+| Official site                             | Shown as                                  | Actual domain (Punycode)  | Swapped letters                         |
+| ----------------------------------------- | ----------------------------------------- | ------------------------- | --------------------------------------- |
+| [apple.com](https://apple.com/)           | [аррӏө.com](https://аррӏө.com/)           | xn--80a6aa68c8d.com       | а, р, ӏ, ө (Cyrillic)                   |
+| [openai.com](https://openai.com/)         | [орөпаі.com](https://орөпаі.com/)         | xn--80a1add6iv3b.com      | о, р, ө, п, а, і (Cyrillic)             |
+| [nike.com](https://nike.com/)             | [niƙe.com](https://niƙe.com/)             | xn--nie-g6a.com           | ƙ (Latin Extended)                      |
+| [pinterest.com](https://pinterest.com/)   | [ріптөгөѕт.com](https://ріптөгөѕт.com/)   | xn--c1axcjb7id29iba.com   | р, і, п, т, ө, г, ѕ (Cyrillic)          |
+| [sharepoint.com](https://sharepoint.com/) | [ѕһагөроіпт.com](https://ѕһагөроіпт.com/) | xn--80ag7aedo1km81ghn.com | ѕ, һ, а, г, ө, р, о, і, п, т (Cyrillic) |
 
 Looks can't tell them apart
 
@@ -1555,13 +1555,13 @@ section td:nth-child(-n + 3) { white-space: nowrap; }
 
 # どれも偽物
 
-| 公式サイト | 見えている名前 | 実際のドメイン名（Punycode） | 差し替えた文字 |
-| --- | --- | --- | --- |
-| [apple.com](https://apple.com/) | [аррӏө.com](https://аррӏө.com/) | xn--80a6aa68c8d.com | а、р、ӏ、ө（キリル文字） |
-| [openai.com](https://openai.com/) | [орөпаі.com](https://орөпаі.com/) | xn--80a1add6iv3b.com | о、р、ө、п、а、і（キリル文字） |
-| [nike.com](https://nike.com/) | [niƙe.com](https://niƙe.com/) | xn--nie-g6a.com | ƙ（ラテン文字拡張） |
-| [pinterest.com](https://pinterest.com/) | [ріптөгөѕт.com](https://ріптөгөѕт.com/) | xn--c1axcjb7id29iba.com | р、і、п、т、ө、г、ѕ（キリル文字） |
-| [sharepoint.com](https://sharepoint.com/) | [ѕһагөроіпт.com](https://ѕһагөроіпт.com/) | xn--80ag7aedo1km81ghn.com | ѕ、һ、а、г、ө、р、о、і、п、т（キリル文字） |
+| 公式サイト                                | 見えている名前                            | 実際のドメイン名（Punycode） | 差し替えた文字                             |
+| ----------------------------------------- | ----------------------------------------- | ---------------------------- | ------------------------------------------ |
+| [apple.com](https://apple.com/)           | [аррӏө.com](https://аррӏө.com/)           | xn--80a6aa68c8d.com          | а、р、ӏ、ө（キリル文字）                   |
+| [openai.com](https://openai.com/)         | [орөпаі.com](https://орөпаі.com/)         | xn--80a1add6iv3b.com         | о、р、ө、п、а、і（キリル文字）             |
+| [nike.com](https://nike.com/)             | [niƙe.com](https://niƙe.com/)             | xn--nie-g6a.com              | ƙ（ラテン文字拡張）                        |
+| [pinterest.com](https://pinterest.com/)   | [ріптөгөѕт.com](https://ріптөгөѕт.com/)   | xn--c1axcjb7id29iba.com      | р、і、п、т、ө、г、ѕ（キリル文字）          |
+| [sharepoint.com](https://sharepoint.com/) | [ѕһагөроіпт.com](https://ѕһагөроіпт.com/) | xn--80ag7aedo1km81ghn.com    | ѕ、һ、а、г、ө、р、о、і、п、т（キリル文字） |
 
 見た目では区別できない
 
