@@ -1950,7 +1950,7 @@ AAL：Authenticator Assurance Level。AAL3 が最も高い。
 
 # 討議
 
-## 一人で整理し、全体で共有
+## それぞれ整理し、全体で共有
 
 ---
 
