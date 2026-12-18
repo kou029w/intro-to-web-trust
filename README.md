@@ -888,7 +888,7 @@ Some countries offer passkeys as an option. Others regulate
 
 ![w:1100 1, password: proof is what you know, you enter it, it works on a fake site. 2, MFA: what you know and have, you copy a code, it works on a fake site through a relay. 3, passkey: face or PIN plus what you have, your device signs, it doesn't work on a fake site. From passwords that work anywhere to proof that works only on that site](assets/diagrams/en/who-checks.svg)
 
-After the break, on your own phone
+On your own phone
 
 > MFA: multi-factor authentication. OTP: one-time password
 
@@ -960,8 +960,6 @@ After the break, on your own phone
 # The Web is made<br>by the people who use it
 
 So get involved
-
-> After the break: where your country stands, and who should do the checking
 
 <!--
 スライド：締め「Web は使う人がつくる」「だから、関わろう」
@@ -1874,7 +1872,7 @@ AAL：Authenticator Assurance Level。AAL3 が最も高い。
 
 ![w:1100 1 パスワード：証明は知識、入力は人、偽サイトで使える。2 多要素認証：知識と所有、人がコードを書き写す、中継されて偽サイトで使える。3 パスキー：生体認証か PIN と所有、端末が署名する、偽サイトで使えない。どこでも使えるパスワードから、そのサイトでしか使えない証明へ](assets/diagrams/who-checks.svg)
 
-休憩後、自分のスマートフォンでデモサイトを利用
+自分のスマートフォンでデモサイトを利用
 
 > 多要素認証（MFA）：複数の要素で本人を確かめる方式。OTP：ワンタイムパスワード
 
@@ -1939,8 +1937,6 @@ AAL：Authenticator Assurance Level。AAL3 が最も高い。
 # Web は使う人がつくる
 
 だから、関わろう
-
-> 後半：自国の状況と、確かめる役割についての討議
 
 ---
 
