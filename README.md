@@ -27,6 +27,10 @@ Passkeys, digital identity, and the future of digital trust
 
 > January 25, 2027 · [日本語版](#ja)
 
+![w:140 QR code for these slides](assets/qr-slides.png)
+
+[kou029w.github.io/intro-to-web-trust](https://kou029w.github.io/intro-to-web-trust/)
+
 ---
 
 <!-- _class: seq -->
@@ -663,12 +667,12 @@ section > p { font-size: 28px; }
 
 ![bg right:22%](assets/photos/yubikey.webp)
 
-|                      | Device-bound               | Synced                                 |
-| -------------------- | -------------------------- | -------------------------------------- |
-| Private key lives    | Inside one device          | On several devices, via a sync service |
-| "Something you have" | The device                 | The device and the sync account        |
-| Lost device          | Register again             | Restore from sync                      |
-| NIST assurance level | AAL3 if conditions are met | Up to AAL2                             |
+|                      | Device-bound                          | Synced                                                     |
+| -------------------- | ------------------------------------- | ---------------------------------------------------------- |
+| Private key lives    | Inside one device                     | On several devices, via a sync service                     |
+| Factors              | Face/PIN + what you have (the device) | Face/PIN + what you have (the device and the sync account) |
+| Lost device          | Register again                        | Restore from sync                                          |
+| NIST assurance level | AAL3 if conditions are met            | Up to AAL2                                                 |
 
 Easier migration has a price. "Something you have" now includes the sync account
 
@@ -831,7 +835,7 @@ If participants come from these countries, ask them to add or correct.
 
 # Hands-on: three methods in order
 
-![w:1100 1, password: proof is what you know, you enter it, it works on a fake site. 2, MFA: what you know and have, you copy a code, it works on a fake site through a relay. 3, passkey: what you have plus face or PIN, your device signs, it doesn't work on a fake site. From passwords that work anywhere to proof that works only on that site](assets/diagrams/en/who-checks.svg)
+![w:1100 1, password: proof is what you know, you enter it, it works on a fake site. 2, MFA: what you know and have, you copy a code, it works on a fake site through a relay. 3, passkey: face or PIN plus what you have, your device signs, it doesn't work on a fake site. From passwords that work anywhere to proof that works only on that site](assets/diagrams/en/who-checks.svg)
 
 After the break, on your own phone
 
@@ -999,6 +1003,10 @@ If the discussion stalls, ask: what if the front-desk staff are fooled? What if 
 パスキー、デジタル ID、デジタルトラストの未来
 
 > 2027年1月25日 · [English](#en)
+
+![w:140 このスライドの QR コード](assets/qr-slides.png)
+
+[kou029w.github.io/intro-to-web-trust](https://kou029w.github.io/intro-to-web-trust/)
 
 ---
 
@@ -1644,12 +1652,12 @@ section > p { font-size: 28px; }
 
 ![bg right:22%](assets/photos/yubikey.webp)
 
-| 観点                 | 端末固定型          | 同期型                       |
-| -------------------- | ------------------- | ---------------------------- |
-| プライベート鍵の場所 | 一つの端末の中      | 同期サービス経由で複数の端末 |
-| 「所有」の対象       | 端末                | 端末と、同期用アカウント     |
-| 端末をなくしたとき   | 再登録              | 同期先から復元               |
-| NIST の保証レベル    | 条件を満たせば AAL3 | AAL2 まで                    |
+| 観点                 | 端末固定型                 | 同期型                                       |
+| -------------------- | -------------------------- | -------------------------------------------- |
+| プライベート鍵の場所 | 一つの端末の中             | 同期サービス経由で複数の端末                 |
+| 認証の要素           | 生体認証/PIN＋所有（端末） | 生体認証/PIN＋所有（端末と同期用アカウント） |
+| 端末をなくしたとき   | 再登録                     | 同期先から復元                               |
+| NIST の保証レベル    | 条件を満たせば AAL3        | AAL2 まで                                    |
 
 移行しやすさの代償：「所有」に同期用アカウントが追加
 
@@ -1814,7 +1822,7 @@ AAL：Authenticator Assurance Level。AAL3 が最も高い。
 
 # ハンズオン：3つの方式を順に試す
 
-![w:1100 1 パスワード：証明は知識、入力は人、偽サイトで使える。2 多要素認証：知識と所有、人がコードを書き写す、中継されて偽サイトで使える。3 パスキー：所有と生体認証か PIN、端末が署名する、偽サイトで使えない。どこでも使えるパスワードから、そのサイトでしか使えない証明へ](assets/diagrams/who-checks.svg)
+![w:1100 1 パスワード：証明は知識、入力は人、偽サイトで使える。2 多要素認証：知識と所有、人がコードを書き写す、中継されて偽サイトで使える。3 パスキー：生体認証か PIN と所有、端末が署名する、偽サイトで使えない。どこでも使えるパスワードから、そのサイトでしか使えない証明へ](assets/diagrams/who-checks.svg)
 
 休憩後、自分のスマートフォンでデモサイトを利用
 
