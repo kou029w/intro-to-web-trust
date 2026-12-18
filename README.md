@@ -1041,8 +1041,6 @@ Some countries offer passkeys as an option. Others regulate
 - Who handles recovery? (help desk, sync provider, family)
 - What does everyone depend on? (one provider, one device)
 
-> Write the issues on the board. Close with: who should do the checking, and on what terms?
-
 <!--
 スライド：「共有：課題を3つ挙げる」。問いかけ3つ
 全体で約10分。ペアの共有から3組を指名し、課題を板書する。
@@ -2013,8 +2011,6 @@ AAL：Authenticator Assurance Level。AAL3 が最も高い。
 - 取り残される人は誰か（端末を持たない人、高齢の人、障害のある人）
 - 復旧は誰が担うか（窓口、同期事業者、家族）
 - 何に依存しているか（一つの事業者、一つの端末）
-
-> 出た課題を板書。最後の問い「確かめる役割を、誰に、どの条件で任せるか」で回収する
 
 <!--
 全体で約10分。ペアの共有から3組を指名し、課題を板書する。
