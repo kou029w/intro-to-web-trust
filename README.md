@@ -453,19 +453,20 @@ PART 2
 
 # Rising attacks on login credentials
 
-![bg right:44% contain](assets/diagrams/en/vishing-growth.svg)
+![bg right:44% contain](assets/diagrams/en/banking-fraud.svg)
 
-- Vishing (phone scams): attacks on Japanese corporate bank accounts surged from autumn 2024
-- Deepfake: a fake video call led to a US$25.6 million transfer (Hong Kong, 2024)
+- Vishing (phone scams): after a call from a fake bank, victims enter their ID and password on a fake site
+- Japan's 2025 losses hit a record. Corporate losses quadrupled
 
-> Sources: CrowdStrike (2025); Japan's police white paper (2026); Fortune (2024)
+> Sources: Japan's police white paper (2026); National Police Agency (March 2026)
 
 <!--
-スライド：「ログイン情報を狙う攻撃の増加」。ビッシングとディープフェイクの事例、増加のグラフ
+スライド：「ログイン情報を狙う攻撃の増加」。日本のビッシングの手口と、不正送金の被害額のグラフ
 ビッシング（vishing）：voice phishing。クイッシング（quishing）：QR code phishing。
-CrowdStrike の +442% は、同社の観測による活動量の前期比。侵入件数そのものではない。独立の検証はまだ見つけていない。
-Arup の事例：従業員は最初の連絡をフィッシングと疑っていた（香港警察の説明、2024年2月の報道）。疑念を解いたのが、偽の CFO と同僚が映るビデオ会議。送金したのは従業員本人で、パスキーでは防げない。
-顔と声は、本人であることの証拠にならない。
+手口：銀行を名乗る電話（国際電話番号や自動音声のことも）で、手続きが必要と告げてメールアドレスを聞き出す。届いたメールのリンクから偽サイトへ誘導し、ログイン情報を入力させる。
+法人口座の被害は2024年秋から2025年4月に急増し、11月に再び急増。1社で4億円を超える被害も。
+入力先が偽サイトなので、ドメインを照合するパスキーなら成立しない（後半で扱う）。
+世界でも、CrowdStrike の観測ではビッシングの活動量が2024年下半期に前期比+442%。侵入件数そのものではない。
 参加者への質問：電話で送金や権限変更を頼まれたとき、あなたの職場は何で確かめるか。
 -->
 
@@ -570,9 +571,11 @@ Punycode は、ブラウザーが内部で使うドメイン名の表記。xn-- 
 
 # One swapped letter beats the check
 
-![w:1000 The real apple.com uses Latin letters and the fake аррӏө.com uses Cyrillic letters. The code points differ but they look the same](assets/diagrams/en/homograph.svg)
+![w:780 The real apple.com uses Latin letters and the fake аррӏө.com uses Cyrillic letters. The code points differ but they look the same](assets/diagrams/en/homograph.svg)
 
-Lookalike domains are usually shown as code like `xn--80ak6aa92e.com`. That can be bypassed too
+- Chrome shows domains of only lookalike letters as Punycode, like `xn--80ak6aa92e.com`
+- It warns before opening a domain that looks like a popular site
+- One letter, ө, is missing from Chrome's list, so it gets past both
 
 > Source: Have I Been Squatted, Turning IDN edge cases into typosquats (October 2026)
 
@@ -779,12 +782,13 @@ How is this forcing different from a walled garden's review?
 | Impersonating users to the help desk | Out of scope | Attacks the reset process |
 | Fake boss ordering a transfer        | Out of scope | The real user does it     |
 
-> This holds only if passkeys are the only way to sign in. Keep passwords or SMS around and attackers pick the weaker one
+> This holds only if passkeys are the only way to sign in. Keep passwords or SMS around and attackers pick the weaker one. Example of a fake boss: a deepfake video call led to a US$25.6 million transfer (Hong Kong, 2024; Fortune)
 
 <!--
 スライド：「パスキーで防げるもの、防げないもの」。攻撃ごとの効果の表
 サインイン中にセッションを盗む中継型のフィッシングは、ドメインの照合でログイン自体が成立しない。対象外なのは、正規のログイン後に端末から盗まれる Cookie。
-ディープフェイクの事例は「偽の上司による送金指示」に該当。
+Arup の事例：従業員は最初の連絡をフィッシングと疑っていた（香港警察の説明、2024年2月の報道）。疑念を解いたのが、偽の CFO と同僚が映るビデオ会議。送金したのは従業員本人で、パスキーでは防げない。
+顔と声は、本人であることの証拠にならない。
 必要な対策は、別経路での確認、複数人による承認、送金限度額など。
 偽情報や発信者の確認は、後半のディスカッションの主題。
 -->
@@ -923,7 +927,7 @@ On your own phone
 
 # Summary
 
-1. A secure connection, trust in the other side, the user's peace of mind
+1. Safety, assurance, and trust differ. Technology can only provide safety
 1. Whether something is safe depends on who you protect, and from what
 1. Passkeys replace passwords that work anywhere with proof that works only on that site
 1. Still open: dependence on the devices and sync services that hold the keys, recovery, and attacks outside sign-in
@@ -1210,7 +1214,7 @@ Web は初対面の相手と日常的にやりとりする場。だから信頼�
 | 匿名化             | 内部告発者、記者   | 犯罪者の追跡の困難   |
 | アプリストアの審査 | 操作を誤る利用者   | 手数料、競合への支配 |
 
-誰を守るか優先度を決める必要ある
+誰を守るかの優先度を決める必要がある
 
 <!--
 論点の出典：Jxck「Web における Security, Safety, Trust の相対性」（2025年4月）。アプリストアの行の「競合への支配」は講師の補足。
@@ -1459,18 +1463,19 @@ PART 2
 
 # ログイン情報を狙う攻撃の増加
 
-![bg right:44% contain](assets/diagrams/vishing-growth.svg)
+![bg right:44% contain](assets/diagrams/banking-fraud.svg)
 
-- ビッシング（電話でだます詐欺）：2024年秋から法人口座の被害が急増。2025年の不正送金の被害額は過去最高
-- フェイク（偽の映像や音声）：偽のビデオ会議で約2,560万米ドルを送金（2024年、香港）
+- ビッシング（電話でだます詐欺）：銀行を名乗る電話のあと、偽サイトで ID とパスワードを入力させる
+- 2025年の不正送金の被害額は過去最高。法人分は前年の4倍超
 
-> 出典：CrowdStrike（2025年2月）、警察白書（令和8年版）、Fortune（2024年5月）
+> 出典：警察白書（令和8年版）、警察庁（2026年3月）
 
 <!--
 ビッシング（vishing）：voice phishing。クイッシング（quishing）：QR code phishing。
-CrowdStrike の +442% は、同社の観測による活動量の前期比。侵入件数そのものではない。独立の検証はまだ見つけていない。
-Arup の事例：従業員は最初の連絡をフィッシングと疑っていた（香港警察の説明、2024年2月の報道）。疑念を解いたのが、偽の CFO と同僚が映るビデオ会議。送金したのは従業員本人で、パスキーでは防げない。
-顔と声は、本人であることの証拠にならない。
+手口：銀行を名乗る電話（国際電話番号や自動音声のことも）で、手続きが必要と告げてメールアドレスを聞き出す。届いたメールのリンクから偽サイトへ誘導し、ログイン情報を入力させる。
+法人口座の被害は2024年秋から2025年4月に急増し、11月に再び急増。1社で4億円を超える被害も。
+入力先が偽サイトなので、ドメインを照合するパスキーなら成立しない（後半で扱う）。
+世界でも、CrowdStrike の観測ではビッシングの活動量が2024年下半期に前期比+442%。侵入件数そのものではない。
 参加者への質問：電話で送金や権限変更を頼まれたとき、あなたの職場は何で確かめるか。
 -->
 
@@ -1571,9 +1576,11 @@ Punycode は、ブラウザーが内部で使うドメイン名の表記。xn-- 
 
 # 1文字の置き換えで、ブラウザーの検査を通過
 
-![w:1000 正規の apple.com はラテン文字、偽の аррӏө.com はキリル文字。コードポイントは違うが、見た目は同じ](assets/diagrams/homograph.svg)
+![w:780 正規の apple.com はラテン文字、偽の аррӏө.com はキリル文字。コードポイントは違うが、見た目は同じ](assets/diagrams/homograph.svg)
 
-紛らわしいドメインの場合、`xn--80ak6aa92e.com` のような記号列で通常表示。しかしそれも回避可能
+- 紛らわしい文字だけのドメインは、`xn--80ak6aa92e.com` のような記号列（Punycode）で表示
+- 有名サイトに似たドメインは、開く前に警告
+- 「ө」は Chrome の一覧にない文字。この1文字で両方を回避
 
 > 出典：Have I Been Squatted, Turning IDN edge cases into typosquats（2026年10月）
 
@@ -1768,11 +1775,12 @@ AAL：Authenticator Assurance Level。AAL3 が最も高い。
 | ヘルプデスクへのなりすまし     | 対象外     | 再設定の手続きへの攻撃 |
 | 偽の上司による送金指示         | 対象外     | 本人による正規の操作   |
 
-> 条件：ログイン手段がパスキーのみ。パスワードや SMS が残れば、攻撃者は弱い方を選択
+> 条件：ログイン手段がパスキーのみ。パスワードや SMS が残れば、攻撃者は弱い方を選択。偽の上司の例：偽のビデオ会議で約2,560万米ドルを送金（2024年、香港。Fortune）
 
 <!--
 サインイン中にセッションを盗む中継型のフィッシングは、ドメインの照合でログイン自体が成立しない。対象外なのは、正規のログイン後に端末から盗まれる Cookie。
-ディープフェイクの事例は「偽の上司による送金指示」に該当。
+Arup の事例：従業員は最初の連絡をフィッシングと疑っていた（香港警察の説明、2024年2月の報道）。疑念を解いたのが、偽の CFO と同僚が映るビデオ会議。送金したのは従業員本人で、パスキーでは防げない。
+顔と声は、本人であることの証拠にならない。
 必要な対策は、別経路での確認、複数人による承認、送金限度額など。
 偽情報や発信者の確認は、後半のディスカッションの主題。
 -->
@@ -1905,7 +1913,7 @@ AAL：Authenticator Assurance Level。AAL3 が最も高い。
 
 # まとめ
 
-1. 通信の安全、相手への信頼、利用者の安心
+1. 安全、安心、信頼は別物。技術が提供できるのは安全まで
 1. 安全の評価は、誰を何から守るか次第
 1. パスキー：どこでも使えるパスワードから、そのサイト専用の証明へ
 1. 残る課題：鍵を持つ端末と同期サービスへの依存、復旧、ログイン外の攻撃
@@ -2045,6 +2053,7 @@ AAL：Authenticator Assurance Level。AAL3 が最も高い。
 - Reserve Bank of India, [Press release 2025-2026/1165](https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=61282), 2025
 - CrowdStrike, [2025 Global Threat Report](https://www.crowdstrike.com/en-us/press-releases/crowdstrike-releases-2025-global-threat-report), 2025
 - 警察庁, [警察白書（令和8年版）第3章](https://www.npa.go.jp/hakusyo/r08/pdf/06_dai3sho.pdf), 2026
+- 警察庁, [令和7年におけるサイバー空間をめぐる脅威の情勢等について](https://www.npa.go.jp/publications/statistics/cybersecurity/data/R7/R07_cyber_jousei.pdf), 2026
 - デジタル庁, [マイナンバーカードの運転免許証利用](https://www.digital.go.jp/policies/mynumber/drivers-license), [健康保険証利用](https://www.digital.go.jp/policies/mynumber/insurance-card), 2026
 
 ---
