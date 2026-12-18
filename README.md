@@ -1018,8 +1018,6 @@ Some countries offer passkeys as an option. Others regulate
 | Public digital identity               |                            |        |
 | Passwordless sign-in (passkeys, etc.) |                            |        |
 
-> Alone, 5 minutes. Use the slide before this one, and write two lines per item
-
 <!--
 スライド：「討議：自分の国は、どこまで来ているか」。記入用の表
 手順：
@@ -1989,8 +1987,6 @@ AAL：Authenticator Assurance Level。AAL3 が最も高い。
 | ------------------------------ | ------------------------ | ---- |
 | 公的なデジタル個人確認         |                          |      |
 | パスワードレス（パスキーなど） |                          |      |
-
-> 1人で5分。直前のスライドを使い、項目ごとに2行ずつ書く
 
 <!--
 手順：
