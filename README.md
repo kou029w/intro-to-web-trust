@@ -145,11 +145,11 @@ HTTPS の保証は、通信路と接続先のドメイン名まで。相手が�
 
 # Safety, assurance, and trust differ
 
-| Term          | Meaning                                 | Based on                           |
-| ------------- | --------------------------------------- | ---------------------------------- |
-| **Safety**    | No intolerable risk                     | Measurement, testing               |
-| **Assurance** | Expecting betrayal would cost them      | Audits, penalties, incentives      |
-| **Trust**     | Expecting good intent under uncertainty | What you know about the other side |
+| Term          | Meaning                                      | Based on                           |
+| ------------- | -------------------------------------------- | ---------------------------------- |
+| **Safety**    | No intolerable risk                          | Measurement, testing               |
+| **Assurance** | Expecting good behavior out of self-interest | Audits, penalties, incentives      |
+| **Trust**     | Expecting good intent under uncertainty      | What you know about the other side |
 
 Technology can give safety. For trust it can only give _evidence_
 
@@ -406,7 +406,7 @@ Join, and you help write the rules
 
 # Quantum-safe takes more than one company
 
-Firefox: post-quantum key exchange since 2024, on 52% of Firefox's secure connections
+Encryption built to resist future quantum computers. Already on 52% of Firefox's secure connections
 
 | Ask of governments           | What it means                                       |
 | ---------------------------- | --------------------------------------------------- |
@@ -419,6 +419,7 @@ Firefox: post-quantum key exchange since 2024, on 52% of Firefox's secure connec
 
 <!--
 スライド：「耐量子暗号への移行は、社会全体の仕事」。Firefox の導入状況と政府への要望の表
+「耐量子」「量子耐性」「ポスト量子」は、ここでは同じ意味。52% は鍵交換の数値で、Firefox は2024年から対応。
 一般的な背景（記事外）：大規模な量子コンピューターは、現在の公開鍵暗号（RSA、楕円曲線）を解読しうる。今の通信を保存して将来解読する攻撃があるため、鍵交換から先に移行。ML-KEM は2024年8月に FIPS 203 として標準化。
 記事から：NIST は2016年に公開の選定を開始。Mozilla は実環境での性能で選ぶよう主張した。Mozilla の暗号チームには ML-KEM の共同設計者の1人が在籍。
 なぜ今か：記事は、NSA による即時移行の勧告に触れる。同時に、Firefox の現在の暗号には自信があるとも述べる。危機を煽る話にしない。
@@ -442,6 +443,50 @@ PART 2
 
 <!--
 スライド：第2部「啓発」の扉。副題：確かめる役割を人から機械へ
+-->
+
+---
+
+<!-- _class: compare late-note -->
+
+# Logins get leaked, or tricked out of people
+
+![w:900 Initial infection vectors: exploits 32%, voice phishing 11%, prior compromise 10%, email phishing 6%](assets/diagrams/en/mtrends.svg)
+
+- **Leaked**: attackers break into company systems. Listed companies in Japan exposed 30.6 million people's data in 2025, up 93%
+- **Tricked**: they phone the help desk and ask for an MFA reset
+
+> Chart: how attackers first got in, 2025, top entries (Mandiant, M-Trends 2026). Leaks: Tokyo Shoko Research (2026)
+
+<!--
+スライド：「ログイン情報は、漏れるか、だまし取られる」。侵入経路のグラフと、漏えい・詐取の2つの経路
+攻撃者は ID とパスワードをすでに知っているかもしれない、という前提で考える。
+漏れる：脆弱性の悪用は6年連続で侵入経路の1位。3,063万人分は個人情報の数で、パスワードに限らない。事故の件数は180件で微減、100万人超の大型事故6件が人数を押し上げた。原因の64%はウイルス感染と不正アクセス。
+だまし取られる：ボイスフィッシング（vishing。電話でだます詐欺）が2位で、メールを上回る。再設定の手続きが攻撃の入口になる。後半の「復旧」の話につながる。
+-->
+
+---
+
+<!-- _class: compare late-note -->
+
+# AI-related crime: $893 million in a year
+
+![w:1080 AI-related complaints to the FBI in 2025: 22,364, with $893 million in losses. Writing one phishing email: about 16 hours before, about 5 minutes with AI. Stealing data once inside a system: days before, minutes with AI](assets/diagrams/en/ai-speed.svg)
+
+> Losses: complaints mentioning AI (FBI IC3). Trick: IBM experiment (2023). Steal: skilled attackers (Microsoft, 2026)
+
+<!--
+スライド：「AI が絡む被害は年間約8.9億ドル」。左に被害額と件数、右にだます準備と侵入後に盗むまでの時間の変化
+被害：FBI の IC3 への届け出で、AI への言及があるもの。22,364件、8億9,334万6,472ドル。サイバー犯罪全体は約101万件、約209億ドル。24分に1件は、1年の分数を件数で割った値。米国外からの届け出も含む。
+内訳：投資詐欺が6億3,200万ドル超で約7割。ログイン情報の被害額ではない。ビジネスメール詐欺は3,000万ドル超。
+FBI は、AI の関与に気づかない被害者が多いと説明する。実際はもっと多い可能性がある。速くなったから被害が増えた、という因果までは示していない。
+だます：IBM X-Force の実験（2023年10月）。ChatGPT に5つの指示を出し、約5分で作成。同社の専門チームは通常約16時間（送信環境の準備は別）。800人超に送った比較では、人間のメールのほうがわずかに多くクリックされた。AI の強みは、ほぼ同じ出来を短時間で作れること。
+盗む：Microsoft は、データの持ち出し、秘密情報の探索、横展開の周期が、AI で数日から数分に縮んだと述べる。報告書の記述で、平均値などの測定値ではない。高度な攻撃者の場合。
+手口は同じ：Microsoft は、どれも新しい攻撃手法ではなく、規模と速さの増加が問題だと説明する。
+最新の動き：Google は2026年11月、修正プログラムの公開後に、AI が人の介入なしで攻撃コードを作り実行する例を報告した。
+参考：CrowdStrike（2026 Global Threat Report）では、侵入から横展開までの平均が2025年に29分。AI を使わない攻撃も含む値なので、AI だけの効果とは言わない。
+Mandiant は、2025年を「侵害が AI の直接の結果だった年」とは見ていない。漏えいの増加を AI だけのせいにしない。
+つなぎ：速く大量に来る攻撃を、人が1件ずつ見抜くのは難しい。確かめる役割を機械へ移す話につながる。
 -->
 
 ---
@@ -484,33 +529,16 @@ PART 2
 
 Each one wins when a person judges by how real it looks
 
-> Quishing rose 146% from January to March 2026, then fell (Microsoft). Vishing was the second most common way in during 2025 (Mandiant)
+> Deepfake case: a fake video call led to a US$25.6 million transfer (Hong Kong, 2024). Source: Fortune
 
 <!--
 スライド：「手口の標的は人間の目と耳」。手口、経路、見抜きにくさの表
+ディープフェイクの事例（Arup）：従業員は最初の連絡をフィッシングと疑っていた（香港警察の説明、2024年2月の報道）。疑念を解いたのが、偽の CFO と同僚が映るビデオ会議。送金したのは従業員本人で、パスキーでは防げない。
 ボイスフィッシング（vishing）：voice phishing。クイッシング（quishing）：QR code phishing。
 QR コードはメールのフィルターを通りやすく、読み取りはスマートフォンで行うため、会社の端末の保護の外に出る。
 数値は各社の顧客環境での観測。世界全体の件数ではない。
 クイッシング：2026年1月の760万件から3月の1,870万件へ（Microsoft が検知したメール）。3月が頂点で、7〜9月は4〜6月から67%減。
 脅威の大きさは、特定の対策の有効性を示さない。対策を選ぶ前に、どの攻撃をどの段階で防ぐかを確かめる。
--->
-
----
-
-<!-- _class: seq late-note -->
-
-# The phone is a bigger way in than email
-
-![w:1000 Initial infection vectors: exploits 32%, voice phishing 11%, prior compromise 10%, email phishing 6%](assets/diagrams/en/mtrends.svg)
-
-Typical case: call the help desk and ask them to reset someone's MFA
-
-> Source: Mandiant, M-Trends 2026. 2025, worldwide. Top entries only, so they don't add up to 100%
-
-<!--
-スライド：「侵入の入口はメールより電話」。M-Trends の侵入経路のグラフ
-ボイスフィッシングが2位。メールフィッシングを上回る。
-再設定の手続きが攻撃の入口になる。後半の「復旧」の話につながる。
 -->
 
 ---
@@ -1108,7 +1136,7 @@ section.cols > p:nth-of-type(4) { grid-column: 3; }
 Web とオープンを軸にする非営利組織。前身は Mozilla Japan
 
 [![Web×IoT メイカーズチャレンジ PLUS](assets/webdino-webiotmakers.webp)](https://webiotmakers.github.io/)
-OSS と Web 標準で IoT を学ぶ、
+OSS と Web 標準で IoT を学ぶ
 全国で毎年開くプログラム
 [webiotmakers.github.io](https://webiotmakers.github.io/)
 
@@ -1118,7 +1146,7 @@ OSS と Web 標準で IoT を学ぶ、
 [originator-profile.org](https://originator-profile.org/)
 
 [![旅行プランを提案する Puda のチャット画面](assets/webdino-puda.webp)](https://github.com/webdino/puda-palafito)
-AI に渡す個人データを絞り、
+AI に渡す個人データを絞り
 パーソナライズを保つ研究
 [webdino/puda-palafito](https://github.com/webdino/puda-palafito)
 
@@ -1177,7 +1205,7 @@ HTTPS の保証は、通信路と接続先のドメイン名まで。相手が�
 | 用語                  | 意味                                 | 判断の根拠         |
 | --------------------- | ------------------------------------ | ------------------ |
 | **安全**（safety）    | 許容できないリスクがない状態         | 測定、検証         |
-| **安心**（assurance） | 裏切れば相手が損をする、という期待   | 監視、罰則、利害   |
+| **安心**（assurance） | 相手の自己利益に根差した期待         | 監視、罰則、利害   |
 | **信頼**（trust）     | 不確実な状況での、相手の意図への期待 | 相手についての情報 |
 
 技術が提供できるのは安全。信頼には*判断材料*まで
@@ -1428,7 +1456,7 @@ IETF の決め方は、反対意見の検討を経た「おおまかな合意」
 
 # 耐量子暗号への移行は、社会全体の仕事
 
-Firefox は2024年から耐量子の鍵交換に対応。Firefox の安全な接続の52%に適用済み
+将来の量子コンピューターでも破りにくい暗号。Firefox の安全な接続の52%に適用済み
 
 | 政府への提言       | 内容                                               |
 | ------------------ | -------------------------------------------------- |
@@ -1440,6 +1468,7 @@ Firefox は2024年から耐量子の鍵交換に対応。Firefox の安全な接
 > Mozilla Blog, Building collective resilience: A policy agenda for the post-quantum transition（2026年12月）
 
 <!--
+「耐量子」「量子耐性」「ポスト量子」は、ここでは同じ意味。52% は鍵交換の数値で、Firefox は2024年から対応。
 一般的な背景（記事外）：大規模な量子コンピューターは、現在の公開鍵暗号（RSA、楕円曲線）を解読しうる。今の通信を保存して将来解読する攻撃があるため、鍵交換から先に移行。ML-KEM は2024年8月に FIPS 203 として標準化。
 記事から：NIST は2016年に公開の選定を開始。Mozilla は実環境での性能で選ぶよう主張した。Mozilla の暗号チームには ML-KEM の共同設計者の1人が在籍。
 なぜ今か：記事は、NSA による即時移行の勧告に触れる。同時に、Firefox の現在の暗号には自信があるとも述べる。危機を煽る話にしない。
@@ -1460,6 +1489,48 @@ PART 2
 # 啓発
 
 ## 確かめる役割を人間から機械へ
+
+---
+
+<!-- _class: compare late-note -->
+
+# ログイン情報は、漏れる、だまし取られる
+
+![w:900 初期侵入経路の割合。脆弱性の悪用32%、ボイスフィッシング11%、侵害済み環境の転用10%、メールフィッシング6%](assets/diagrams/mtrends.svg)
+
+- **漏れる**：企業のシステムに侵入。国内上場企業の個人情報漏えいは、2025年に3,063万人分（前年比93%増）
+- **だまし取られる**：ヘルプデスクに電話し、多要素認証の再設定を依頼
+
+> 図：最初の侵入経路。2025年、世界、上位の抜粋（Mandiant, M-Trends 2026）。漏えい：東京商工リサーチ（2026年）
+
+<!--
+攻撃者は ID とパスワードをすでに知っているかもしれない、という前提で考える。
+漏れる：脆弱性の悪用は6年連続で侵入経路の1位。3,063万人分は個人情報の数で、パスワードに限らない。事故の件数は180件で微減、100万人超の大型事故6件が人数を押し上げた。原因の64%はウイルス感染と不正アクセス。
+だまし取られる：ボイスフィッシング（vishing。電話でだます詐欺）が2位で、メールを上回る。再設定の手続きが攻撃の入口になる。後半の「復旧」の話につながる。
+-->
+
+---
+
+<!-- _class: compare late-note -->
+
+# AI が絡む被害は年間約8.9億ドル
+
+![w:1080 FBI に届け出のあった AI が絡む被害は2025年に22,364件、約8.9億ドル。偽メール1通の作成は、約16時間から約5分に。侵入後の探索と持ち出しは、数日から数分に](assets/diagrams/ai-speed.svg)
+
+> 被害：AI に言及した届け出（FBI IC3）。だます：IBM の実験（2023年）。盗む：高度な攻撃者の場合（Microsoft、2026年）
+
+<!--
+被害：FBI の IC3 への届け出で、AI への言及があるもの。22,364件、8億9,334万6,472ドル。サイバー犯罪全体は約101万件、約209億ドル。24分に1件は、1年の分数を件数で割った値。米国外からの届け出も含む。
+内訳：投資詐欺が6億3,200万ドル超で約7割。ログイン情報の被害額ではない。ビジネスメール詐欺は3,000万ドル超。
+FBI は、AI の関与に気づかない被害者が多いと説明する。実際はもっと多い可能性がある。速くなったから被害が増えた、という因果までは示していない。
+だます：IBM X-Force の実験（2023年10月）。ChatGPT に5つの指示を出し、約5分で作成。同社の専門チームは通常約16時間（送信環境の準備は別）。800人超に送った比較では、人間のメールのほうがわずかに多くクリックされた。AI の強みは、ほぼ同じ出来を短時間で作れること。
+盗む：Microsoft は、データの持ち出し、秘密情報の探索、横展開の周期が、AI で数日から数分に縮んだと述べる。報告書の記述で、平均値などの測定値ではない。高度な攻撃者の場合。
+手口は同じ：Microsoft は、どれも新しい攻撃手法ではなく、規模と速さの増加が問題だと説明する。
+最新の動き：Google は2026年11月、修正プログラムの公開後に、AI が人の介入なしで攻撃コードを作り実行する例を報告した。
+参考：CrowdStrike（2026 Global Threat Report）では、侵入から横展開までの平均が2025年に29分。AI を使わない攻撃も含む値なので、AI だけの効果とは言わない。
+Mandiant は、2025年を「侵害が AI の直接の結果だった年」とは見ていない。漏えいの増加を AI だけのせいにしない。
+つなぎ：速く大量に来る攻撃を、人が1件ずつ見抜くのは難しい。確かめる役割を機械へ移す話につながる。
+-->
 
 ---
 
@@ -1500,31 +1571,15 @@ PART 2
 
 どれも、人間の「本物らしさ」の判断を突く
 
-> クイッシング：2026年1月から3月で146%増、その後は減少（Microsoft の観測）。ボイスフィッシングは2025年の侵入経路で2位（Mandiant）
+> ディープフェイクの事例：偽のビデオ会議で約2,560万米ドルを送金（2024年、香港）。出典：Fortune
 
 <!--
 ボイスフィッシング（vishing）：voice phishing。クイッシング（quishing）：QR code phishing。
+ディープフェイクの事例（Arup）：従業員は最初の連絡をフィッシングと疑っていた（香港警察の説明、2024年2月の報道）。疑念を解いたのが、偽の CFO と同僚が映るビデオ会議。送金したのは従業員本人で、パスキーでは防げない。
 QR コードはメールのフィルターを通りやすく、読み取りはスマートフォンで行うため、会社の端末の保護の外に出る。
 数値は各社の顧客環境での観測。世界全体の件数ではない。
 クイッシング：2026年1月の760万件から3月の1,870万件へ（Microsoft が検知したメール）。3月が頂点で、7〜9月は4〜6月から67%減。
 脅威の大きさは、特定の対策の有効性を示さない。対策を選ぶ前に、どの攻撃をどの段階で防ぐかを確かめる。
--->
-
----
-
-<!-- _class: seq late-note -->
-
-# 侵入の入口はメールより電話
-
-![w:1000 初期侵入経路の割合。脆弱性の悪用32%、ボイスフィッシング11%、侵害済み環境の転用10%、メールフィッシング6%](assets/diagrams/mtrends.svg)
-
-典型例：ヘルプデスクへの電話で、多要素認証の再設定を依頼
-
-> 出典：Mandiant, M-Trends 2026。2025年、世界。上位の抜粋で、合計は100%にならない
-
-<!--
-ボイスフィッシングが2位。メールフィッシングを上回る。
-再設定の手続きが攻撃の入口になる。後半の「復旧」の話につながる。
 -->
 
 ---
@@ -2043,6 +2098,10 @@ Q10 に分母の明記はなく、企業調査の回答者全体（1,400）と�
 - W3C, [Process Document](https://www.w3.org/policies/process/), 2025
 - Mozilla Blog, [Building collective resilience: A policy agenda for the post-quantum transition](https://blog.mozilla.org/en/mozilla/internet-policy/post-quantum-transition-policy-agenda/), 2026
 - W3C, [Web Authentication Level 3](https://www.w3.org/TR/webauthn-3/), 2026
+- IBM X-Force, [AI vs. human deceit](https://www.ibm.com/think/x-force/ai-vs-human-deceit-unravelling-new-age-phishing-tactics), 2023
+- Microsoft, [Digital Defense Report 2026](https://cdn-dynmedia-1.microsoft.com/is/content/microsoftcorp/microsoft/msc/documents/presentations/CSR/Microsoft-Digital-Defense-Report-2026-v1.1.pdf), 2026
+- Google, [GTIG AI Threat Tracker](https://cloud.google.com/blog/topics/threat-intelligence/agentic-threat-activity-crosses-a-significant-threshold), 2026
+- FBI, [2025 IC3 Annual Report](https://www.ic3.gov/AnnualReport/Reports/2025_IC3Report.pdf), 2026
 - NIST, [SP 800-63B-4](https://pages.nist.gov/800-63-4/sp800-63b.html), 2025
 
 ---
@@ -2065,6 +2124,7 @@ Q10 に分母の明記はなく、企業調査の回答者全体（1,400）と�
 - 警察庁, [警察白書（令和8年版）第3章](https://www.npa.go.jp/hakusyo/r08/pdf/06_dai3sho.pdf), 2026
 - 警察庁, [令和7年におけるサイバー空間をめぐる脅威の情勢等について](https://www.npa.go.jp/publications/statistics/cybersecurity/data/R7/R07_cyber_jousei.pdf), 2026
 - 警察庁, [令和8年上半期におけるサイバー空間をめぐる脅威の情勢等について](https://www.npa.go.jp/publications/statistics/cybersecurity/data/R8kami/R08_kami_cyber_jousei.pdf), 2026
+- 東京商工リサーチ, [2025年 上場企業の個人情報漏えい・紛失事故](https://www.tsr-net.co.jp/data/detail/1202348_1527.html), 2026
 - デジタル庁, [マイナンバーカードの運転免許証利用](https://www.digital.go.jp/policies/mynumber/drivers-license), [健康保険証利用](https://www.digital.go.jp/policies/mynumber/insurance-card), 2026
 
 ---
