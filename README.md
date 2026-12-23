@@ -19,7 +19,7 @@ description: Passkeys, digital identity, and the future of digital trust / パ�
 
 Passkeys, digital identity, and the future of digital trust
 
-> January 25, 2027 · [日本語版](#ja)
+> January 25, 2027 · **English** / [日本語版](#ja)
 
 ![w:128 QR code for these slides](assets/qr-slides.webp)
 
@@ -1285,7 +1285,7 @@ Some countries offer passkeys as an option. Others regulate
 
 パスキー、デジタル ID、デジタルトラストの未来
 
-> 2027年1月25日 · [English](#en)
+> 2027年1月25日 · [English](#en) / **日本語版**
 
 ![w:128 このスライドの QR コード](assets/qr-slides.webp)
 
