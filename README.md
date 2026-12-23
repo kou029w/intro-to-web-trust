@@ -868,6 +868,27 @@ The browser does the checking
 
 ---
 
+<!-- _class: seq punch -->
+
+# Lose your phone. Then what?
+
+![w:1060 Sign-in with a passkey is phishing-resistant, but recovery has several paths: sync account, backup key, help desk call, SMS or email link. Attackers pick the weakest path](assets/diagrams/en/recovery-paths.svg)
+
+Recovery is becoming the target
+
+<!--
+「スマートフォンをなくしたら、どうするか」
+本文: 図。パスキーのログインはフィッシングに強い。復旧の経路は、同期用アカウント、予備の鍵、ヘルプデスクへの電話、SMS やメールのリンク。攻撃者は最も弱い経路を選ぶ。アカウントの強さは、一番弱い復旧手段で決まる
+まとめ: 復旧が標的になりつつある
+
+復旧はパスキー導入で最も難しい課題。
+復旧の手段がパスワードや SMS なら、全体の強さはそこで決まる。
+ボイスフィッシングの典型例（ヘルプデスクでの再設定）とつながる。
+行政サービスでは、スマートフォンを持たない人への代替手段も要る。
+-->
+
+---
+
 <!-- _class: compare late-note -->
 <!-- _footer: "Photo: [Aldolat](https://commons.wikimedia.org/wiki/File:Yubikey4.jpg), CC BY-SA 4.0" -->
 
@@ -889,7 +910,7 @@ section > p { font-size: 28px; }
 | Lost device          | Register again             | Restore from sync                      |
 | NIST assurance level | AAL3 if conditions are met | Up to AAL2                             |
 
-Easier migration has a price: the key is only as safe as the sync account
+Easier recovery has a price: more dependence on the sync provider
 
 > AAL: the strength grade in NIST's US government guidelines. AAL3 is the highest. Source of the argument: Jxck (April 2025)
 
@@ -900,33 +921,14 @@ Easier migration has a price: the key is only as safe as the sync account
 - 鍵を守るもの: 端末／端末と同期用アカウント
 - 端末をなくしたとき: 再登録／同期先から復元
 - NIST の保証レベル: 条件を満たせば AAL3／AAL2 まで
-まとめ: 移行しやすさの代償として、鍵の安全は同期用アカウントの安全に左右される
+まとめ: 復旧しやすさの代償として、同期事業者への依存が大きくなる
 
 AAL: Authenticator Assurance Level。AAL3 が最も高い。
+前のスライドの課題（復旧）への答えの一つが同期型。端末をなくしても同期先から戻せる。
 同期型は利便性で普及を進めた一方、プライベート鍵が端末から出ないという従来の前提を変えた。
 二要素と呼べるかには議論がある。評価の軸は防げる攻撃。要素の数だけでは決まらない。
-NIST SP 800-63B-4 が定めるのは、同期できる認証器は AAL3 で使えない（上限は AAL2）こと。「同期用アカウントにも依存」は鍵の複製先が増えることからの説明で、NIST の規定ではない。
--->
-
----
-
-<!-- _class: seq punch -->
-
-# Lose your phone. Then what?
-
-![w:1060 Sign-in with a passkey is phishing-resistant, but recovery has several paths: sync account, backup key, help desk call, SMS or email link. Attackers pick the weakest path](assets/diagrams/en/recovery-paths.svg)
-
-Recovery is becoming the target
-
-<!--
-「スマートフォンをなくしたら、どうするか」
-本文: 図。パスキーのログインはフィッシングに強い。復旧の経路は、同期用アカウント、予備の鍵、ヘルプデスクへの電話、SMS やメールのリンク。攻撃者は最も弱い経路を選ぶ。アカウントの強さは、一番弱い復旧手段で決まる
-まとめ: 復旧が標的になりつつある
-
-復旧はパスキー導入で最も難しい課題。
-復旧の手段がパスワードや SMS なら、全体の強さはそこで決まる。
-ボイスフィッシングの典型例（ヘルプデスクでの再設定）とつながる。
-行政サービスでは、スマートフォンを持たない人への代替手段も要る。
+NIST SP 800-63B-4 が定めるのは、同期できる認証器は AAL3 で使えない（上限は AAL2）こと。「同期事業者への依存」は、鍵の複製と復元を事業者のサービスと同期用アカウントに任せることからの説明で、NIST の規定ではない。
+次のスライドへ: 確かめる役割を事業者に任せてよいのか。
 -->
 
 ---
@@ -1945,6 +1947,23 @@ NIST は定期的なパスワード変更と、文字種の組み合わせの要
 
 ---
 
+<!-- _class: seq punch -->
+
+# 端末をなくしたら、どう復旧するか
+
+![w:1060 パスキーのログインはフィッシングに強いが、復旧には同期用アカウント、予備の認証器、ヘルプデスクへの電話、SMS やメールのリンクといった複数の経路がある。攻撃者は最も弱い経路を選ぶ](assets/diagrams/recovery-paths.svg)
+
+復旧手続きが狙われつつある
+
+<!--
+復旧はパスキー導入で最も難しい課題。
+復旧の手段がパスワードや SMS なら、全体の強さはそこで決まる。
+ボイスフィッシングの典型例（ヘルプデスクでの再設定）とつながる。
+行政サービスでは、スマートフォンを持たない人への代替手段も要る。
+-->
+
+---
+
 <!-- _class: compare late-note -->
 <!-- _footer: "写真: [Aldolat](https://commons.wikimedia.org/wiki/File:Yubikey4.jpg), CC BY-SA 4.0" -->
 
@@ -1966,32 +1985,17 @@ section > p { font-size: 28px; }
 | 端末をなくしたとき   | 再登録              | 同期先から復元               |
 | NIST の保証レベル    | 条件を満たせば AAL3 | AAL2 まで                    |
 
-移行しやすさの代償: 鍵の安全が同期用アカウントにも依存
+復旧しやすさの代償: 同期事業者への依存が大きくなる
 
 > AAL: 米国政府の指針 NIST SP 800-63 が定める認証の強さの等級。AAL3 が最高。論点の出典: Jxck（2025年4月）
 
 <!--
 AAL: Authenticator Assurance Level。AAL3 が最も高い。
+前のスライドの課題（復旧）への答えの一つが同期型。端末をなくしても同期先から戻せる。
 同期型は利便性で普及を進めた一方、プライベート鍵が端末から出ないという従来の前提を変えた。
 二要素と呼べるかには議論がある。評価の軸は防げる攻撃。要素の数だけでは決まらない。
-NIST SP 800-63B-4 が定めるのは、同期できる認証器は AAL3 で使えない（上限は AAL2）こと。「同期用アカウントにも依存」は鍵の複製先が増えることからの説明で、NIST の規定ではない。
--->
-
----
-
-<!-- _class: seq punch -->
-
-# 端末をなくしたら、どう復旧するか
-
-![w:1060 パスキーのログインはフィッシングに強いが、復旧には同期用アカウント、予備の認証器、ヘルプデスクへの電話、SMS やメールのリンクといった複数の経路がある。攻撃者は最も弱い経路を選ぶ](assets/diagrams/recovery-paths.svg)
-
-復旧手続きが狙われつつある
-
-<!--
-復旧はパスキー導入で最も難しい課題。
-復旧の手段がパスワードや SMS なら、全体の強さはそこで決まる。
-ボイスフィッシングの典型例（ヘルプデスクでの再設定）とつながる。
-行政サービスでは、スマートフォンを持たない人への代替手段も要る。
+NIST SP 800-63B-4 が定めるのは、同期できる認証器は AAL3 で使えない（上限は AAL2）こと。「同期事業者への依存」は、鍵の複製と復元を事業者のサービスと同期用アカウントに任せることからの説明で、NIST の規定ではない。
+次のスライドへ: 確かめる役割を事業者に任せてよいのか。
 -->
 
 ---
